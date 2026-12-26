@@ -30,6 +30,7 @@ export LOM_ZLIB="$work/deps/zlib-1.3.1"
 
 cmake -S "$repo/game" -B "$work/cmake" -DCMAKE_TOOLCHAIN_FILE="$here/toolchain.cmake" -DLOM_FIND_INSTALL=ON
 cmake --build "$work/cmake" --target lomse -j "$jobs"
+python3 -B -I "$here/check_paths.py" "$work/cmake"
 
 pkg=$work/package/lom-windows-x64
 rm -rf "$work/package"

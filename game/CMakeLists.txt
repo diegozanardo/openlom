@@ -6,8 +6,9 @@ if(NOT APPLE AND NOT LOM_PORTED)
   include(port.cmake)
   return()
 endif()
+add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-fms-compatibility-version=19.20>")
 if(NOT APPLE)
-  add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:-fsigned-char>" "$<$<COMPILE_LANGUAGE:CXX>:-fms-compatibility-version=19.20>"
+  add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:-fsigned-char>"
     "$<$<COMPILE_LANGUAGE:C>:-D_GNU_SOURCE>" "$<$<COMPILE_LANGUAGE:C>:SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/../platform/include/lom_posix.h>")
 endif()
 get_filename_component(LOM_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
