@@ -1,0 +1,24 @@
+extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
+#include "../../include/lom/unit.h"
+#include "../frozen/59626d7c3427855b.h"
+int G1CListA::f40d5f0(G1CNodeA *src, int at)
+{
+    G1CNodeA *n = f40d6e0();
+    if (n == 0)
+        return -1;
+    *n = *src;
+    int c;
+    if (at >= 0) {
+        n->idx = at;
+        c = at + 1;
+        if (cnt >= c)
+            c = cnt;
+    } else {
+        n->idx = cnt;
+        c = cnt + 1;
+    }
+    cnt = c;
+    n->next = head;
+    head = n;
+    return n->idx;
+}

@@ -1,0 +1,9 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/6b3ead00d8dc0cf4.h"
+unsigned G6Sd::f493f80()
+{
+    G6Imp *s = g_5a7b50.f491c20(id);
+    if (s == 0)
+        return (unsigned)s;
+    return s->f493520();
+}

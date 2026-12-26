@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/types/sound_manager.h"
+void G1DImp::f42d6b0(int t)
+{
+    int v = PF((G1DSp *)g_5cd334.f42e130(w8), int, 68);
+    if (v > -1) {
+        lom_cst(8, &(wc),  (t + 2000));
+        ((SoundManager *)((char *)&g_584ae8 + (2592)))->f13a8 = 0;
+        ((SoundManager *)((char *)&g_584ae8 + (2592)))->f13a0 = ((SoundManager *)((char *)&g_584ae8 + (2592)))->f136c;
+        ((SoundManager *)((char *)&g_584ae8 + (2592)))->f139c = v;
+        ((SoundManager *)((char *)&g_584ae8 + (2592)))->f1398 = lom_cld(8, &(wc));
+        ((SoundManager *)((char *)&g_584ae8 + (2592)))->f13ac = 1;
+        ((SoundManager *)((char *)&g_584ae8 + (2592)))->f478c00(v);
+    }
+}

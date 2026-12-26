@@ -1,0 +1,18 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/engplayer.h"
+void __cdecl op_predictresourcesifneeded(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int_tp(v.tag, v.i, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    EngPlayer *p = (id >= 0 && id < 16) ? (EngPlayer *)&g_players[id] : 0;
+    if (p == 0) {
+        vm->set_error_message(g_55b488);
+        return;
+    }
+    ((B4bde30 *)p)->f4bde30();
+}

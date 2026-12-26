@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/ee6004b20e4d9362.h"
+void __cdecl op_setcenteronmovement(GameScript *vm)
+{
+    Rec400 *r = &g_5a8080[g_5a7d8c];
+    ScriptValue v = vm->pop_inline();
+    switch (v.tag & 0xff) {
+    case 1: r->f0 = v.i; break;
+    case 2: r->f0 = v.i >> 8; break;
+    case 4: r->f0 = (int)v.f; break;
+    default: vm->throw_error(0xe);
+    }
+    g_5aa254 = g_5a8080[g_5a7d8c].f0;
+}

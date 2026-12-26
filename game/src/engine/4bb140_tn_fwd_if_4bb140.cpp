@@ -1,0 +1,8 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/lp64.h"
+void G8Tn::f4bb140(LOM_VPI a)
+{
+    if (f4bb560() != 0)
+        ((G8Q8 *)((char *)this + (8008)))->f51f440(a);
+}

@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/g1crec.h"
+struct G1DS2 {
+    char p[0x1c];
+    char lom_gap_0[20]; G1DNode *head;
+    void art_reapply_all_4286d0(int a, int b);
+};
+void G1DS2::art_reapply_all_4286d0(int a, int b)
+{
+    G1DNode *n, *nx;
+    for (n = ((G1DSelf *)this)->head; n; n = nx) {
+        nx = n->next;
+        if (n->f10 & 0x1f) {
+            G1DDef *d = h427b80(n->id);
+            n->f428190(a, b, G1C(d, unsigned, 0x3c), (int *)G1C(d, lom_iptr, 0x40));
+        }
+    }
+}

@@ -1,0 +1,12 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/5fec2bdccf14dfc5.h"
+extern int g_583410;
+extern "C" void lom_sdtor_Cls7(void *, unsigned) __asm__("__ZN7T47e99016cls7_dtor_47e990Ej");
+void Cls7::scalar_dtor_slot(unsigned lom_fl) { lom_sdtor_Cls7(this, lom_fl); }
+Cls7::~Cls7()
+{
+    g_583410 -= 0xc4;
+    cleanup();
+}
+
+__asm__(".weak_definition __ZTV4Cls7");

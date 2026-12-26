@@ -1,0 +1,29 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/14ba969ad97f47b8.h"
+#include "../frozen/cc46b52705bed292.h"
+void G12Sl::f529780(void *x, G1AVm *vm, unsigned p3, int *p4)
+{
+    int i = 0;
+    if (0 < *(int *)((char *)&g_5aa12c + (31288))) {
+        do {
+            if (((G12Bs *)((char *)x + (104)))->f4beef0(i) != 0 && f529360(1, 0, i) != 0) {
+                G1AVm::G1AVmSv v;
+                v.tag = 1;
+                v.i = i;
+                if (vm->sp != 0) {
+                    G1AVm::G1AVmSv *s = vm->stack;
+                    int n = vm->sp - 1;
+                    vm->sp = n;
+                    s[n] = v;
+                } else {
+                    vm->err = 3;
+                    vm->f4d4550();
+                    vm->err = 0;
+                    vm->aux = 0;
+                }
+                vm->f4d05e0(p3, p4);
+            }
+            i++;
+        } while (i < *(int *)((char *)&g_5aa12c + (31288)));
+    }
+}

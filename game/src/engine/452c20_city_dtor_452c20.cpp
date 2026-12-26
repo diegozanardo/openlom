@@ -1,0 +1,13 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct T452c20 {
+    void dt() __asm__("__ZN4CityD1Ev");
+    T452c20 *city_dtor_452c20(unsigned fl);
+};
+T452c20 *T452c20::city_dtor_452c20(unsigned fl)
+{
+    dt();
+    if ((fl & 1) && this != 0)
+        eng_dbg_free(this, eng_dbg_file, 0x3eb, 0);
+    return this;
+}

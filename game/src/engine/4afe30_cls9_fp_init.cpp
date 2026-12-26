@@ -1,0 +1,52 @@
+#include "../../include/lom/unit.h"
+struct FP { int off; int type; };
+extern FP g_fp_583a08[];
+void cls9_fp_init()
+{
+    g_fp_583a08[0].off = 68;
+    g_fp_583a08[0].type = 0;
+    g_fp_583a08[1].off = 72;
+    g_fp_583a08[1].type = 3;
+    g_fp_583a08[2].off = 76;
+    g_fp_583a08[2].type = 0;
+    g_fp_583a08[3].off = 80;
+    g_fp_583a08[3].type = 0;
+    g_fp_583a08[4].off = 84;
+    g_fp_583a08[4].type = 0;
+    g_fp_583a08[5].off = 92;
+    g_fp_583a08[5].type = 0;
+    g_fp_583a08[6].off = 96;
+    g_fp_583a08[6].type = 0;
+    g_fp_583a08[7].off = 100;
+    g_fp_583a08[7].type = 0;
+    g_fp_583a08[8].off = 104;
+    g_fp_583a08[8].type = 3;
+    g_fp_583a08[9].off = 108;
+    g_fp_583a08[9].type = 3;
+    g_fp_583a08[10].off = 112;
+    g_fp_583a08[10].type = 0;
+    g_fp_583a08[11].off = 116;
+    g_fp_583a08[11].type = 0;
+    g_fp_583a08[12].off = 120;
+    g_fp_583a08[12].type = 0;
+    g_fp_583a08[13].off = 124;
+    g_fp_583a08[13].type = 0;
+    g_fp_583a08[14].off = 128;
+    g_fp_583a08[14].type = 0;
+    g_fp_583a08[15].off = 132;
+    g_fp_583a08[15].type = 0;
+    g_fp_583a08[16].off = 136;
+    g_fp_583a08[16].type = 0;
+    g_fp_583a08[17].off = 140;
+    g_fp_583a08[17].type = 0;
+    g_fp_583a08[18].off = 144;
+    g_fp_583a08[18].type = 0;
+    g_fp_583a08[19].off = 148;
+    g_fp_583a08[19].type = 0;
+    g_fp_583a08[20].off = 152;
+    g_fp_583a08[20].type = 3;
+    g_fp_583a08[21].off = 156;
+    g_fp_583a08[21].type = 3;
+    g_fp_583a08[22].off = 0;
+    g_fp_583a08[22].type = -1;
+}

@@ -1,0 +1,12 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+extern int g_5aee70;
+void G8Tn::f4c10e0()
+{
+    (*(int *)lom_pl_field(this, 0x15b8)) = -1;
+    f4bca80();
+    ((G8Bs *)((char *)this + (104)))->f4bee50(g_5aee70);
+    f4bee00();
+    G2C(int, 124) = 0;
+    (*(unsigned *)lom_pl_field(this, 0x15d8)) = (*(unsigned *)lom_pl_field(this, 0x15d8)) & 0xffffff7f;
+}

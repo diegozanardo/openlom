@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/lp64.h"
+int G7Map::f4a54e0(int *fp)
+{
+    if (fp == 0)
+        return 0;
+    int *p = &loc_count;
+    eng_fwrite(p, 4, 1, fp);
+    int i = 0;
+    if (0 < *p) {
+        do {
+            eng_fwrite((char *)LOM_LOCP(locs, i), 4, 1, fp);
+            if ((char)i == -1)
+                ((GameStateB9 *)&g_state)->f487730(fp);
+            i++;
+        } while (i < *p);
+    }
+    return 1;
+}

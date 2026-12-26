@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/a080a71934b7e9df.h"
+void __cdecl op_setregiontoinvade(GameScript *vm)
+{
+    W4a3B51d560 *o = (W4a3B51d560 *)w4a3_f51d8e0();
+    if (o == 0) {
+        vm->set_error_message(g_573e7c);
+        return;
+    }
+    int id;
+    ScriptValue v = vm->pop_inline();
+    if (!vmc_dec_int(&v, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    o->f51d570(id);
+}

@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_getbargraph(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int(&v, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    int *p = ((B4927c0 *)g_5a7b50)->f4927c0(id);
+    if (p == 0) {
+        vm->set_error_message(g_555fa0);
+        return;
+    }
+    VM_PUSH_LOCALVAL(vm, 1, p[( 8 )]);
+}

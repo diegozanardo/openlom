@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_setmultiplayeroption(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int a, b;
+    if (!vmc_dec_int(&v, &a))
+        goto err;
+    v = vm->pop_inline();
+    if (!vmc_dec_int(&v, &b)) {
+err:
+        vm->throw_error(0xe);
+        return;
+    }
+    ((B4b1c20 *)g_5aa64c)->f4b1c20((char)b, (char)a, 1);
+}

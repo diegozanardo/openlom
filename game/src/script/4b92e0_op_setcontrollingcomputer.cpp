@@ -1,0 +1,25 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_setcontrollingcomputer(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int a;
+    if (!vmc_dec_int(&v, &a))
+        goto err;
+    v = vm->pop_inline();
+    switch (v.tag & 0xff) {
+    case 1:
+        ((B4b9420 *)g_5aa12c)->f4b9420(v.i, a);
+        return;
+    case 2:
+        ((B4b9420 *)g_5aa12c)->f4b9420(v.i >> 8, a);
+        return;
+    case 4:
+        ((B4b9420 *)g_5aa12c)->f4b9420((int)v.f, a);
+        return;
+    default:
+        goto err;
+    }
+err:
+    vm->throw_error(0xe);
+}

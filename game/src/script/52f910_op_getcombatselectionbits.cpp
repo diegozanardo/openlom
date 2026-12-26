@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/69a87054a361fd60.h"
+void __cdecl op_getcombatselectionbits(GameScript *vm)
+{
+    int owner = g_5a7d90[g_5a7d8c].f0;
+    char *b = (char *)&g_584ae8 + g_5a7d8c * 0x400;
+    if (*(int *)(b + (146212)) != 3) {
+        vm->set_error_message(g_5743c4);
+        return;
+    }
+    unsigned bits = 0;
+    for (Entity *e = ((W4a1B4fbe60 *)g_5ae974)->f4fbe60(0, 0); e != 0; e = ((W4a1B4fbe60 *)g_5ae974)->f4fbe60(e, 0)) {
+        if (!((W4a1B421840 *)e)->f407d50() && *(int *)((char *)e + (144)) == owner && (*(unsigned char *)((char *)e + (96)) & 0x20))
+            bits |= 1 << *(unsigned char *)((char *)e + (2360));
+    }
+    VM_PUSH_LOCALVAL(vm, 1, bits);
+}

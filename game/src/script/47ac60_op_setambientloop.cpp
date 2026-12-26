@@ -1,0 +1,18 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_setambientloop(GameScript *vm)
+{
+    ScriptValue a = vm->pop_inline();
+    int v;
+    if (!vmc_dec_int(&a, &v)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    ScriptValue b = vm->pop_inline();
+    int i;
+    if (!vmc_dec_int(&b, &i)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    ((B4c4d30 *)(g_585b94 + ((lom_ix(i * 0xd0) - 0) / 208 * 224 + 0)))->f4c4d30(v);
+}

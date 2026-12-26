@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/59626d7c3427855b.h"
+int G1CRuns::f427880(int *pos, int clear)
+{
+    if (*pos < 0)
+        return 8;
+    unsigned char *c = p + *pos;
+    int b = *c;
+    if (clear)
+        *c = 0x10;
+    if (b & 8)
+        *pos = -1;
+    else
+        (*pos)++;
+    return b & 7;
+}

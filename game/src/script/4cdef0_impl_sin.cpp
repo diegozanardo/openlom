@@ -1,0 +1,19 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/ee6004b20e4d9362.h"
+#include <math.h>
+void GameScript::impl_sin()
+{
+    ScriptValue v = pop_inline();
+    double x;
+    if (!vm_num(v, &x)) { throw_error(0xe); return; }
+    v.f = (float)sin(x);
+    v.tag = 4;
+    if (sp != 0) {
+        ScriptValue *s = stack;
+        int n = sp - 1;
+        sp = n;
+        s[n] = v;
+        return;
+    }
+    throw_error(3);
+}

@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/engplayer.h"
+void __cdecl op_setplayergroupnumberobject(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int x;
+    if (!vmc_dec_int(&v, &x)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    EngPlayer *p;
+    if (fetch_player(vm, &p))
+        *(int *)((char *)p + (160)) = x;
+}

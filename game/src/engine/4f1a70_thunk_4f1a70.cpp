@@ -1,0 +1,10 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/0b2dcdf4b1eafc53.h"
+struct G10T0 {
+    void jmp_thunk_4f1a70();
+    void f4f1a80() __asm__("__Z17clear_pair_4f1a80v");
+};
+void G10T0::jmp_thunk_4f1a70()
+{
+    f4f1a80();
+}

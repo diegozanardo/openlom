@@ -1,0 +1,13 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/e98e3db1ba9b0f7c.h"
+void __cdecl op_maxunittypes(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int a;
+    if (!vmc_dec_int(&v, &a)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    if (!((B524100 *)&g_5cd2ec)->f524100(a))
+        vm->set_error_message(g_574134);
+}

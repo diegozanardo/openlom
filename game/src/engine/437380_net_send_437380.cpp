@@ -1,0 +1,18 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/b5df001a05084232.h"
+#include "../../include/lom/lp64.h"
+void G2BNet::f437380(lom_iptr e, int p2, int p3, int p4, int p5, int p6)
+{
+    G2BMsg m;
+    m.a[2] = 0;
+    m.a[3] = 1;
+    m.a[0] = lom_cld(8, &(*(int *)(e + (144))));
+    m.a[1] = lom_cld(8, &(*(int *)(e + (80))));
+    m.a[5] = p4;
+    m.a[4] = p3;
+    m.a[7] = p6;
+    m.a[6] = p5;
+    m.a[8] = p2;
+    f4c5020(&m, 0x24);
+}

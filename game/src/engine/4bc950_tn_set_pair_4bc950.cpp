@@ -1,0 +1,8 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+int G8Tn::f4bc950(int a, int b)
+{
+    G2C(int, 5912) = a;
+    G2C(int, 5916) = b;
+    return 1;
+}

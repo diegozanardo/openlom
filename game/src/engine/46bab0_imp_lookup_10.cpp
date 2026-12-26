@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+struct __attribute__((aligned(8))) G3CImpRec10 {
+    char p[0x10];
+    char lom_gap_0[4]; int v;
+};
+struct G3CImpReg10 {
+    G3CImpRec10 *f492760(int) __asm__("__ZN8G6ImpArr7f492760Ei");
+};
+extern G3CImpReg10 g_5a7b50;
+struct __attribute__((aligned(8))) G3CImpKey10 {
+    int id;
+    int imp_lookup_10();
+};
+int G3CImpKey10::imp_lookup_10()
+{
+    G3CImpRec10 *r = g_5a7b50.f492760(id);
+    if (r == 0)
+        return 0;
+    return r->v;
+}

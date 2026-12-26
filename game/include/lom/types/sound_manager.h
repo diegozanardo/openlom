@@ -1,0 +1,97 @@
+#pragma once
+
+#include "../lp64.h"
+
+struct G4CSn;
+
+struct __attribute__((aligned(8))) SoundManager {
+    G4CSn *slotA[5];
+    G4CSn *slotB[50];
+    G4CSn *slotC[5];
+    int entA[5][7];
+    int entB[50][7];
+    int entC[5][7];
+    G4CSn *f780;
+    G4CSn *f784;
+    int f788;
+    unsigned char pad78c[4];
+    unsigned char blk[2240];
+    unsigned char pad1148[4];
+    int menu_mood;
+    unsigned char pad1150[24];
+    union {
+        G4CSn *f0fc0;
+        unsigned char stream[624];
+    };
+    unsigned timer;
+    int w13dc;
+    int in_pump;
+    char lock[24];
+    int mood, level;
+    char next[256];
+    char variant, part;
+    unsigned char pad1506[10];
+    float fa, fb;
+    int last_mood;
+    int flag;
+    unsigned char pad1510[8];
+    union { int f1368; int volume; };
+    union { int f136c; int w152c; };
+    union { int f1370; int speech_volume; };
+    int f1374;
+    int f1378;
+    unsigned char pad137c[20];
+    int show_name;
+    unsigned char pad1544[4];
+    char *path;
+    int f1398;
+    unsigned char pad139c[4];
+    int f139c;
+    int f13a0;
+    unsigned char pad13a4[4];
+    int f13a8;
+    int f13ac;
+    unsigned char pad13b0[12];
+    void *f13b4;
+    int f478920() __asm__("__ZN9G4CSndObj7f478920Ev");
+    void f478a20() __asm__("__ZN9G4CSndObj7f478a20Ev");
+    int f478b80(int id) __asm__("__ZN9G4CSndObj7f478b80Ei");
+    int f478570(int id, int *slot) __asm__("__ZN9G4CSndObj7f478570EiPi");
+    void f478f60(G4CSn *p) __asm__("__ZN9G4CSndObj7f478f60EP5G4CSn");
+    void f478ff0() __asm__("__ZN9G4CSndObj7f478ff0Ev");
+    void f479640() __asm__("__ZN9G4CSndObj7f479640Ev");
+    void f479a00(int v) __asm__("__ZN9G4CSndObj7f479a00Ei");
+    void f479d10(int v) __asm__("__ZN9G4CSndObj7f479d10Ei");
+    void f47a7b0() __asm__("__ZN9G4CSndObj7f47a7b0Ev");
+    void f47a830(int i) __asm__("__ZN9G4CSndObj7f47a830Ei");
+    void f47aed0(int i) __asm__("__ZN9G4CSndObj7f47aed0Ei");
+    void f47a8b0(int i, int x) __asm__("__ZN9G4CSndObj7f47a8b0Eii");
+    void f4b40b0(int i) __asm__("__ZN4G7Mu7f4b40b0Ei");
+    int f478410() __asm__("__ZN9G4CSndObj7f478410Ev");
+    void f4794b0(int v) __asm__("__ZN9G4CSndObj7f4794b0Ei");
+    int f478c00(int v) __asm__("__ZN5E1Snd15snd_play_478c00Ei");
+    void f47aea0(int k) __asm__("__ZN4G4CA7f47aea0Ei");
+    int f41ee00(int id) __asm__("__ZN5Pl41e14army_tu_41ee00Ei");
+    void f4b3cb0(unsigned a) __asm__("__ZN4G7Pq7f4b3cb0Ei");
+    void f478fb0() __asm__("__ZN4G4CS7f478fb0Ev");
+    void f4b3620(const char *s, int a) __asm__("__ZN4G7Pq7f4b3620EPci");
+    int f478990() __asm__("__ZN7T47899018army_helper_478990Ev");
+    int f478a70(int id) __asm__("__ZN5D1Snd18snd_alloc_c_478a70Ei");
+    char f4784f0() __asm__("__ZN5G4CS27f4784f0Ev");
+    void f479050(int *dst, G4CSn **pp) __asm__("__ZN4G4CS7f479050EPiPP6G4CRel");
+};
+
+static_assert(__builtin_offsetof(SoundManager, slotB) == 40, "exe +0x14: 478990 slot pointers");
+static_assert(__builtin_offsetof(SoundManager, slotC) == 440, "");
+static_assert(__builtin_offsetof(SoundManager, entA) == 480, "");
+static_assert(__builtin_offsetof(SoundManager, entB) == 620, "");
+static_assert(__builtin_offsetof(SoundManager, entC) == 2020, "");
+static_assert(__builtin_offsetof(SoundManager, f780) == 2160, "exe +0x780");
+static_assert(__builtin_offsetof(SoundManager, menu_mood) == 4428, "exe +0xfb0: 4b40b0 reads [ecx+0xfb0]");
+static_assert(__builtin_offsetof(SoundManager, f0fc0) == 4456, "exe +0xfc0: stream of the music object");
+static_assert(__builtin_offsetof(SoundManager, f1368) == 5416, "exe +0x1368: 479640 volume");
+static_assert(__builtin_offsetof(SoundManager, f1398) == 5472, "exe +0x1398");
+static_assert(__builtin_offsetof(SoundManager, f13b4) == 5512, "exe +0x13b4: 478a20 sound device, 4b3680 ds");
+static_assert(__builtin_offsetof(SoundManager, fa) == 5392, "exe +0x1350+448: 41ee00 side strength");
+static_assert(__builtin_offsetof(SoundManager, flag) == 5404, "exe 41ee00 flag");
+static_assert(__builtin_offsetof(SoundManager, f13a8) == 5492, "exe +0x13a8: 42d6b0");

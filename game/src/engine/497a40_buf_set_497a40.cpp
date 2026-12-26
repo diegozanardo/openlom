@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/6b3ead00d8dc0cf4.h"
+void G6Buf::f497a40(const char *src, int n)
+{
+    int sz = n + 1;
+    if (cap < sz) {
+        if (p != 0) {
+            ENG_FREE(p);
+            p = 0;
+        }
+        p = (char *)eng_dbg_alloc(sz, eng_dbg_file, 0x3fa, 0);
+    }
+    if (p != 0) {
+        cap = sz;
+        memmove(p, src, sz);
+    }
+}

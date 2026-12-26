@@ -1,0 +1,44 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/types/army_unit.h"
+struct ArmyH : ArmyUnit {
+    int army_tu_415770(ArmyH *o);
+};
+int ArmyH::army_tu_415770(ArmyH *o)
+{LOM_UNSHIFTED("src/eng/415940_army_tu_415940.cpp: view parted flow: A:__ZN5ArmyH14army_tu_415770EPS_:t + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp");
+    int s = 0;
+    if (o == 0 || o == this || o->owner != owner)
+        return 0;
+    if (((ArmyUnit *)this)->f4c1cf0() == 0 && ((ArmyUnit *)o)->f4c1cf0() == 0) {
+        int a = ((ArmyUnit *)this)->army_tu_4154a0() + ((ArmyUnit *)o)->army_tu_4154a0();
+        if (a > 3)
+            return 3;
+        int b = ((ArmyUnit *)o)->army_tu_415430();
+        b += ((ArmyUnit *)this)->army_tu_415430();
+        if (b > 3)
+            return 4;
+        if (f4c - b - a + o->f4c > 9)
+            return 5;
+        if (a > 0 && b > a)
+            return 6;
+        Entity *u = g_state.find(f5b4, 0);
+        Entity *v = g_state.find(o->f5b4, 0);
+        if (u != 0)
+            s = ( lom_cld ( 8 , & PF(u, int, 152 ) ));
+        if (v != 0)
+            s += PF(v, int, 152);
+        if (s > 3)
+            return 10;
+        if (u != 0 && v != 0 && PF(u, int, 2380) != PF(v, int, 2380))
+            return 7;
+        if (a > 0 && a * 3 < s - b - a + f4c + o->f4c)
+            return 8;
+        if (((ArmyUnit *)this)->army_tu_4155c0() != 0 && ((ArmyUnit *)o)->army_tu_4155c0() != 0)
+            return -1;
+        return 9;
+    }
+    s = 1;
+    if (((ArmyUnit *)this)->f4c1cf0() != 0 && ((ArmyUnit *)o)->f4c1cf0() != 0)
+        s = 2;
+    return s;
+}

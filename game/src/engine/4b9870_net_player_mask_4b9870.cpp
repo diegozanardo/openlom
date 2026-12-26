@@ -1,0 +1,31 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+unsigned G8Cn::f4b9870()
+{
+    unsigned m = 0;
+    int i = 1;
+    for (;;) {
+        G8N *n = G2C(G8N *, 19248);
+        int c;
+        if (n == 0 || (c = *(int *)((char *)n + (272))) < 1)
+            c = 1;
+        if (i > c)
+            break;
+        int h;
+        if (n != 0)
+            h = n->f4b7dd0();
+        else
+            h = 1;
+        if (i != h) {
+            int *e;
+            if (G2C(G8N *, 19248) != 0)
+                e = G2C(G8N *, 19248)->f4b7890(i);
+            else
+                e = 0;
+            if (e != 0 && e[1] != 0)
+                m |= 1 << i;
+        }
+        i++;
+    }
+    return m;
+}

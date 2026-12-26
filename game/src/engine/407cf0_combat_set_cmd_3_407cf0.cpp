@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/types/army_unit.h"
+int __stdcall combat_set_cmd_3_407cf0(int a, int b)
+{
+    ArmyUnit *o = g_state.find_unit(a, 0);
+    if (o == 0)
+        return 0;
+    if (g_state.find_unit(b, 0) == 0)
+        return 0;
+    o->fc2 = (short)b;
+    o->fc0 = 3;
+    o->fc1 = 0;
+    return 1;
+}

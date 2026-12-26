@@ -1,0 +1,32 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8dd0f4a884ff51f9.h"
+void __cdecl op_lbm(GameScript *vm)
+{
+    char *s;
+    char buf[300];
+    {
+        ScriptValue v = vm->pop_inline();
+        int e = vm->error_code;
+        vm->error_code = 0;
+        vm->error_aux = 0;
+        if (e != 0) {
+            s = 0;
+        } else if ((char)v.tag != 8) {
+            vm->throw_error(0xe);
+            s = 0;
+        } else {
+            s = v.s;
+        }
+    }
+    if (s != 0) {
+        int id = W4B3_PAGES->f491df0(s);
+        if (id < 0) {
+            c3_sprintf(buf, g_5726bc, s);
+            vm->set_error_message(buf);
+        }
+        ScriptValue o;
+        o.tag = 1;
+        o.i = id;
+        vm_push_valarg(vm, o);
+    }
+}

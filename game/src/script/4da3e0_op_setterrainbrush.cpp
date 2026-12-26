@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/af142e0764c98eea.h"
+void __cdecl op_setterrainbrush(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int x;
+    if (!vmc_dec_int(&v, &x)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    int *p = &g_5a7d90[g_5a7d8c].f4;
+    *p = x;
+    g_5a7d90[g_5a7d8c].f8 = 0;
+}

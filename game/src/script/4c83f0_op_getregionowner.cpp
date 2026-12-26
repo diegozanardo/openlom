@@ -1,0 +1,19 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/a080a71934b7e9df.h"
+void __cdecl op_getregionowner(GameScript *vm)
+{
+    int id;
+    ScriptValue v = vm->pop_inline();
+    if (!vmc_dec_int(&v, &id)) {
+        vm->raise_error(0xe);
+        return;
+    }
+    char *o = ((W4a3B4c5ec0 *)&g_5aef04)->f4c5ec0(id);
+    if (o == 0) {
+        vm->set_error_message(g_55da60);
+        VM_PUSH_LOCALVAL(vm, 1, -1);
+    } else {
+        int r = ((W4a3B4c8660 *)o)->f4c8660();
+        VM_PUSH_LOCALVAL(vm, 1, r);
+    }
+}

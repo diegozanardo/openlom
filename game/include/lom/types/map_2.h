@@ -1,0 +1,221 @@
+#pragma once
+
+struct Map_2 {
+    unsigned char pad000[4];
+    int track_vis;   
+    int f8;
+    unsigned char pad00c[8];
+    int wrap;   
+    int *neighbours;   
+    EntityTable table;   
+    void *cells;   
+    int cells_count;   
+    int cw;   
+    int ch;   
+    void *locs;   
+    int loc_count;   
+    int lw;   
+    int lh;   
+    int k74;   
+    int k78;   
+    int k7c;   
+    int k80;   
+    int k84;   
+    int k88;   
+    int k8c;   
+    int k90;   
+    int k94;   
+    int k98;   
+    int k9c;   
+    int ka0;   
+    int ka4;   
+    unsigned char pad0a8[8];
+    int view_x;   
+    int view_y;   
+    int view_w;   
+    int view_h;   
+    unsigned char pad0c0[24];
+    unsigned char tiledefs[40];   
+    char pmap_tail[1852];   
+
+    void f4a90b0(int a1);
+    int f4a91d0(int a1, int a2, int a3, int a4);
+    void f4a9220(int a1, int a2, int a3, int a4);
+};
+
+struct Map_3 {
+    unsigned char pad000[4];
+    int track_vis;   
+    unsigned char pad008[12];
+    int wrap;   
+    int *neighbours;   
+    EntityTable table;   
+    void *cells;   
+    int cells_count;   
+    int cw;   
+    int ch;   
+    void *locs;   
+    int loc_count;   
+    int lw;   
+    int lh;   
+    int k74;   
+    int k78;   
+    int k7c;   
+    int k80;   
+    int k84;   
+    int k88;   
+    int k8c;   
+    int k90;   
+    int k94;   
+    int k98;   
+    int k9c;   
+    int ka0;   
+    int ka4;   
+    unsigned char pad0a8[8];
+    int view_x;   
+    int view_y;   
+    int view_w;   
+    int view_h;   
+    unsigned char pad0c0[24];
+    unsigned char tiledefs[40];   
+    char pmap_tail[1852];   
+
+    int f4a52e0(void *a1, int a2);
+    void f4a90b0(int a1);
+    int f4a9ca0(int a1);
+};
+
+struct Mp2_2 {
+    int f4aba70(int a1, int a2, int a3, int a4);
+};
+
+struct NodeA {
+    unsigned char pad000[16];
+    unsigned f10;   
+    int *f14;   
+    int f18[1];   
+    unsigned char pad01c[36];
+    int f40;   
+    NodeA *next;   
+    int idx;   
+
+    void f40b0e0(void *a1);
+    int f40b180(int *a1);
+    int f40b2b0(int *a1);
+    void * operator_new(unsigned a1);
+    void operator_delete(void *a1);
+    void go(GameScript *a1);
+};
+
+struct NodeB {
+    unsigned char pad000[20];
+    unsigned f14;   
+    int *f18;   
+    int f1c[1];   
+    unsigned char pad020[36];
+    int f44;   
+    NodeB *next;   
+    int idx;   
+
+    void f40bb40(void *a1);
+    int f40bbe0(int *a1);
+    int f40bd10(int *a1);
+    void * operator_new(unsigned a1);
+    void operator_delete(void *a1);
+    void go(GameScript *a1);
+};
+
+struct Notify41 {
+    int class_id;   
+    int f08;   
+    int f0c;   
+    int f10;   
+    unsigned char pad014[8];
+    int location;   
+    int f20;   
+    int f24;   
+    int id;   
+    unsigned char pad02c[4];
+    unsigned flags;   
+    unsigned char pad034[8];
+    Entity *next;   
+    EntityTable *table;   
+    Entity *city_army;   
+    int owner;   
+    int f4c;
+    unsigned char pad050[20];
+    int f64;
+    int f68;
+    int f6c;
+    int f70;
+    unsigned char pad074[16];
+    int f84;
+
+    virtual void vslot1();
+    virtual void vslot2();
+    virtual void vslot3();
+    virtual void vslot4();
+    virtual void vslot5();
+    virtual void vslot6();
+    virtual void on_place();
+    virtual int write(void *a1);
+    virtual int read(void *a1);
+    virtual void vslot10();
+    virtual void vslot11();
+    virtual void vslot12();
+    virtual void vslot13();
+    virtual void vslot14();
+    virtual Entity * get_link();
+    virtual void vslot16();
+    virtual void vslot17();
+    virtual void vslot18();
+    virtual void vslot19();
+    void f47cc70(Entity *a1);
+    void f(void *a1);
+};
+
+struct Ob47c {
+    int class_id;   
+    char lom_gap_0[4]; int f08;   
+    char lom_gap_1[4]; int f0c;   
+    char lom_gap_2[4]; int f10;   
+    char lom_gap_3[4]; unsigned char pad014[8];
+    char lom_gap_4[8]; int location;   
+    char lom_gap_5[4]; int f20;   
+    char lom_gap_6[4]; int f24;   
+    char lom_gap_7[4]; int id;   
+    char lom_gap_8[4]; unsigned char pad02c[4];
+    char lom_gap_9[4]; unsigned flags;   
+    char lom_gap_10[4]; unsigned char pad034[8];
+    char lom_gap_11[8]; Entity *next;   
+    EntityTable *table;   
+    Entity *city_army;   
+    int owner;   
+    char lom_gap_12[4]; int f4c;   
+    unsigned char pad050[36];
+    int f74;   
+    int f78;   
+    int f7c;   
+
+    virtual void vslot1();
+    virtual void vslot2();
+    virtual void vslot3();
+    virtual void vslot4();
+    virtual void vslot5();
+    virtual void vslot6();
+    virtual void on_place();
+    virtual int write(void *a1);
+    virtual int read(void *a1);
+    virtual void vslot10();
+    virtual void vslot11();
+    virtual void vslot12();
+    virtual void vslot13();
+    virtual void vslot14();
+    virtual Entity * get_link();
+    virtual void vslot16();
+    virtual void vslot17();
+    virtual void vslot18();
+    virtual void vslot19();
+    float f47ced0(int a1);
+    void on_place_47d1a0();   
+};

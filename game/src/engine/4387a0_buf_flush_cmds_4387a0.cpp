@@ -1,0 +1,62 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/b5df001a05084232.h"
+#include "../frozen/0dd1d2c94f9f68ab.h"
+struct D1Q : G2BQ {
+    void buf_flush_cmds_4387a0(int p);
+};
+void D1Q::buf_flush_cmds_4387a0(int p)
+{
+    int last = -1;
+    unsigned mask = p;
+    for (;;) {
+        int sel = -1;
+        for (int side = 0; side < 2; side++) {
+            G2BA *q = side ? &b : &a;
+            for (int i = 0; i < q->f48; i++) {
+                int *e = q->f438390(i);
+                if (sel < 0 && e[0] >= 0) {
+                    sel = e[0];
+                    mask = 1 << e[1];
+                    e[0] = -1;
+                } else if (sel == e[0]) {
+                    mask |= 1 << e[1];
+                    e[0] = -1;
+                }
+            }
+        }
+        if (sel < 0)
+            return;
+        D1Ent *ent = (D1Ent *)((D1Reg *)&g_5aa12c)->f485080(sel, 0x2f);
+        if (last >= 0) {
+            ent->f420b80(last, 0x300040, mask, p, -1, 0);
+            continue;
+        }
+        int *te = (int *)g_5ae974.f4f6000(p);
+        if (te == 0)
+            return;
+        int k = ent->f4c6fc0()->direction(ent->location, te[(14)]);
+        if (k < 0)
+            k = 0;
+        int base = ent->location;
+        int cand = ent->f4c6fc0()->neighbours[k + base * 8];
+        last = cand;
+        if (ent->f420890(cand) && !ent->f4c6fc0()->has_entity(cand)) {
+        } else {
+            int i = 0;
+            int off = cand << 5;
+            int c2;
+            do {
+                c2 = *(int *)((char *)ent->f4c6fc0()->neighbours + off);
+                if (ent->f420890(c2) && !ent->f4c6fc0()->has_entity(last))
+                    break;
+                i++;
+                off += 4;
+            } while (i < 8);
+            if (i >= 8)
+                return;
+            last = c2;
+        }
+        ent->f420b80(last, 0x300040, mask, p, -1, 0);
+    }
+}

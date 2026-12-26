@@ -1,0 +1,22 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/c9ccc415a056f247.h"
+struct G1DS10 {
+    char p[0x1c];
+    char lom_gap_0[20]; G1DNode *head;
+    void art_run_script_each_428ba0(G1DVm *vm, unsigned a, int *b);
+};
+void G1DS10::art_run_script_each_428ba0(G1DVm *vm, unsigned a, int *b)
+{
+    G1DNode *cur, *nx;
+    for (cur = ((G1DSelf *)this)->head; cur; cur = nx) {
+        nx = cur->next;
+        *(long *)&g_5788c4 = (long)cur;
+        g_555d6c = cur->fc;
+        vm->f4d05e0(a, b);
+        int t = vm->f6c;
+        vm->f6c = vm->f70;
+        if (t != 0)
+            return;
+    }
+}

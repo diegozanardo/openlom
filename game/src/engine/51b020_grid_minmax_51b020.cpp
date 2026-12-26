@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/757fe46cc5cd6cf0.h"
+#define D2CELL(i, j) (rows[i][(j) * 2 + 1] >> 16)
+void D2Gr::f51b020(int *mn, int *mx)
+{
+    *mn = 0xff;
+    *mx = 0;
+    for (int i = 0; i < h; i++) {
+        for (int j = 0; j < w; j++) {
+            *mn = *mn < D2CELL(i, j) ? *mn : D2CELL(i, j);
+            *mx = *mx >= D2CELL(i, j) ? *mx : D2CELL(i, j);
+        }
+    }
+}

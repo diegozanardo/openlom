@@ -1,0 +1,11 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/6b3ead00d8dc0cf4.h"
+int __cdecl f547b90(const char *, const char *);
+int G6Ls::f49dd80(const char *s)
+{
+    for (int i = 0; i < n; i++) {
+        if (f547b90(v[i], s) == 0)
+            return i;
+    }
+    return -1;
+}

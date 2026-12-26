@@ -1,0 +1,10 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a8c4ddd2abf200f.h"
+void __cdecl op_armycastbreath(GameScript *vm)
+{
+    EngUnit *u;
+    if (fetch_unit(vm, &u)) {
+        int r = ((W2U *)u)->f407bb0(0);
+        VM_PUSH_LOCALVAL(vm, 1, r ? -1 : 0);
+    }
+}

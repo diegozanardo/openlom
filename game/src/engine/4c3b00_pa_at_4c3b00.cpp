@@ -1,0 +1,13 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/lp64.h"
+int *G8Pa::f4c3b00(int i)
+{
+    if (i >= 0 && i < cnt && data != 0)
+#ifdef __LP64__
+        return (int *)((LOM_UNSHIFTED("src/eng/4c3b00_pa_at_4c3b00.cpp:7: +: access through a polymorphic slot"), data + i));
+#else
+        return data + i;
+#endif
+    return 0;
+}

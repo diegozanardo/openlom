@@ -1,0 +1,41 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/6142b5eec1c93c4b.h"
+int G2BSel::f437760()
+{
+    unsigned t1, t2;
+    G2BSelEnt *o = g_5ae974.f4f6000(owner);
+    if (!o)
+        return 0;
+    loc = lom_cld(8, &(o->f1c));
+    G2BSelEnt *e = g_5ae974.f4fbed0(0);
+    int n = 0;
+    for (; e; e = g_5ae974.f4fbed0(e)) {
+        if (f4373e0(e, &t1))
+            n++;
+    }
+    if (n == 0)
+        return 0;
+    nrecs = 0;
+    if (cap < n) {
+        if (recs)
+            eng_dbg_free(recs, eng_dbg_file, 0x3f6, 0);
+        recs = (int *)eng_dbg_alloc(n << 4, eng_dbg_file, 0x3fa, 0);
+        if (!recs) {
+            cap = 0;
+            return 0;
+        }
+        cap = n;
+    }
+    G2BSelEnt *e2 = g_5ae974.f4fbed0(0);
+    for (; e2; e2 = g_5ae974.f4fbed0(e2)) {
+        if (f4373e0(e2, &t2)) {
+            recs[nrecs * 4] = lom_cld(8, &(e2->id));
+            recs[nrecs * 4 + 1] = lom_cld(8, &(e2->f1c));
+            recs[nrecs * 4 + 2] = 0x7ffffffe;
+            recs[nrecs * 4 + 3] = e2->f421880(t2);
+            nrecs++;
+        }
+    }
+    return 1;
+}

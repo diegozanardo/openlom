@@ -1,0 +1,56 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/c0b2c23063e60ef2.h"
+#ifdef __LP64__
+struct LomBltVT {
+    void *pad0[25];
+    long (__stdcall *f64)(W4b4Surf *, int *rect, int *desc, int flags, int ev);
+    void *pad1[6];
+    long (__stdcall *f80)(W4b4Surf *, void *p);
+};
+#define LOM_LOCKVT(s) ((LomBltVT *)(s)->vt)
+#else
+#define LOM_LOCKVT(s) ((s)->vt)
+#endif
+void __cdecl op_blttest(GameScript *vm)
+{
+    int rect[4];
+    int desc[0x1b];
+    W4b4Surf *s = (W4b4Surf *)g_58516c;
+    memset(desc, 0, sizeof(desc));
+    desc[0] = 0x6c;
+    if (!f4756f0(LOM_LOCKVT(s)->f64(s, 0, desc, 1, 0), g_572a4c))
+        return;
+#ifdef __LP64__
+    void *bits;
+    __builtin_memcpy(&bits, &desc[10], sizeof(bits));
+#else
+    void *bits = (void *)desc[9];
+#endif
+    memset(bits, 0xff, desc[2] * desc[3] * 2);
+    f4756f0(LOM_LOCKVT(s)->f80(s, bits), g_572a30);
+    int i;
+    rect[1] = 0;
+    rect[3] = 99;
+    for (i = 0; i < 100; i += 2) {
+        rect[2] = i + 1;
+        rect[0] = i;
+        W4b4Surf *d = (W4b4Surf *)g_58516c;
+        if (d->vt->f1c(d, i, 0, g_585170, rect, 0) == (long)0x887601c2) {
+            ((W2Res *)&g_res)->f475360();
+            d = (W4b4Surf *)g_58516c;
+            d->vt->f1c(d, i, 0, g_585170, rect, 0);
+        }
+    }
+    rect[0] = 0;
+    rect[2] = 99;
+    for (i = 100; i < 200; i += 2) {
+        rect[3] = i + 1;
+        rect[1] = i;
+        W4b4Surf *d = (W4b4Surf *)g_58516c;
+        if (d->vt->f1c(d, 0, i, g_585170, rect, 0) == (long)0x887601c2) {
+            ((W2Res *)&g_res)->f475360();
+            d = (W4b4Surf *)g_58516c;
+            d->vt->f1c(d, 0, i, g_585170, rect, 0);
+        }
+    }
+}

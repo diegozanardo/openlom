@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/direct.h"
+void G9Tm::f4c5af0()
+{
+    EnterCriticalSection(cs);
+    int i = 0;
+    if (cnt > 0) {
+        do {
+            arr[i].f4c5340();
+            i++;
+        } while (i < cnt);
+    }
+    LeaveCriticalSection(cs);
+}

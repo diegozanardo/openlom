@@ -1,0 +1,35 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/types/bldg_unit.h"
+struct Self : BldgUnit {
+    void bldg_switch_447360(int a);
+};
+void Self::bldg_switch_447360(int a)
+{
+    switch (f56) {
+    case 0:
+        f4473e0();
+        break;
+    case 1:
+        f4476c0();
+        break;
+    case 2:
+        bldg_tu_447b00();
+        break;
+    case 3:
+        f4485c0();
+        break;
+    case 4:
+        bldg_helper_448870();
+        break;
+    case 5:
+        bldg_helper_448a60();
+        break;
+    case 6:
+        bldg_helper_448c70(a);
+        break;
+    case 7:
+        bldg_helper_448e40(a);
+        break;
+    }
+}

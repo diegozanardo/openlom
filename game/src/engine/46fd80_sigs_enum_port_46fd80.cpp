@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/02f398e8120d2871.h"
+ 
+int g4ds_contains(const char *a, const char *b) __asm__("__Z13sigs_containsPKcS0_");
+int __stdcall sigs_enum_port(int, const char *name, int)
+{
+    if (!g4ds_contains(name, " LPT1")
+        && !g4ds_contains(name, " LPT2")
+        && !g4ds_contains(name, " LPT3")
+        && !g4ds_contains(name, " LPT4")
+        && !g4ds_contains(name, " COM1")
+        && !g4ds_contains(name, " COM2")
+        && !g4ds_contains(name, " COM3")
+        && !g4ds_contains(name, " COM4")) {
+        if (g_5d1e84->checkport(g_58325c))
+            g_583258 = g_58325c;
+    }
+    g_58325c++;
+    return 1;
+}

@@ -1,0 +1,23 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/lp64.h"
+extern char g_55d470[];
+void __cdecl op_networkgamename(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int_tp(v.tag, v.i, &id)) {
+        vm->raise_error(0xe);
+        return;
+    }
+    lom_iptr r;
+    if (g_5d1e84 != 0)
+        r = ((B4b7bc0 *)g_5d1e84)->f4b7bc0(id);
+    else
+        r = 0;
+    if (r == 0) {
+        vm->set_error_message((const char *)&g_55d470);
+        return;
+    }
+    VM_PUSH_LOCALVAL(vm, 8, LOM_SVP(LOM_I2P(char *, r)));
+}

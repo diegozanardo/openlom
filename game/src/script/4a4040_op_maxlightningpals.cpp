@@ -1,0 +1,12 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/f15d1546d5a17f87.h"
+void __cdecl op_maxlightningpals(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int_tp(v.tag, v.i, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    ((B4a2d20 *)g_584ca8)->f4a2d20(id);
+}

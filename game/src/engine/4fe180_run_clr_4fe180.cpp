@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/lp64.h"
+struct G10Rn {
+    char p[0x22ebc];
+    char lom_gap_0[820]; int a;
+    lom_iptr b;
+    void f4fe020() __asm__("__ZN5G10Cl10clr_4fe020Ev");
+    void run_clr_4fe180();
+};
+extern GameScript *g_5a7b78;
+void G10Rn::run_clr_4fe180()
+{
+    g_5a7b78->exec_value(a, LOM_SVSTORED(b));
+    f4fe020();
+}

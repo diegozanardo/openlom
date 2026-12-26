@@ -1,0 +1,18 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_getremapdata(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int(&v, &id)) {
+        vm->raise_error(0xe);
+        return;
+    }
+    int *r = ((B4928e0 *)g_5a7b50)->f4928e0(id);
+    if (r == 0) {
+        vm->set_error_message(g_55c598);
+        return;
+    }
+    VM_PUSH_LOCALVAL(vm, 1, r[1]);
+    VM_PUSH_LOCALVAL(vm, 1, r[0]);
+}

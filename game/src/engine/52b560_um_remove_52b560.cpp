@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/14ba969ad97f47b8.h"
+int G12UM::f52b560(int id)
+{
+    G12UM *t = this;
+    G12N10 *p = head;
+    if (p == 0)
+        return 0;
+    do {
+        if (p->a == id) {
+            t->head = p->next;
+            if (p != 0)
+                eng_dbg_free(p, eng_dbg_file, 0x3eb, 0);
+            return 1;
+        }
+        t = (G12UM *)&p->next;
+        p = p->next;
+    } while (p != 0);
+    return 0;
+}

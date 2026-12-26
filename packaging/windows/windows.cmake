@@ -1,0 +1,5 @@
+set(SDL3 "${LOM_SDL3}/lib/libSDL3.dll.a" CACHE FILEPATH "" FORCE)
+file(GLOB lom_zlib_src "${LOM_ZLIB}/*.c")
+add_library(z STATIC ${lom_zlib_src})
+target_compile_options(z PRIVATE -w -O2)
+cmake_language(DEFER CALL include ${LOM_WIN_DIR}/target.cmake)

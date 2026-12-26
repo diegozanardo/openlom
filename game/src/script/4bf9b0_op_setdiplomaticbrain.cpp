@@ -1,0 +1,22 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/af142e0764c98eea.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_setdiplomaticbrain(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int e = vm->error_code;
+    vm->error_code = 0;
+    vm->error_aux = 0;
+    if (e == 0) {
+        if ((char)v.tag != 6 || (v.tag & 0x100)) {
+            vm->throw_error(0x12);
+            v.tag = 0;
+        }
+    } else {
+        v.tag = 0;
+    }
+    g_584488.tag = v.tag;
+    LOM_SVW(g_584488, LOM_SVV(v));
+    if ((char)v.tag == 0)
+        vm->set_error_message(g_555764);
+}

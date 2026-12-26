@@ -1,0 +1,13 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/81a8a4086fb77763.h"
+int G2aBarter::f434920(int a, int b)
+{
+    int sum = 0;
+    int s = (a != f8) ? 1 - b : b;
+    G2aBItem *p = &it[s * 7];
+    for (int i = 0; i < 7; i++) {
+        sum += p->f4344a0(this, a, s);
+        p++;
+    }
+    return sum;
+}

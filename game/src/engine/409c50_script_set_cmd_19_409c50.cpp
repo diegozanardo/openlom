@@ -1,0 +1,25 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7f6918a98394cc00.h"
+struct __attribute__((aligned(8))) G1BEnt {
+    char p00[0x28];
+    char lom_gap_0[40]; int f28;
+    char lom_gap_1[4]; char p2c[4];
+    char lom_gap_2[4]; unsigned f30;
+    char lom_gap_3[4]; char p34[0x14];
+    char lom_gap_4[20]; int f48;
+    char lom_gap_5[4]; char p4c[0x74];
+    char lom_gap_6[108]; unsigned char fc0;
+    unsigned char fc1;
+    short fc2;
+};
+int __stdcall script_set_cmd_19_409c50(G1BEnt *a, G1BEnt *b)
+{
+    if ((~a->f30 & 0x100) != 0 && (~b->f30 & 0x100) != 0 && a->f48 != b->f48) {
+        int t = b->f28;
+        a->fc0 = 0x19;
+        a->fc1 = 0;
+        a->fc2 = (short)t;
+        return 1;
+    }
+    return 0;
+}

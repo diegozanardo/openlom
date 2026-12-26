@@ -1,0 +1,10 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+char *G8N::f4b8060(int i)
+{
+    if (G2C(int, 272) < 2 && i == 0)
+        return (char *)this + (276);
+    if (i >= 0 && i < G2C(int, 272))
+        return (char *)this + i * 0x25 + (24);
+    return 0;
+}

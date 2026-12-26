@@ -1,0 +1,77 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include "lom_platform.h"
+#include "lom_native.h"
+#include "lom_storm.h"
+#include "../lom_install.h"
+
+extern int lom_winmain(void *hinst, void *hprev, char *cmd, int show) __asm__("__Z14winmain_4ff8b0PvS_Pci");
+
+enum { SW_SHOWDEFAULT = 10, TAPE_FAILED = 97, DATA_FAILED = 96 };
+
+static int env_headless(void)
+{
+    const char *v = getenv("LOM_T3_HEADLESS");
+    if (v && v[0] && v[0] != '0') return 1;
+    v = getenv("SDL_VIDEODRIVER");
+    return v && !strcasecmp(v, "dummy");
+}
+
+static const char *first_env(const char *a, const char *b)
+{
+    const char *v = getenv(a);
+    return v ? v : getenv(b);
+}
+
+static char *join_args(int argc, char **argv)
+{
+    size_t n = 1;
+    for (int i = 1; i < argc; i++) n += strlen(argv[i]) + 1;
+    char *cmd = calloc(n + 1, 1);
+    if (!cmd) return NULL;
+    for (int i = 1; i < argc; i++) {
+        if (i > 1) strcat(cmd, " ");
+        strcat(cmd, argv[i]);
+    }
+    return cmd;
+}
+
+int main(int argc, char **argv)
+{
+    lom_config cfg;
+    memset(&cfg, 0, sizeof cfg);
+    cfg.ticks_origin = (uint32_t)(clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000000u);
+    const char *slash = argc > 0 && argv[0] ? strrchr(argv[0], '/') : NULL;
+#ifdef _WIN32
+    const char *back = argc > 0 && argv[0] ? strrchr(argv[0], '\\') : NULL;
+    if (back && (!slash || back > slash)) slash = back;
+#endif
+    cfg.exe_name = argc > 0 && argv[0] ? (slash ? slash + 1 : argv[0]) : NULL;
+    const char *rec = first_env("LOM_RECORD", "LOM_T1_RECORD");
+    const char *rep = rec ? NULL : first_env("LOM_REPLAY", "LOM_T1_REPLAY");
+    cfg.record_path = rec;
+    cfg.replay_path = rep;
+    int rc = lom_core_init(&cfg);
+    if (rc != LOM_OK && (rec || rep)) {
+        fprintf(stderr, "lom tape: cannot %s %s (rc %d)\n", rec ? "record to" : "replay", rec ? rec : rep, rc);
+        return TAPE_FAILED;
+    }
+    const char *lvl = getenv("LOM_T1_LOG_LEVEL");
+    if (lvl) lom_set_log_level(atoi(lvl));
+    lom_window_prefer_headless(env_headless() != 0);
+    lom_storm_set_path_resolver(lom_path_resolve);
+    if (!lom_install_boot(&argc, argv)) return DATA_FAILED;
+    lom_w32_iat_init();
+    lom_boot_mark("main entered, running static initialisers");
+    lom_native_run_xcu();
+    lom_boot_mark("static initialisers done");
+    char *cmd = join_args(argc, argv);
+    if (!cmd) return 1;
+    lom_boot_mark("WinMain entered");
+    int code = lom_winmain(NULL, NULL, cmd, SW_SHOWDEFAULT);
+    free(cmd);
+    lom_core_shutdown();
+    return code;
+}

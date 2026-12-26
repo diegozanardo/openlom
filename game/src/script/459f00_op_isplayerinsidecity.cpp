@@ -1,0 +1,29 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7ab137ff7f3844e0.h"
+void __cdecl isplayerinsidecity_q(GameScript *vm)
+{
+    ScriptValue v;
+    W4B1_POPR(vm, v);
+    int fx;
+    float f;
+    int id;
+    if (!script_value_decode(&v, &id, &fx, &f)) {
+        w4b1_raise(vm, 0xe);
+        W4B1_PUSH_RET(vm, 0, full);
+    }
+    {
+        int hi = g_5ae98c;
+        for (int i = g_5ae998; i <= hi; i++) {
+            char *e = ((W4b1_4f6000 *)g_5ae974)->f4f6000(i);
+            if (e != 0 && *(int *)(e + (8)) == 0 && *(int *)(e + (144)) == id && !((B407d50 *)e)->f407d50()) {
+                unsigned fl;
+                ((W4b1_4a9a60 *)g_5ae958)->f4a9a60(&fl, *(int *)(e + (56)));
+                if (fl & 0x1000)
+                    W4B1_PUSH_RET(vm, -1, full);
+            }
+        }
+        W4B1_PUSH_RET(vm, 0, full);
+    }
+full:
+    w4b1_raise(vm, 3);
+}

@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8fd097f790eb3f26.h"
+G7S12 *G7S12::f4b0a10()
+{
+    lom_cst(8, &(a0),  (0));
+    lom_cst(8, &(a8),  (0));
+    lom_cst(8, &(a10),  (0));
+    lom_cst(8, &(a18),  (-1));
+    lom_cst(8, &(a1c),  (-1));
+    lom_cst(8, &(a20),  (-1));
+    a24 = -1;
+    a28 = -1;
+    a2c = -1;
+    return this;
+}

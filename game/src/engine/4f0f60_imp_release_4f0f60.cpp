@@ -1,0 +1,19 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/0b2dcdf4b1eafc53.h"
+#include "../../include/lom/stride.h"
+#ifdef __LP64__
+#define IMG_ID (((LomImgRec *)this)->img)
+#define IMG_KIND (((LomImgRec *)this)->kind)
+#else
+#define IMG_ID a4
+#define IMG_KIND a8
+#endif
+void G10Ev::f4f0f60()
+{
+    G8Ob *o = ((G8Im *)&g_5a7b50)->f492850(IMG_ID);
+    if (o != 0) {
+        o->f49ab20();
+        IMG_KIND = -1;
+        ((G8Ra *)&g_584ae8)->f4f6670(o);
+    }
+}

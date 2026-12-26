@@ -1,0 +1,13 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a8c4ddd2abf200f.h"
+void __cdecl op_cleargroups(GameScript *vm)
+{
+    int id = g_combat_none;
+    EngPlayerRec *p = (id >= 0 && id < 16) ? &g_players[id] : 0;
+    if (p == 0)
+        return;
+    char *q = (char *)p + (5928);
+    if (q == 0)
+        return;
+    ((W2PG *)q)->f4986b0();
+}

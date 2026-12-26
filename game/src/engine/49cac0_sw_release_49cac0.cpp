@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/6b3ead00d8dc0cf4.h"
+void G6Sw::f49cac0()
+{
+    G6Dsc d;
+    if (sk.surf) {
+        d.sz = 0x6c;
+        d.fl = 0;
+        sk.surf->GetSurfaceDesc(&d);
+        g_58372c -= d.pitch * d.h;
+        sk.surf->Release();
+        sk.surf = 0;
+    }
+}

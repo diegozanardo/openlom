@@ -1,0 +1,37 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7ab137ff7f3844e0.h"
+void __cdecl op_createtemparmy(GameScript *vm)
+{
+    ScriptValue v;
+    W4B1_POPR(vm, v);
+    int id, fx;
+    float f;
+    if (!script_value_decode(&v, &id, &fx, &f)) {
+        vm->error_code = 0xe;
+        goto rep;
+    }
+    {
+        W4b1_Saver *e = (W4b1_Saver *)((B482ac0 *)g_5aa12c)->f482ac0(id, 0);
+        if (e == 0)
+            return;
+        void *fp = w4b1_fopen(((B505110 *)&g_dialog_reg)->f505110(6, -1), g_556168);
+        if (fp == 0)
+            return;
+        e->save(fp);
+        w4b1_fclose(fp);
+        fp = w4b1_fopen(((B505110 *)&g_dialog_reg)->f505110(6, -1), g_5572ec);
+        if (fp == 0)
+            return;
+        *(int *)g_5aa12c = g_55b1b0;
+        W4b1_Army *a = new W4b1_Army;
+        a->load(fp);
+        w4b1_fclose(fp);
+        W4B1_PUSH_RET(vm, lom_cld ( 8 , & ( *(int *)((char *)a + ( 80 ) ) )), full);
+    }
+full:
+    vm->error_code = 3;
+rep:
+    vm->report();
+    vm->error_code = 0;
+    vm->error_aux = 0;
+}

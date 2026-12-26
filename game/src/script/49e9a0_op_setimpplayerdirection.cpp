@@ -1,0 +1,35 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/82f11111a06aa9f0.h"
+void __cdecl op_setimpplayerdirection(GameScript *vm)
+{
+    int a, b, id;
+    {
+        ScriptValue t = vm->pop_inline();
+        if (!vmc_dec_int_v(t, &a)) {
+            vm->raise_error(0xe);
+            return;
+        }
+    }
+    {
+        ScriptValue v = vm->pop_inline();
+        int fx;
+        float ff;
+        if (!script_value_decode(&v, &b, &fx, &ff)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    {
+        ScriptValue t = vm->pop_inline();
+        if (!vmc_dec_int_v(t, &id)) {
+            vm->raise_error(0xe);
+            return;
+        }
+    }
+    W4b2Imp *p = ((W4b2_492880 *)g_5a7b50)->f492880(id);
+    if (p == 0) {
+        vm->set_error_message(g_55c8cc);
+        return;
+    }
+    ((W4b2ImpX *)p)->f49dc60(b, a);
+}

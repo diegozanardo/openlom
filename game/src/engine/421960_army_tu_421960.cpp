@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct Q {
+    int a(int, int) __asm__("__lom_abi_af2c2996b6");
+};
+struct Self : ArmyA {
+    int army_tu_421960();
+};
+int Self::army_tu_421960()
+{
+    int i, sum = 0;
+    for (i = 0; i < f4c; i++)
+        sum += ((Q *)&slots[i])->a(id, i);
+    return sum;
+}

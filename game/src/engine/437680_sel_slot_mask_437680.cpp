@@ -1,0 +1,30 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/6142b5eec1c93c4b.h"
+unsigned G2BSel::f437680(G2BSelArmy *a)
+{
+    unsigned mask = 0;
+    int want = -1;
+    if (a->f416a30() && !(flags & 0x2100))
+        return 0;
+    if (flags & 0x40000) {
+        G2BSelEnt *e = g_5aa12c.f482ac0(owner, 2);
+        if (!e)
+            want = -1;
+        else
+            want = e->f56;
+    }
+    for (int i = 0; i < a->n; i++) {
+        unsigned bit = 1 << i;
+        if (!(flags & 0x100)) {
+            if (a->slots[i].f525f10())
+                bit = 0;
+        }
+        if (want >= 0) {
+            if (!a->slots[i].f529180() || a->slots[i].f4e8bc0() != want)
+                bit = 0;
+        }
+        mask |= bit;
+    }
+    return mask;
+}

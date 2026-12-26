@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/types/army_unit.h"
+struct ArmyH : ArmyA {
+    void army_helper_401120();
+};
+void ArmyH::army_helper_401120()
+{
+    if (PF(this, int, 2200) == 4) {
+        if (PF(this, int, 200) == 6)
+            ((ArmyUnit *)((char *)this + (200)))->Self_go_404830(this);
+        else
+            ((ArmyUnit *)((char *)this + (200)))->army_helper_404d00(this);
+    } else
+        ((ArmyUnit *)((char *)this + (200)))->Self_go_404830(this);
+    PF(this, int, 192) = ((ArmyUnit *)this)->army_slot0_420470();
+}

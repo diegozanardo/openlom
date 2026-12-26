@@ -1,0 +1,23 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct Q {
+    int a() __asm__("__ZN5ArmyH14army_tu_415470Ev");
+    int b() __asm__("__ZN5G11Id10bit_521e30Ev");
+    int c() __asm__("__ZN5G11Id10bit_521e70Ev");
+};
+struct ArmyH : ArmyA {
+    int army_tu_4192c0();
+};
+int ArmyH::army_tu_4192c0()
+{
+    int i, min = 1000000;
+    int cnt = 0;
+    for (i = 0; i < f4c; i++)
+        if (((Q *)&slots[i])->a())
+            cnt++;
+    for (i = 0; i < f4c; i++)
+        if (((Q *)&slots[i])->b() || ((Q *)&slots[i])->c() || !cnt)
+            if (min >= slots[i].w[(5)])
+                min = slots[i].w[(5)];
+    return min != 1000000 ? min : 0;
+}

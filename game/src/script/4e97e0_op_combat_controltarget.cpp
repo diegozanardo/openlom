@@ -1,0 +1,23 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/c0b2c23063e60ef2.h"
+void __cdecl op_combat_controltarget(GameScript *vm)
+{
+    W4b4CEnt *u;
+    if (!fetch_unit(vm, (EngUnit **)&u))
+        return;
+    int last = (*(int *)(g_5ae974 + (48)));
+    for (int i = (*(int *)(g_5ae974 + (72))); i <= last; i++) {
+        W4b4CEnt *e = W4B4_CTAB->f4f6000(i);
+        if (e == 0 || e->dead != 0 || e->f407d50() != 0)
+            continue;
+        int d = u->slot0.f5228b0(u->id, 0) - e->slot0.f5228b0(e->id, 0);
+        if (d >= 2) {
+            int k = *(int *)(e->slot0.f521e00() + (456));
+            if ((k >= 6 && k == 9) || k >= 4) {
+                VM_PUSH_LOCALVAL(vm, 1, e->id);
+                return;
+            }
+        }
+    }
+    VM_PUSH_LOCALVAL(vm, 1, -1);
+}

@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_addambientsound(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int a, b;
+    if (!vmc_dec_int(&v, &a))
+        goto err;
+    v = vm->pop_inline();
+    if (!vmc_dec_int(&v, &b)) {
+err:
+        vm->throw_error(0xe);
+        return;
+    }
+    ((B47ac30 *)(g_585b94 + ((lom_ix(b * 0xd0) - 0) / 208 * 224 + 0)))->f47ac30(a);
+}

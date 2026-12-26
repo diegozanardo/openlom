@@ -1,0 +1,23 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/lp64.h"
+int *G8Tn::f4bdca0(int i, int kind)
+{
+    lom_iptr base;
+    switch (kind) {
+    case 0:
+        base = LOM_P2I(this) + ( 3372 );
+        break;
+    case 1:
+        base = LOM_P2I(this) + ( 3392 );
+        break;
+    case 2:
+        base = LOM_P2I(this) + ( 3412 );
+        break;
+    default:
+        return 0;
+    }
+    if (i >= 0 && i < 5)
+        return LOM_I2P(int *, base + i * 4);
+    return 0;
+}

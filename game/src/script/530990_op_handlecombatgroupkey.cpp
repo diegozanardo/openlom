@@ -1,0 +1,12 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/e98e3db1ba9b0f7c.h"
+void __cdecl op_handlecombatgroupkey(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int a;
+    if (!vmc_dec_int(&v, &a)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    ((B5305b0 *)((char *)&g_5a7d90 + (g_5a7d8c << 10)))->f5305b0(a);
+}

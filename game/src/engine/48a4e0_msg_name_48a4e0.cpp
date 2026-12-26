@@ -1,0 +1,12 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/dfa222b6b9e77691.h"
+extern char *g_55b898[];
+extern char g_583508[];
+int __cdecl f53a090(char *buf, const char *fmt, ...);
+char *__cdecl msg_name_48a4e0(int i)
+{
+    if (i >= 0 && i < 0x62)
+        return g_55b898[i];
+    f53a090(g_583508, "Unknown: gm_type %d", i);
+    return g_583508;
+}

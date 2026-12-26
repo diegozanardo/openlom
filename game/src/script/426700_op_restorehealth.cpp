@@ -1,0 +1,31 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7ab137ff7f3844e0.h"
+#include "../../include/lom/uslot.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_restorehealth(GameScript *vm)
+{
+    int id;
+    {
+        ScriptValue t = w4b1_pop(vm);
+        if (!vm_conv_int(t, &id)) {
+            vm->raise_error(0xe);
+            return;
+        }
+    }
+    ScriptValue v;
+    W4B1_POPM(vm, v);
+    int x, fx;
+    float f;
+    if (!script_value_decode(&v, &x, &fx, &f)) {
+        w4b1_raise(vm, 0xe);
+        return;
+    }
+    char *u;
+    if (!fetch_unit(vm, (EngUnit **)&u))
+        return;
+    ((W4b1_426590 *)u)->f426590(id, x);
+    if (((W4b1_420560 *)u)->f420560() && (*(unsigned char *)(u + (96)) & 0x20)
+        && *(int *)(u + (144)) == g_5a7d90[g_5a7d8c].f0
+        && LOM_UREALID(u) == ((W2Sel *)&g_5a7d90[g_5a7d8c])->f52d160())
+        g_vm_5a7b78->exec_checked(g_5a7be4.tag, LOM_SVV(g_5a7be4), 0);
+}

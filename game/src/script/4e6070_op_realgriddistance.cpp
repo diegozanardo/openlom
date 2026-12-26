@@ -1,0 +1,24 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/3103f5cfe3141d2f.h"
+void __cdecl op_realgriddistance(GameScript *vm)
+{
+    int y, x;
+    {
+        ScriptValue a = vm->pop_inline();
+        if (!vmc_dec_int_v(a, &y)) {
+            vm->raise_error(0xe);
+            return;
+        }
+    }
+    {
+        ScriptValue b = vm->pop_inline();
+        int f;
+        float g;
+        if (!script_value_decode(&b, &x, &f, &g)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    float r = g_state.map.euclid(x, y);
+    opsa_push_float(vm, r);
+}

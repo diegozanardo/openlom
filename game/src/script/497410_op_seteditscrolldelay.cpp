@@ -1,0 +1,18 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_seteditscrolldelay(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int a, b;
+    if (!vmc_dec_int(&v, &a))
+        goto err;
+    v = vm->pop_inline();
+    if (!vmc_dec_int(&v, &b)) {
+err:
+        vm->throw_error(0xe);
+        return;
+    }
+    char *o = ((B493360 *)g_5a7b50)->f493360(b);
+    if (o != 0)
+        *(int *)(o + (44)) = a;
+}

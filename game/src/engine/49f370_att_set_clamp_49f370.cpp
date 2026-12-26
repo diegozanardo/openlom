@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8fd097f790eb3f26.h"
+void G7Att::f49f370(int i, int x, int lim)
+{
+    if (lim < 0 || lim > 100)
+        lim = 0x32;
+    if (i > -1 && i < 10) {
+        if (x < lim) {
+            v[i] = lim;
+            return;
+        }
+        if (100 < x)
+            x = 100;
+        v[i] = x;
+    }
+}

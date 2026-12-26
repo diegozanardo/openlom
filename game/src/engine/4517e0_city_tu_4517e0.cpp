@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct T4517e0 : Entity {
+    int city_tu_4517e0();
+};
+int T4517e0::city_tu_4517e0()
+{
+    int r;
+    for (int i = 0; i < 8; i++) {
+        r = f4c6fc0()->loc_step(location, i, 0x80000);
+        if (r != location)
+            return r;
+    }
+    return -1;
+}

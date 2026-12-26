@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/f15d1546d5a17f87.h"
+void __cdecl op_incmultiplayeroption(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int_tp(v.tag, v.i, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    signed char *p = ((B4b1db0 *)g_5aa64c)->f4b1db0(id);
+    p[0] += p[3];
+    p[0] = p[0] < p[2] ? p[0] : p[2];
+    p[0] = p[0] > p[1] ? p[0] : p[1];
+}

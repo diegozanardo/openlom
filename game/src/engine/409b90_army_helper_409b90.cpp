@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct Q {
+    int a() __asm__("__ZN5G12Sl7f525f10Ev");
+    int b() __asm__("__ZN4G9En7f4e8bc0Ev");
+};
+struct ArmyH : ArmyA {
+    int army_helper_409b90();
+};
+int ArmyH::army_helper_409b90()
+{
+    Q *s = (Q *)&PF(this, char, 384);
+    return s->a() && s->b() == 1;
+}

@@ -1,0 +1,19 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_setbuttonsound(GameScript *vm)
+{
+    ScriptValue a = vm->pop_inline();
+    int w, id;
+    if (!vmc_dec_int(&a, &w)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    ScriptValue b = vm->pop_inline();
+    if (!vmc_dec_int(&b, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    char *o = ((B493330 *)g_5a7b50)->f493330(id);
+    if (o != 0)
+        *(int *)(o + (40)) = w;
+}

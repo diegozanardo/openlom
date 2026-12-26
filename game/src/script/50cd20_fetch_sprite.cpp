@@ -1,0 +1,56 @@
+#define LOM_VIEW_ee6004b20e4d9362_131 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_139 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_248 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_259 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_273 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_282 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_303 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_324 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_375 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_407 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_446 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_455 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_464 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_468 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_477 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_655 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_ee6004b20e4d9362_689 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_15 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ; return ( unsigned short * ) ( ( ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "include/lom/lp64.h:15: +: object of unknown layout" ) ; } } ) , ( char * ) t + 676
+#define LOM_VIEW_lp64_16 "src/eng/4166d0_army_tu_4166d0.cpp: view unknown step: A:__Z15lom_slot4c_nextl@src/eng/4166d0_army_tu_4166d0.cpp:0 + 0x0 as T:Ar428@src/eng/428a90_army_helper_428a90.cpp" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0"
+#define LOM_VIEW_lp64_168 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_169 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_17 "src/eng/4209e0_army_best_score.cpp: view unknown step: A:__Z16lom_slot4c_nextpPc@src/eng/4209e0_army_best_score.cpp:0 + 0x0 as A:__ZN5G12Sl7f52b090Eii:t" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/426590_tu_426590.cpp: view unknown step: A:__Z16lom_slot4c_nextpPc@src/eng/426590_tu_426590.cpp:0 + 0x0 as T:B10bSlot@src/eng/41b6d0_army_tu_41b6d0.cpp" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/429560_art_find_in_army_429560.cpp: view unknown step: A:__Z16lom_slot4c_nextpPc@src/eng/429560_art_find_in_army_429560.cpp:0 + 0x0 as A:__ZN7G1DSelf7f428840Ei:t" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/42c260_art_notify_army_42c260.cpp: view unknown step: A:__Z16lom_slot4c_nextpPc@src/eng/42c260_art_notify_army_42c260.cpp:0 + 0x0 as T:G1DS42c1c0@src/eng/42c1c0_art_notify_all_42c1c0.cpp" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/42c290_art_notify_army_42c290.cpp: view unknown step: A:__Z16lom_slot4c_nextpPc@src/eng/42c290_art_notify_army_42c290.cpp:0 + 0x0 as T:G1DS42c210@src/eng/42c210_art_notify_all_42c210.cpp" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/4c2c80_merge_ents_4c2c80.cpp: view unknown step: A:__Z16lom_slot4c_nextpPc@src/eng/4c2c80_merge_ents_4c2c80.cpp:0 + 0x0 as A:__ZN5G12Sl7f529140Ev:t" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/4c05c0_repoman_impl.cpp: view unknown step: A:__Z16lom_slot4c_nextpPc@src/vm/4c05c0_repoman_impl.cpp:0 + 0x0 as A:__ZN5G12Sl7f529140Ev:t" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0"
+#define LOM_VIEW_lp64_170 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_171 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_175 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_195 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_222 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_23 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_lp64_49 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_103 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_125 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_20 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_29 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_30 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_51 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_85 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_86 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#define LOM_VIEW_prelude_88 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0" ) ; } } ) ;
+#include "../../include/lom/unit.h"
+#include "../frozen/ee6004b20e4d9362.h"
+int __cdecl fetch_sprite(GameScript *vm, EngSprite **out)
+{LOM_UNSHIFTED("src/vm/50cd20_fetch_sprite.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as P:836734@0");
+    *out = 0;
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int_tp(v.tag, v.i, &id)) {
+        vm->throw_error(0xe);
+        return 0;
+    }
+    *out = (EngSprite *)g_registry.find(id, 1);
+    if (!*out) {
+        vm->set_error_message(c3_msg_573a98);
+        return 0;
+    }
+    return 1;
+}

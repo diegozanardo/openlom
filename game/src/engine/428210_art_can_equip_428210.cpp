@@ -1,0 +1,19 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/c9ccc415a056f247.h"
+int G1DSelf::f428210(int *p)
+{
+    if (PF(h427b80(*p), unsigned char, 32) & 0x10)
+        return 1;
+    unsigned f = PF(h427b80(*p), unsigned, 32) & 0x1f;
+    unsigned m = 0;
+    for (G1DNode *n = head; n; n = n->next)
+        m |= n->f10 & 3;
+    if (m == 3)
+        return 0;
+    if ((f & 4) && m)
+        return 0;
+    if (f & 8)
+        return 1;
+    return (m & f) == 0;
+}

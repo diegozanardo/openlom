@@ -1,0 +1,22 @@
+#include "../../include/lom/unit.h"
+static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76};
+static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76};
+#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/lp64.h"
+#include "../../include/lom/uslot.h"
+extern char g_5aee6c[];
+void G12Z7::f52fe20()
+{LOM_UNSHIFTED("src/eng/52fe20_z7_art2_52fe20.cpp: view unknown step: V:__ZN5G12Z77f52fe20Ev:p:98495@src/eng/52fe20_z7_art2_52fe20.cpp + 0x0 as A:__ZN5G12Sl7f529140Ev:t");
+    int *p = f52d240();
+    if (p != 0 && p[(36)] == f00) {
+        int i = f52c8a0();
+        if (i >= 0) {
+            G12Cl *c = ((G12Sl *)(USLOT(p, i)))->f529180();
+            if (c != 0) {
+                unsigned *r = ((G12C4 *)&g_5aee6c)->f4efe80(c->f24);
+                if (r != 0)
+                    ((G12Rx *)r)->f4efeb0();
+            }
+        }
+    }
+}

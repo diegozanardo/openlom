@@ -1,0 +1,36 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8812f78e0e9e5d97.h"
+extern int g_5aea2c;
+struct D1Ar : ArmyC {
+    void f4117f0(unsigned fl) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
+};
+struct D1En : G4CEn {
+    void f415170(ArmyC *a, int v) __asm__("__ZN5ArmyU14army_tu_415170EPS_j");
+};
+void G4CLQ::f47c370(void *pv)
+{
+    int *p = (int *)pv;
+    ArmyC army;
+    int i = 0;
+    D1En *e = (D1En *)g_5aa12c.f485080(p[0], 0x6f);
+    if (e != 0 && e->f1c == p[4]) {
+        int a = p[4];
+        int b = p[5];
+        if ((PF(e, unsigned, 168) & 0x100000) == 0 || f4c6fc0()->f4b18c0(e, e->f1c, b, &p[9], &p[3]) == 0) {
+            e->f415170(&army, p[2]);
+            int ok = f4c6fc0()->f4b1490(&army, p);
+            ((D1Ar *)&army)->f4117f0(0);
+            if (ok == 0) {
+                p[3] = 0;
+            } else {
+                p[3] = f4c6fc0()->fc0;
+                if (p[3] >= g_5aea2c)
+                    p[3] = 0;
+                int n = p[3];
+                for (i = 0; i < n; i++)
+                    ((char *)p)[0x24 + i] = f4c6fc0()->f4b13a0(i);
+            }
+        }
+        f47bfe0(p);
+    }
+}

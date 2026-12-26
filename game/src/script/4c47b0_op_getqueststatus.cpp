@@ -1,0 +1,26 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8dd0f4a884ff51f9.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_getqueststatus(GameScript *vm)
+{
+    LOM_SLOT_DECL(vm)
+    GameScript *g = vm;
+    int fx;
+    float ff;
+    ScriptValue v = vm_pop_raise(g);
+    if (!script_value_decode(&v, LOM_SLOT_ADDR(vm), &fx, &ff)) {
+        g->throw_error(0xe);
+    } else {
+        if (!((W4b3_4c3b60 *)g_5cd2e0)->f4c3b60(LOM_SLOT(vm))) {
+            VM_PUSH_LOCALVAL(g, 1, -1);
+            return;
+        }
+        int i = ((W4b3_4c3ea0 *)&g_5aeedc)->f4c3ea0(LOM_SLOT(vm));
+        char *q = ((W4b3_4c3ed0 *)&g_5aeedc)->f4c3ed0(i);
+        if (q != 0) {
+            VM_PUSH_LOCALVAL(g, 1, ((W4b3_4c3be0 *)q)->f4c3be0());
+            return;
+        }
+    }
+    VM_PUSH_LOCALVAL(g, 1, -1);
+}

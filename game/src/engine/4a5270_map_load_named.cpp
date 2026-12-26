@@ -1,0 +1,21 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/lp64.h"
+int Map::load_named(lom_iptr id)
+{
+#ifdef __LP64__
+    void *buf = g_res.open_4fe6e0(LOM_I2P(char *, id));
+#else
+    void *buf = g_res.get(id);
+#endif
+    if (buf == 0)
+        return 0;
+    if (!load_buf(buf, 1)) {
+        eng_free(buf);
+        return 0;
+    }
+    eng_free(buf);
+    notify_loc(1);
+    g_locobs.fn_4c5ef0(lw, lh);
+    return 1;
+}

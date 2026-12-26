@@ -1,0 +1,43 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/65b4c3bdc940168a.h"
+void __cdecl op_settooltipborders(GameScript *vm)
+{
+    int rc[4];
+    {
+        int i;
+        float f;
+        ScriptValue v = ((W2c1VM *)vm)->pop_raise_inline();
+        if (!script_value_decode(&v, &rc[2], &i, &f)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    {
+        int i;
+        float f;
+        ScriptValue v = ((W2c1VM *)vm)->pop_raise_inline();
+        if (!script_value_decode(&v, &rc[3], &i, &f)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    {
+        int i;
+        float f;
+        ScriptValue v = ((W2c1VM *)vm)->pop_raise_inline();
+        if (!script_value_decode(&v, &rc[0], &i, &f)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    {
+        int i;
+        float f;
+        ScriptValue v = vm->pop_inline();
+        if (!script_value_decode(&v, &rc[1], &i, &f)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    ((B473a40 *)g_5a9e04)->f473a40(rc);
+}

@@ -1,0 +1,41 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+#include "../frozen/ba8bc24dce8e4a8f.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_grantintelspellknowledge(GameScript *vm)
+{
+    LOM_SLOT_DECL(vm)
+    struct Fr {
+        int b; int  a;
+        float fc; float  f10;
+        ScriptValue v;
+    } f;
+    GameScript *g = vm;
+    f.v = ((W2c1VM *)g)->pop_raise_inline();
+    if (!script_value_decode(&f.v, &f.a, (int *)&f.f10, &f.fc)) {
+        g->throw_error(0xe);
+        return;
+    }
+    f.v = ((W2c1VM *)g)->pop_raise_inline();
+    if (!script_value_decode(&f.v, &f.b, (int *)&f.fc, &f.f10)) {
+        g->throw_error(0xe);
+        return;
+    }
+    f.v = ((W2c1VM *)g)->pop_raise_inline();
+    if (!script_value_decode(&f.v, LOM_SLOT_ADDR(vm), (int *)&f.fc, &f.f10)) {
+        g->throw_error(0xe);
+        return;
+    }
+    int c = LOM_SLOT(vm);
+    EngPlayerRec *p = (c >= 0 && c < 16) ? &g_players[c] : 0;
+    if (p == 0) {
+        g->set_error_message(g_55c908);
+        return;
+    }
+    char *q = (f.b >= 0 && f.b < 16) ? (char *)p + ((lom_ix(f.b * 136) - 0) / 136 * 152 + 0) + (3440) : 0;
+    if (q == 0) {
+        g->set_error_message(g_55c8e0);
+        return;
+    }
+    ((B4bef40_d2 *)(q + (128)))->f4bef40(f.a);
+}

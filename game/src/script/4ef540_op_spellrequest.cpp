@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a8c4ddd2abf200f.h"
+#ifdef __LP64__
+#include "../../include/lom/lp64.h"
+extern "C" void lom_spell_push(void *nl, const void *src, int tag, unsigned long val);
+#endif
+void __cdecl op_spellrequest(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    if ((unsigned char)v.tag)
+#ifdef __LP64__
+        lom_spell_push(g_5ccff4, g_584c1c, (int)v.tag, LOM_SVV(v).v);
+#else
+        ((W2Sp *)g_5ccff4)->f4ef4f0(g_584c1c, v);
+#endif
+}

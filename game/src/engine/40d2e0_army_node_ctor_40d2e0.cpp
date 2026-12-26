@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7f6918a98394cc00.h"
+extern int g_578148;
+struct __attribute__((aligned(8))) G1BT {
+    char p00[0x40];
+    char lom_gap_0[64]; int f40;
+    G1BT *army_node_ctor_40d2e0();
+};
+G1BT *G1BT::army_node_ctor_40d2e0()
+{
+    g_578148 = g_578148 + 0x48;
+    lom_cst(8, &(f40),  (0));
+    return this;
+}

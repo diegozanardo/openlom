@@ -1,0 +1,24 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/a01f9f7cbc91b602.h"
+int G9Lt::f4ea0a0(int msg, int x, int y)
+{
+    n234 = f4e9f90(x, y);
+    switch (msg) {
+    case 0x200:
+        if (n230 != 0)
+            f4ea160(n220, n224, x, y);
+        break;
+    case 0x201:
+        n220 = x;
+        n224 = y;
+        n230 = 1;
+        f4ea160(x, y, x, y);
+        break;
+    case 0x202:
+        f4ea160(n220, n224, x, y);
+        n230 = 0;
+        n228 = 0;
+        break;
+    }
+    return 1;
+}

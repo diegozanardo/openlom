@@ -1,0 +1,22 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/dfa222b6b9e77691.h"
+extern char g_5cd2c4[];
+int __cdecl net_drop_from_48c3c0(unsigned a)
+{
+    int r = 0;
+    int n = ((G5Q *)&g_5cd2c4)->f4c4d00();
+    if (0 < n) {
+        do {
+            int keep = 1;
+            int *p = (int *)((G5Q *)&g_5cd2c4)->f4c4cf0();
+            if (*((unsigned char *)p + 7) == a && *(char *)(p + 1) != ':' && *(char *)(p + 1) != '>') {
+                r = 1;
+                keep = 0;
+            }
+            if (keep)
+                ((G5Q *)&g_5cd2c4)->f4c4c10(p);
+            n = n - 1;
+        } while (n != 0);
+    }
+    return r;
+}

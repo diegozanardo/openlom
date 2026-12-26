@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8dd0f4a884ff51f9.h"
+void __cdecl op_getregionfaiths(GameScript *vm)
+{
+    int id;
+    ScriptValue a = vm->pop_inline();
+    if (!vmc_dec_int_v(a, &id)) {
+        vm->raise_error(0xe);
+        return;
+    }
+    W4b3Region *r = ((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->f4c5ec0(id);
+    int n = 0;
+    for (int i = 0; i < 8; i++) {
+        if (r->f4c52c0(i)) {
+            VM_PUSH_LOCALVAL(vm, 1, i);
+            n++;
+        }
+    }
+    VM_PUSH_LOCALVAL(vm, 1, n);
+}

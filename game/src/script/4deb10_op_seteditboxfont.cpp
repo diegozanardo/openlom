@@ -1,0 +1,31 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8dd0f4a884ff51f9.h"
+void __cdecl op_seteditboxfont(GameScript *vm)
+{
+    int font, id;
+    {
+        ScriptValue a = vm->pop_inline();
+        if (!vmc_dec_int_v(a, &font)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    {
+        ScriptValue b = vm->pop_inline();
+        if (!vmc_dec_int_v(b, &id)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    W4b3Edit *e = W4B3_CTLS->f493360(id);
+    if (e == 0) {
+        vm->set_error_message(g_572904);
+        return;
+    }
+    W4b3Pic **f = W4B3_PAGES2->f492de0(font);
+    if (f == 0) {
+        vm->set_error_message(g_5728e8);
+        return;
+    }
+    e->f14 = f;
+}

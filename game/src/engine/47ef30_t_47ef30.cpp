@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/8812f78e0e9e5d97.h"
+int G4CT::f47ef30(unsigned char *s, int n)
+{
+    int r = b + d;
+    int dd = d;
+    for (int i = 0; i < n; i++) {
+        int t;
+        if (i == n - 1)
+            t = ent[s[i]].c - b;
+        else
+            t = ent[s[i]].f0;
+        r = r + (t + dd);
+    }
+    return r;
+}

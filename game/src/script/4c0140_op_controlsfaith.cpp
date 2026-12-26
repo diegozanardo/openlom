@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/engplayer.h"
+void __cdecl op_controlsfaith(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int(&v, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    EngPlayer *p;
+    if (!fetch_player(vm, &p))
+        return;
+    int r = ((B4c0110 *)p)->f4c0110(id) != 0 ? -1 : 0;
+    VM_PUSH_LOCALVAL(vm, 1, r);
+}

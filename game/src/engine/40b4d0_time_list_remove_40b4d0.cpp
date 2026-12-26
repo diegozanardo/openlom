@@ -1,0 +1,31 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7f6918a98394cc00.h"
+extern int g_555728;
+extern int g_578138;
+int G1BListA::f40b4d0(int id)
+{
+    if (mode != 0) {
+        if (id == g_555728) {
+            g_578138 = 1;
+            return 1;
+        }
+        return 0;
+    }
+    G1BNodeA *prev = 0;
+    G1BNodeA *c = head;
+    while (c != 0) {
+        if (c->idx == id) {
+            if (prev == 0) {
+                head = c->next;
+                f40b5d0(c);
+                return 1;
+            }
+            prev->next = c->next;
+            f40b5d0(c);
+            return 1;
+        }
+        prev = c;
+        c = c->next;
+    }
+    return 0;
+}

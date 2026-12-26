@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_enumcitiesinbarter(GameScript *vm)
+{
+    ScriptValue p = vm->pop_inline();
+    if ((char)p.tag == 0)
+        return;
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int(&v, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    ((B435c70 *)g_584cd4)->f435c70(vm, id, p.tag, LOM_SVV(p));
+}

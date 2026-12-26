@@ -1,0 +1,36 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/types/army_unit.h"
+struct Q {
+    int dead() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
+    int p506110(Entity *) __asm__("__ZN5G11Ah24army_flag29_clear_506110EP5G11Ag");
+};
+struct ArmyH : ArmyUnit {
+    void army_dispatch_target_403c50(Entity *a);
+    int nearest(int) __asm__("__lom_abi_b59a4afc61");
+};
+void ArmyH::army_dispatch_target_403c50(Entity *a)
+{
+    Entity *e = g_state.find(class_id, 0);
+    if (e == 0 || ((Q *)e)->dead()) {
+        ((ArmyUnit *)this)->army_helper_403c30(a);
+        return;
+    }
+    if (f0c < 0) {
+        lom_cst(8, &(f0c),  (nearest(class_id)));
+        if (f0c < 0) {
+            if (((ArmyUnit *)this)->army_helper_403880(a) != 0)
+                return;
+            ((ArmyUnit *)this)->army_strike_403a90(a);
+            return;
+        }
+        ((ArmyUnit *)this)->army_pursue_403920(a);
+        return;
+    }
+    Entity *t = g_state.find(f0c, 0);
+    if (t != 0 && !((Q *)t)->dead() && ((Q *)a)->p506110(t) && PF(t, int, 224) == class_id) {
+        ((ArmyUnit *)this)->army_pursue_403920(a);
+        return;
+    }
+    lom_cst(8, &(f0c),  (-1));
+}

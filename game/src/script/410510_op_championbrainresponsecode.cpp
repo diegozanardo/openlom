@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_championbrainresponsecode(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int id;
+    if (!vmc_dec_int_tp(v.tag, v.i, &id)) {
+        vm->raise_error(0xe);
+        return;
+    }
+    {
+        lom_iptr o = LOM_P2I(((B40f4e0 *)g_5aeed0)->f40f4e0(id));
+        if (o == 0) {
+            VM_PUSH_LOCALVAL(vm, 1, -1);
+        } else {
+            VM_PUSH_LOCALVAL(vm, 1, *(int *)o);
+        }
+    }
+}

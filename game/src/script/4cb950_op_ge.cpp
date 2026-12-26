@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/ee6004b20e4d9362.h"
+void __cdecl op_ge(GameScript *vm)
+{
+    ScriptValue b = vm->pop_inline();
+    ScriptValue a = vm->pop_inline();
+    double x, y;
+    if (!vm_num(a, &x)) { vm->throw_error(0xe); return; }
+    if (!vm_num(b, &y)) { vm->throw_error(0xe); return; }
+    ScriptValue r;
+    r.tag = 1;
+    r.i = (x >= y) ? -1 : 0;
+    if (vm->sp != 0) { ScriptValue *s = vm->stack; int n = vm->sp - 1; vm->sp = n; s[n] = r; return; }
+    vm->throw_error(3);
+}

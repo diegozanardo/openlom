@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/a3d8ea1f26fb7be0.h"
+void __cdecl op_compresscontainer(GameScript *vm)
+{
+    int id;
+    ScriptValue v = vm->pop_inline();
+    if (!vmc_dec_int(&v, &id)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    void *o = ((W4a2B4927f0 *)&g_reg_5a7b50)->f4927f0(id);
+    if (o)
+        ((W4a2B46cfd0 *)o)->f46cfd0();
+}

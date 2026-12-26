@@ -1,0 +1,11 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1db504221628be5f.h"
+#include "../../include/lom/engplayer.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_enumplayerheirs(GameScript *vm)
+{
+    EngPlayer *p;
+    ScriptValue v = vm->pop_inline();
+    if ((v.tag & 0xff) != 0 && fetch_player(vm, &p))
+        ((B4c0780 *)p)->f4c0780(vm, v.tag, LOM_SVV(v));
+}

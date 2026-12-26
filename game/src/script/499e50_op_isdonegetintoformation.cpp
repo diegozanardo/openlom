@@ -1,0 +1,31 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+#include "../frozen/ba8bc24dce8e4a8f.h"
+void __cdecl op_isdonegetintoformation(GameScript *vm)
+{
+    int x;
+    struct { int y; float f10; float fc; ScriptValue v; } T;
+    T.v = ((W2c1VM *)vm)->pop_raise_inline();
+    if (!script_value_decode(&T.v, &T.y, (int *)&T.fc, &T.f10)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    T.v = ((W2c1VM *)vm)->pop_raise_inline();
+    if (!script_value_decode(&T.v, &x, (int *)&T.f10, &T.fc)) {
+        vm->raise_error(0xe);
+        return;
+    }
+    EngPlayerRec *p = (x >= 0 && x < 16) ? &g_players[x] : 0;
+    if (p == 0) {
+        vm->set_error_message(g_55c710);
+        return;
+    }
+    char *q = (char *)p + (5928);
+    if (q == 0)
+        return;
+    if (((B498720_d2 *)q)->f498720(T.y) != 0) {
+        VM_PUSH_LOCALVAL(vm, 1, -1);
+    } else {
+        VM_PUSH_LOCALVAL(vm, 1, 0);
+    }
+}

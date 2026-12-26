@@ -1,0 +1,21 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_emptybarterslot(GameScript *vm)
+{
+    ScriptValue v = ((W2c4VM *)vm)->pop_raise_inline();
+    int id, fx;
+    float ff;
+    if (!script_value_decode(&v, &id, &fx, &ff)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    char *p = ((B432a60 *)g_584cd4)->f432a60(id, 0);
+    int i;
+    for (i = 0, p += 4; i < 7; i++, p += 6) {
+        if (*p == 0) {
+            VM_PUSH_LOCALVAL(vm, 1, i);
+            return;
+        }
+    }
+    VM_PUSH_LOCALVAL(vm, 1, -1);
+}

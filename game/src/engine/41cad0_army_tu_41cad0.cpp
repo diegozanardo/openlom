@@ -1,0 +1,35 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct Msg {
+    int id, f4, f8, fc, f10;
+};
+extern char *g_5a7b78;
+#ifndef __LP64__
+Entity *__stdcall find482ac0(int, int);
+#endif
+void __cdecl h41de50(Entity *, int, int, char *) __asm__("__Z14army_tu_41de50P6EntityiiPc");
+int __stdcall army_tu_41cad0(Msg *m)
+{
+#ifdef __LP64__
+    Entity *e = g_state.find(m->id, 0);
+#else
+    Entity *e = find482ac0(m->id, 0);
+#endif
+    if (!e)
+        return 0;
+    int x = m->fc, y = m->f10;
+    char *gs = g_5a7b78;
+    if (PF(gs, int, 168)) {
+        int n = --PF(gs, int, 168);
+        int *st = PF(gs, int *, 160);
+        lom_cst(8, &(st[(((lom_ix(n * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (x));
+        lom_cst(8, &(st[(((lom_ix(n * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (y));
+    } else {
+        PF(gs, int, 248) = 3;
+        ((GameScript *)gs)->report();
+        PF(gs, int, 248) = 0;
+        PF(gs, int, 288) = 0;
+    }
+    h41de50(e, m->f4, m->f8, g_5a7b78);
+    return 1;
+}

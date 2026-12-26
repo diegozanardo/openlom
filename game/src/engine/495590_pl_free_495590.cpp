@@ -1,0 +1,19 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/lp64.h"
+#pragma intrinsic(strlen)
+void G6Pl::f495590()
+{
+    if (a0 != 0 && (flags & 1) != 0) {
+        g_583648 -= pitch * h;
+        ENG_FREE(LOM_I2P(void *, a0));
+    }
+    if (z18 != 0 && a0 != 0 && (flags & 8) != 0)
+        f4756f0(z18->Unlock(LOM_I2P(void *, a0)), "m_surf->Unlock((LPVOID)m_ptr)");
+    if (z1c != 0) {
+        g_583648 -= strlen(z1c);
+        ENG_FREE(z1c);
+        z1c = 0;
+    }
+    f494610();
+}

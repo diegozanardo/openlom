@@ -1,0 +1,33 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/types/army_unit.h"
+extern EntityTable g_5ae974;
+extern int g_5ae98c, g_5ae998;
+struct G1BT : ArmyUnit {
+    int army_collect_group_407d90(int *out);
+};
+int G1BT::army_collect_group_407d90(int *out)
+{
+    int hi = g_5ae98c;
+    int first = -1;
+    for (int i = g_5ae998; i <= hi; i++) {
+        ArmyUnit *e = g_5ae974.get_army(i);
+        if (e != 0 && e->class_id == 0 && e->id == id) {
+            first = i;
+            break;
+        }
+    }
+    if (first < 0)
+        return 0;
+    int n = 0;
+    for (int j = first + 1; j <= hi; j++) {
+        ArmyUnit *e = g_5ae974.get_army(j);
+        if (e != 0 && e->class_id == 0 && e->owner == owner && (~e->flags & 0x100) != 0 && e->f407d60() == 0 && e->f407d80() == 0 && e->f420620() == 0) {
+            if (e->f431160(0) != 0)
+                return n;
+            n++;
+            *out++ = lom_cld(8, &(e->id));
+        }
+    }
+    return n;
+}

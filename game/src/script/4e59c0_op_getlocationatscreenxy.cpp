@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/3103f5cfe3141d2f.h"
+void __cdecl op_getlocationatscreenxy(GameScript *vm)
+{
+    struct Fr {
+        int f;
+        ScriptValue a;
+        int x; int  y;
+    } f;
+    GameScript *g = vm;
+    if (!g->pop_int(&f.y))
+        return;
+    f.a = g->pop_inline();
+    if (!vmc_dec_int_v(f.a, &f.x)) {
+        g->raise_error(0xe);
+        return;
+    }
+    int r = ((OhbMapPE *)&g_state.map)->f4a6180(f.x, f.y);
+    VM_PUSH_LOCALVAL(g, 1, r);
+}

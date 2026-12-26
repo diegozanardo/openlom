@@ -1,0 +1,27 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/f01b76ece436649e.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_setconfusedimage(GameScript *vm)
+{
+    LOM_SLOT_DECL(vm)
+    int a, c, fx;
+    float ff;
+    GameScript *g = vm;
+    ScriptValue v = g->pop_inline();
+    if (!vmc_dec_int_v(v, &c))
+        goto err;
+    ScriptValue w = g->pop_inline();
+    if (!script_value_decode(&w, LOM_SLOT_ADDR(vm), &fx, &ff)) {
+        g->throw_error(0xe);
+        return;
+    }
+    v = g->pop_inline();
+    if (!vmc_dec_int_v(v, &a)) {
+err:
+        g->raise_error(0xe);
+        return;
+    }
+    *(lom_iptr *)&g_5787e8 = ((B492760 *)g_5a7b50)->f492760(a);
+    g_5787f0 = LOM_SLOT(vm);
+    g_5787f4 = c;
+}

@@ -1,0 +1,34 @@
+#define LOM_BIND_0 __asm__("__ZN7T47e99016cls7_dtor_47e990Ej")
+#define LOM_BIND_1 __asm__("__ZN4Cls76vslot1Eii")
+#define LOM_BIND_2 __asm__("__ZN4Cls76vslot2Eii")
+#define LOM_BIND_3 __asm__("__ZN4Cls76vslot3EPi")
+#define LOM_BIND_4 __asm__("__ZN7Holder66vslot4Elii")
+#define LOM_BIND_5 __asm__("__ZN4Cls76vslot5Eiii")
+#define LOM_BIND_6 __asm__("__ZN4Cls76vslot6Ei")
+#define LOM_BIND_7 __asm__("__ZN4Cls76vslot7Ev")
+#define LOM_BIND_8 __asm__("__ZN4Cls76vslot8EPv")
+#define LOM_BIND_10 __asm__("__ZN4Cls77vslot10El")
+#define LOM_BIND_11 __asm__("__ZN4Cls77vslot11Ev")
+#define LOM_BIND_12 __asm__("__ZN4Cls77vslot13Ei")
+#define LOM_BIND_13 __asm__("__ZN7Holder67vslot14Ev")
+#define LOM_BIND_14 __asm__("__ZN7Holder67vslot15Ev")
+#define LOM_BIND_15 __asm__("__ZN7Holder67vslot16EPi")
+#define LOM_BIND_16 __asm__("__ZN4Cls77vslot17EP2Dc")
+#define LOM_BIND_17 __asm__("__ZN4Cls77vslot18EPi")
+#define LOM_BIND_18 __asm__("__ZN7Holder67vslot19Ev")
+#include "../../include/lom/unit.h"
+#include "../frozen/36e180bb0b6bfc5b.h"
+struct T47cda0 : Entity {
+    int rd(void *fp) __asm__("__ZN7T47cdd014cls7_tu_47cdd0EPv");
+};
+struct Cls7 : T47cda0 {
+    virtual int vslot9(void *fp);
+};
+int Cls7::vslot9(void *fp)
+{LOM_UNSHIFTED("src/eng/47cda0_cls7_read_47cda0.cpp: view parted base: T:T47cda0@src/eng/47cda0_cls7_read_47cda0.cpp + 0x0 as T:Entity@src/eng/47cda0_cls7_read_47cda0.cpp"); LOM_UNSHIFTED("src/eng/47cda0_cls7_read_47cda0.cpp: view parted flow: A:__ZN4Cls76vslot9EPv:t + 0x0 as T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp");
+    rd(fp);
+    g_state.map.insert_entity(this, location);
+    return 1;
+}
+
+__asm__(".weak_definition __ZTV4Cls7");

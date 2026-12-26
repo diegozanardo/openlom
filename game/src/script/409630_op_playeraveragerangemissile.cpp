@@ -1,0 +1,21 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/7603d275fd45e919.h"
+void __cdecl op_playeraveragerangemissile(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int a;
+    if (!vmc_dec_int(&v, &a)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    int r;
+    if (g_5aa7d4 == a) {
+        r = ((B409550 *)g_5ae958)->f409550(g_5aa7d4);
+    } else if (g_5aadb0 == a) {
+        r = ((B409550 *)g_5ae958)->f409550(g_5aadb0);
+    } else {
+        vm->set_error_message(g_555710);
+        r = 0;
+    }
+    VM_PUSH_LOCALVAL(vm, 1, r);
+}

@@ -1,0 +1,25 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/a01f9f7cbc91b602.h"
+void G9Ring::f4c4d40(int (*cmp)(char *, char *))
+{
+    if (f4c4d00() < 2)
+        return;
+    int swapped;
+    do {
+        swapped = 0;
+        int h = f5262b0();
+        char *a = f4c4cf0();
+        char *b = f4c4cf0();
+        while (b != 0) {
+            if (cmp(a, b) > 0) {
+                swapped = 1;
+                memcpy(tmp, a, esz);
+                memcpy(a, b, esz);
+                memcpy(b, tmp, esz);
+            }
+            a = b;
+            b = f4c4cf0();
+        }
+        f4c4d30(h);
+    } while (swapped);
+}

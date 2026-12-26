@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/types/army_unit.h"
+struct Self : Entity {
+    int army_tu_421840();
+};
+int Self::army_tu_421840()
+{
+    int n = ((ArmyUnit *)this)->army_best_score(location);
+    int t = ((ArmyUnit *)this)->army_slot_4209c0() * (n + 1);
+    if (t < 1)
+        t = 1;
+    return 100 / t;
+}

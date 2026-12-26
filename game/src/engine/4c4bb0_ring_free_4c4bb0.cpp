@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/a01f9f7cbc91b602.h"
+void G9Rb::f4c4bb0()
+{
+    if (p != 0) {
+        f53385e(p, eng_dbg_file, 0x3f6, 0);
+        p = 0;
+    }
+    if (q != 0) {
+        f53385e(q, eng_dbg_file, 0x3f6, 0);
+        q = 0;
+    }
+    b = 0;
+    a = 0;
+}

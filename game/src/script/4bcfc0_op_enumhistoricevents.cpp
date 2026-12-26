@@ -1,0 +1,24 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/f01b76ece436649e.h"
+#include "../../include/lom/lp64.h"
+void __cdecl op_enumhistoricevents(GameScript *vm)
+{
+    ScriptValue p = vm->pop_inline();
+    ScriptValue v = vm->pop_inline();
+    int id, fx;
+    float ff;
+    if (!script_value_decode(&v, &id, &fx, &ff)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    if (W2d1ClrErr(vm)) {
+        vm->set_error_message(g_55d814);
+        return;
+    }
+    EngPlayerRec *pl = (id >= 0 && id < 16) ? &g_players[id] : 0;
+    if (pl == 0) {
+        vm->set_error_message(g_55d814);
+        return;
+    }
+    ((B4bc970 *)pl)->f4bc970(vm, p.tag, LOM_SVV(p));
+}

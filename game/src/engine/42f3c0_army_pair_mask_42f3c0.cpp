@@ -1,0 +1,34 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/c9ccc415a056f247.h"
+int G1DArmyPair::f42f3c0(int side, int val, unsigned *mask)
+{
+    int n = 0;
+    *mask = 0;
+    int *p;
+    ArmyC *s;
+    switch (side) {
+    case 0:
+        p = u;
+        s = &a;
+        break;
+    case 1:
+        p = v;
+        s = &b;
+        break;
+    default:
+        return -1;
+    }
+    int i = 0;
+    if (0 < s->f4c) {
+        do {
+            if (*p == val) {
+                *mask = *mask | 1 << (i & 0x1f);
+                n++;
+            }
+            i++;
+            p++;
+        } while (i < s->f4c);
+    }
+    return n;
+}

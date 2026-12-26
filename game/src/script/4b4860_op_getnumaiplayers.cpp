@@ -1,0 +1,9 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a8c4ddd2abf200f.h"
+void __cdecl op_getnumaiplayers(GameScript *vm)
+{
+    signed char a = ((W2Gp *)g_5aa64c)->f4b1db0(1)->a;
+    signed char b = ((W2Gp *)g_5aa64c)->f4b1db0(1)->b;
+    int r = a * b;
+    VM_PUSH_LOCALVAL(vm, 1, r);
+}

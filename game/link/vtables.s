@@ -1,0 +1,519 @@
+.section __DATA,__const
+.globl __ZTV2C8
+.p2align 3
+__ZTV2C8:
+  .quad 0
+  .quad 0
+  .quad __ZN7T4f5ed016cls8_scalar_dtorEj
+  .quad __ZN7T4ba1e018cls8_vslot1_4ba1e0Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7T4ba20018cls8_vslot3_4ba200El
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4C4ba18cls8_vslot5_4ba2b0Eiii
+  .quad __ZN7Holder66vslot6Ei
+  .quad __ZN5G10An14ang_sub_4fbc30Ev
+  .quad __ZN8PathMark5writeEPv
+  .quad __ZN8PathMark4readEPv
+  .quad __ZN7Holder67vslot10El
+  .quad __ZN4Cls47vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4Cls47vslot13Ei
+  .quad __ZN7Holder67vslot14Ev
+  .quad __ZN7Holder67vslot15Ev
+  .quad __ZN7Holder67vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN7Holder67vslot19Ev
+.globl __ZTV4City
+.p2align 3
+__ZTV4City:
+  .quad 0
+  .quad 0
+  .quad __ZN7T452c2016city_dtor_452c20Ej
+  .quad __ZN4City6vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN4City6vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4City6vslot5Eiii
+  .quad __ZN4City6vslot6Ei
+  .quad __ZN4City6vslot7Ev
+  .quad __ZN4City6vslot8EPv
+  .quad __ZN4City6vslot9EPv
+  .quad __ZN7Holder67vslot10El
+  .quad __ZN4City7vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4City7vslot13Ei
+  .quad __ZN4City7vslot14Ev
+  .quad __ZN4City7vslot15Ev
+  .quad __ZN4City7vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN4City7vslot19Ev
+  .quad __lom_vtable_trap
+.globl __ZTV4Cls4
+.p2align 3
+__ZTV4Cls4:
+  .quad 0
+  .quad 0
+  .quad __ZN7T4ef6c016cls4_dtor_4ef6c0Ej
+  .quad __ZN7Holder66vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7Holder66vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4Cls46vslot5Eiii
+  .quad __ZN7Holder66vslot6Ei
+  .quad __ZN7Holder66vslot7Ev
+  .quad __ZN4Cls46vslot8EPv
+  .quad __ZN4Cls46vslot9EPv
+  .quad __ZN7Holder67vslot10El
+  .quad __ZN4Cls47vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4Cls47vslot13Ei
+  .quad __ZN7Holder67vslot14Ev
+  .quad __ZN7Holder67vslot15Ev
+  .quad __ZN7Holder67vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN7Holder67vslot19Ev
+.globl __ZTV4Cls7
+.p2align 3
+__ZTV4Cls7:
+  .quad 0
+  .quad 0
+  .quad __ZN7T47e99016cls7_dtor_47e990Ej
+  .quad __ZN4Cls76vslot1Eii
+  .quad __ZN4Cls76vslot2Eii
+  .quad __ZN4Cls76vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4Cls76vslot5Eiii
+  .quad __ZN4Cls76vslot6Ei
+  .quad __ZN4Cls76vslot7Ev
+  .quad __ZN4Cls76vslot8EPv
+  .quad __ZN4Cls76vslot9EPv
+  .quad __ZN4Cls77vslot10El
+  .quad __ZN4Cls77vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4Cls77vslot13Ei
+  .quad __ZN7Holder67vslot14Ev
+  .quad __ZN7Holder67vslot15Ev
+  .quad __ZN7Holder67vslot16EPi
+  .quad __ZN4Cls77vslot17EP2Dc
+  .quad __ZN4Cls77vslot18EPi
+  .quad __ZN7Holder67vslot19Ev
+.globl __ZTV4Cls9
+.p2align 3
+__ZTV4Cls9:
+  .quad 0
+  .quad 0
+  .quad __ZN7T4b020016cls9_dtor_4b0200Ej
+  .quad __ZN7Holder66vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN4Cls96vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4Cls96vslot5Eiii
+  .quad __ZN4Cls96vslot6Ei
+  .quad __ZN4Cls96vslot7Ev
+  .quad __ZN4Cls96vslot8EPv
+  .quad __ZN4Cls96vslot9EPv
+  .quad __ZN4Cls97vslot10El
+  .quad __ZN4Cls97vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4Cls97vslot13Ei
+  .quad __ZN7Holder67vslot14Ev
+  .quad __ZN7Holder67vslot15Ev
+  .quad __ZN7Holder67vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN7Holder67vslot19Ev
+  .quad __lom_vtable_trap
+.globl __ZTV4D1Ce
+.p2align 3
+__ZTV4D1Ce:
+  .quad 0
+  .quad 0
+  .quad __ZN4D1Vd12vdtor_4f5560Ej
+  .quad __ZN6G10Nop11nop1_4f2be0Ei
+  .quad __ZN6G10Nop11nop1_4f2be0Ei
+  .quad __ZN6G10Nop11nop2_4f2bf0Eii
+  .quad __ZN6G10Nop11nop0_4f2c00Ev
+.globl __ZTV4E4Ts
+.p2align 3
+__ZTV4E4Ts:
+  .quad 0
+  .quad 0
+  .quad __ZN5G11Lg12light_512300Eli
+  .quad __ZN4E4Vw7f519480Ei
+  .quad __ZN4E4Vw7f5190d0EP4E4Rl
+  .quad __ZN7E4GBase2v3El
+  .quad __ZN7E4GBase2v4Eii
+  .quad __ZN4S51718core_helper_517a50Eii
+  .quad __ZN4D2Gr7f519a10Ev
+  .quad __ZN4E4Lt17light_rows_519b30Ei
+  .quad __ZN4N5Vw7f519da0EiiPi
+  .quad __ZN7E4GBase2v9Ev
+  .quad __ZN7E4GBase3v10Eiiii
+  .quad __ZN8G3GLight3updEv
+  .quad __Z16const_one_4b6f10v
+  .quad __ZN6G3DDir24light_set_dir_normalizedEfff
+  .quad __ZN6G3DV6419light_load_preset_aEv
+  .quad __ZN6G3DV6419light_load_preset_bEv
+  .quad __ZN5G3ELt20light_dec_all_46a000Ec
+  .quad __ZN4G8Tn7f4bd210EPv
+  .quad __Z7op_noopP10GameScript
+  .quad __ZN5G3DLt20light_set_all_469f00Ei
+  .quad __ZN5G3DCV19light_set_color_allEi
+.globl __ZTV4G7Ni
+.p2align 3
+__ZTV4G7Ni:
+  .quad 0
+  .quad 0
+  .quad __ZN4G7Sd7f4b6840Eh
+  .quad __ZN3G8N7f4b7d40Ev
+  .quad __ZN8G4dsSigs2v2EPKc
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN6G10Nop11nop0_4f2c00Ev
+  .quad __ZN8G4dsSigs2v7Ev
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN8G2dStub221army_stub_ret0_44b470Eii
+  .quad __ZN8G4dsSigs3v11Eiii
+  .quad __ZN3G8N7f4b7930Ev
+  .quad __Z20army_stub_105_44b460v
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad __ZN3G8N7f4b9550Ei
+  .quad __ZN8G2dStub221army_stub_ret0_44b470Eii
+  .quad __ZN8G2dStub322army_stub_retm1_44b480Ei
+  .quad __ZN6G10Nop11nop2_4f2bf0Eii
+  .quad __ZN8G2dStub322army_stub_retm1_44b480Ei
+  .quad __ZN6G10Nop11nop2_4f2bf0Eii
+.globl __ZTV4G9Sd
+.p2align 3
+__ZTV4G9Sd:
+  .quad 0
+  .quad 0
+  .quad __ZN7T4ef6c016cls4_dtor_4ef6c0Ej
+  .quad __ZN7Holder66vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7Holder66vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4Cls46vslot5Eiii
+  .quad __ZN7Holder66vslot6Ei
+  .quad __ZN7Holder66vslot7Ev
+  .quad __ZN4Cls46vslot8EPv
+  .quad __ZN4Cls46vslot9EPv
+  .quad __ZN7Holder67vslot10El
+  .quad __ZN4Cls47vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4Cls47vslot13Ei
+  .quad __ZN7Holder67vslot14Ev
+  .quad __ZN7Holder67vslot15Ev
+  .quad __ZN7Holder67vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN7Holder67vslot19Ev
+.globl __ZTV5ArmyC
+.p2align 3
+__ZTV5ArmyC:
+  .quad 0
+  .quad 0
+  .quad __ZN4Self16army_dtor_419cd0Ej
+  .quad __ZN5ArmyC6vslot1Eii
+  .quad __ZN5ArmyC6vslot2Eii
+  .quad __ZN5ArmyC6vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN5ArmyC6vslot5Eiii
+  .quad __ZN5ArmyC6vslot6Ei
+  .quad __ZN5ArmyC6vslot7Ev
+  .quad __ZN5ArmyC6vslot8EPv
+  .quad __ZN5ArmyC6vslot9EPv
+  .quad __ZN5ArmyC7vslot10El
+  .quad __ZN5ArmyC7vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN5ArmyC7vslot13Ei
+  .quad __ZN5ArmyC7vslot14Ev
+  .quad __ZN5ArmyC7vslot15Ev
+  .quad __ZN5ArmyC7vslot16EPi
+  .quad __ZN5ArmyC7vslot17EP2Dc
+  .quad __ZN5ArmyC7vslot18EPi
+  .quad __ZN5ArmyC7vslot19Ev
+.globl __ZTV5BldgC
+.p2align 3
+__ZTV5BldgC:
+  .quad 0
+  .quad 0
+  .quad __ZN4Self16bldg_dtor_448590Ej
+  .quad __ZN7Holder66vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7Holder66vslot3EPi
+  .quad __ZN5BldgC6vslot4Elii
+  .quad __ZN5BldgC6vslot5Eiii
+  .quad __ZN5BldgC6vslot6Ei
+  .quad __ZN7Holder66vslot7Ev
+  .quad __ZN5BldgC6vslot8EPv
+  .quad __ZN5BldgC6vslot9EPv
+  .quad __ZN7Holder67vslot10El
+  .quad __ZN5BldgC7vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN5BldgC7vslot13Ei
+  .quad __ZN5BldgC7vslot14Ev
+  .quad __ZN5BldgC7vslot15Ev
+  .quad __ZN5BldgC7vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN5BldgC7vslot19Ev
+  .quad __lom_vtable_trap
+.globl __ZTV5D1CeA
+.p2align 3
+__ZTV5D1CeA:
+  .quad 0
+  .quad 0
+  .quad __ZN5G10Sv12sdtor_4f2c10Eh
+  .quad __ZN6G10Nop11nop1_4f2be0Ei
+  .quad __ZN6G10Nop11nop1_4f2be0Ei
+  .quad __ZN6G10Nop11nop2_4f2bf0Eii
+  .quad __ZN6G10Nop11nop0_4f2c00Ev
+.globl __ZTV5G10Dt
+.p2align 3
+__ZTV5G10Dt:
+  .quad 0
+  .quad 0
+  .quad __ZN5G11Lg12light_512300Eli
+  .quad __ZN4E4Vw7f519480Ei
+  .quad __ZN4E4Vw7f5190d0EP4E4Rl
+  .quad __ZN7E4GBase2v3El
+  .quad __ZN7E4GBase2v4Eii
+  .quad __ZN4S51718core_helper_517a50Eii
+  .quad __ZN4D2Gr7f519a10Ev
+  .quad __ZN4E4Lt17light_rows_519b30Ei
+  .quad __ZN4N5Vw7f519da0EiiPi
+  .quad __ZN7E4GBase2v9Ev
+  .quad __ZN7E4GBase3v10Eiiii
+  .quad __ZN8G3GLight3updEv
+  .quad __Z16const_one_4b6f10v
+  .quad __ZN6G3DDir24light_set_dir_normalizedEfff
+  .quad __ZN6G3DV6419light_load_preset_aEv
+  .quad __ZN6G3DV6419light_load_preset_bEv
+  .quad __ZN5G3ELt20light_dec_all_46a000Ec
+  .quad __ZN4G8Tn7f4bd210EPv
+  .quad __Z7op_noopP10GameScript
+  .quad __ZN5G3DLt20light_set_all_469f00Ei
+  .quad __ZN5G3DCV19light_set_color_allEi
+.globl __ZTV5G11Ev
+.p2align 3
+__ZTV5G11Ev:
+  .quad 0
+  .quad 0
+  .quad __ZN7T51139019tsprite_dtor_511390Ej
+  .quad __ZN7Holder66vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7Holder66vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN5Cls506vslot5Eiii
+  .quad __ZN7Holder66vslot6Ei
+  .quad __ZN7Holder66vslot7Ev
+  .quad __ZN5Cls506vslot8EPv
+  .quad __ZN5Cls506vslot9EPv
+  .quad __ZN5Cls507vslot10El
+  .quad __ZN5Cls507vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN5Cls507vslot13Ei
+  .quad __ZN5Cls507vslot14Ev
+  .quad __ZN5Cls507vslot15Ev
+  .quad __ZN5Cls507vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN5Cls507vslot19Ev
+.globl __ZTV5K8Cls
+.p2align 3
+__ZTV5K8Cls:
+  .quad 0
+  .quad 0
+  .quad __ZN7T4f5ed016cls8_scalar_dtorEj
+  .quad __ZN7T4ba1e018cls8_vslot1_4ba1e0Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7T4ba20018cls8_vslot3_4ba200El
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4C4ba18cls8_vslot5_4ba2b0Eiii
+  .quad __ZN7Holder66vslot6Ei
+  .quad __ZN5G10An14ang_sub_4fbc30Ev
+  .quad __ZN8PathMark5writeEPv
+  .quad __ZN8PathMark4readEPv
+  .quad __ZN7Holder67vslot10El
+  .quad __ZN4Cls47vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4Cls47vslot13Ei
+  .quad __ZN7Holder67vslot14Ev
+  .quad __ZN7Holder67vslot15Ev
+  .quad __ZN7Holder67vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN7Holder67vslot19Ev
+.globl __ZTV7C50c0b0
+.p2align 3
+__ZTV7C50c0b0:
+  .quad 0
+  .quad 0
+  .quad __ZN7T51139019tsprite_dtor_511390Ej
+  .quad __ZN7Holder66vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7Holder66vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN5Cls506vslot5Eiii
+  .quad __ZN7Holder66vslot6Ei
+  .quad __ZN7Holder66vslot7Ev
+  .quad __ZN5Cls506vslot8EPv
+  .quad __ZN5Cls506vslot9EPv
+  .quad __ZN5Cls507vslot10El
+  .quad __ZN5Cls507vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN5Cls507vslot13Ei
+  .quad __ZN5Cls507vslot14Ev
+  .quad __ZN5Cls507vslot15Ev
+  .quad __ZN5Cls507vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN5Cls507vslot19Ev
+.globl __ZTV7Holder6
+.p2align 3
+__ZTV7Holder6:
+  .quad 0
+  .quad 0
+  .quad __ZN7T4f59c09fn_4f59c0Ej
+  .quad __ZN7Holder66vslot1Eii
+  .quad __ZN7Holder66vslot2Eii
+  .quad __ZN7Holder66vslot3EPi
+  .quad __ZN7Holder66vslot4Elii
+  .quad __ZN4Cls46vslot5Eiii
+  .quad __ZN7Holder66vslot6Ei
+  .quad __ZN7Holder66vslot7Ev
+  .quad __ZN8PathMark5writeEPv
+  .quad __ZN8PathMark4readEPv
+  .quad __ZN7Holder67vslot10El
+  .quad __ZN4Cls47vslot11Ev
+  .quad __ZN7Holder67vslot12Eii
+  .quad __ZN4Cls47vslot13Ei
+  .quad __ZN7Holder67vslot14Ev
+  .quad __ZN7Holder67vslot15Ev
+  .quad __ZN7Holder67vslot16EPi
+  .quad __ZN7Holder67vslot17EP2Dc
+  .quad __ZN7Holder67vslot18EPi
+  .quad __ZN7Holder67vslot19Ev
+.globl __ZTV8G3GLight
+.p2align 3
+__ZTV8G3GLight:
+  .quad 0
+  .quad 0
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad _lom_crt_purecall
+  .quad __ZN8G3GLight3updEv
+  .quad __Z16const_one_4b6f10v
+  .quad __ZN6G3DDir24light_set_dir_normalizedEfff
+  .quad __ZN6G3DV6419light_load_preset_aEv
+  .quad __ZN6G3DV6419light_load_preset_bEv
+  .quad __ZN5G3ELt20light_dec_all_46a000Ec
+  .quad __ZN4G8Tn7f4bd210EPv
+  .quad __Z7op_noopP10GameScript
+  .quad __ZN5G3DLt20light_set_all_469f00Ei
+  .quad __ZN5G3DCV19light_set_color_allEi
+.globl __ZTV8G4dsSigs
+.p2align 3
+__ZTV8G4dsSigs:
+  .quad 0
+  .quad 0
+  .quad __ZN8G4dsSigs8del_dtorEi
+  .quad __ZN8G4dsSigs2v1Ev
+  .quad __ZN8G4dsSigs2v2EPKc
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN6G10Nop11nop0_4f2c00Ev
+  .quad __ZN8G4dsSigs2v7Ev
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
+  .quad __ZN8G2dStub221army_stub_ret0_44b470Eii
+  .quad __ZN8G4dsSigs3v11Eiii
+  .quad __ZN7J1Sigs27f470fe0Ev
+  .quad __Z20army_stub_105_44b460v
+  .quad __ZN6G10Nop11nop1_4f2be0Ei
+  .quad __ZN8G4dsSigs3v15Ev
+  .quad __ZN7J1Sigs27f46f3f0Ev
+  .quad __ZN8G4dsSigs3v17Ev
+  .quad __ZN8G4dsSigs3v18Ev
+  .quad __ZN8G4dsSigs3v19Ev
+  .quad __ZN7J1Sigs27f46f7c0EPhi
+  .quad __ZN7J1Sigs27f46f760EPh
+  .quad __Z17army_thunk_44b440v
+  .quad __ZN3G8N7f4b9550Ei
+  .quad __ZN8G2dStub221army_stub_ret0_44b470Eii
+  .quad __ZN8G2dStub322army_stub_retm1_44b480Ei
+  .quad __ZN6G10Nop11nop2_4f2bf0Eii
+  .quad __ZN8G2dStub322army_stub_retm1_44b480Ei
+  .quad __ZN6G10Nop11nop2_4f2bf0Eii
+.globl __ZTV9G4dsSigs2
+.p2align 3
+__ZTV9G4dsSigs2:
+  .quad 0
+  .quad 0
+  .quad __ZN9G4dsSigs29del_dtor2Ei
+  .quad __ZN7J1Sigs27f470210Ev
+  .quad __ZN9G4dsSigs22w2EPKc
+  .quad __ZN7J1Sigs27f470010Ei
+  .quad __ZN9G4dsSigs22w4EPKc
+  .quad __ZN7J1Sigs27f46ff80Ei
+  .quad __ZN7J1Sigs27f470e30Ev
+  .quad __ZN7J1Sigs27f470e00Ev
+  .quad __ZN7J1Sigs27f470c40Ei
+  .quad __Z7f470240i
+  .quad __ZN6G2cNet7m44a820Eii
+  .quad __ZN7J1Sigs27f470110EPciS0_
+  .quad __ZN7J1Sigs27f470fe0Ev
+  .quad __ZN7J1Sigs27f4712b0Ev
+  .quad __ZN7J1Sigs27f470f70EPh
+  .quad __ZN7J1Sigs27f4701f0Ev
+  .quad __Z16const_one_4b6f10v
+  .quad __Z16const_one_4b6f10v
+  .quad __ZN7J1Sigs27f4701c0Ev
+  .quad __ZN8G4dsSigs3v19Ev
+  .quad __ZN7J1Sigs27f471070EPci
+  .quad __ZN7J1Sigs27f471010EPh
+  .quad __ZN7J1Sigs27f471250Ev
+  .quad __ZN3G8N7f4b9550Ei
+  .quad __ZN7J1Sigs27f470b20EPii
+  .quad __ZN7J1Sigs27f471300Ei
+  .quad __ZN7J1Sigs27f4712e0Eii
+  .quad __ZN7J1Sigs27f471330Ei
+  .quad __ZN7J1Sigs27f471310Eii
+.text
+.globl __lom_vtable_trap
+.p2align 2
+__lom_vtable_trap:
+  stp x29, x30, [sp, #-16]!
+  mov x29, sp
+  mov x0, #2
+  adrp x1, __lom_vtable_trap_msg@PAGE
+  add x1, x1, __lom_vtable_trap_msg@PAGEOFF
+  mov x2, #64
+  bl _write
+  bl _abort
+.section __TEXT,__cstring
+__lom_vtable_trap_msg:
+  .ascii "lom trap: a generated vtable slot with no exe target was called\n"

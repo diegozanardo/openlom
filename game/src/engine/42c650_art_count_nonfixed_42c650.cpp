@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../frozen/c9ccc415a056f247.h"
+struct G1DS42c650 {
+    char p[0x1c];
+    char lom_gap_0[20]; G1DNode *head;
+    int art_count_nonfixed_42c650();
+};
+int G1DS42c650::art_count_nonfixed_42c650()
+{
+    int n = 0;
+    for (G1DNode *p = ((G1DSelf *)this)->head; p != 0; p = p->next)
+        if ((PF(h427b80(p->id), unsigned char, 32) & 0x10) == 0)
+            n++;
+    return n;
+}

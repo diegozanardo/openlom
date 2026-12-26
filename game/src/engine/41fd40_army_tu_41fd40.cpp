@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/types/c_g12sl.h"
+struct Self : ArmyA {
+    int army_tu_41fd40();
+};
+int Self::army_tu_41fd40()
+{
+    int i, min = 999, out;
+    for (i = 0; i < f4c; i++) {
+        ((G12Sl *)&slots[i])->f527e90(0x2e, &out);
+        if (min >= out)
+            min = out;
+    }
+    return min != 999 ? min : 0;
+}

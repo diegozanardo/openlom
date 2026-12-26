@@ -1,0 +1,20 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct __attribute__((aligned(8))) Rec58b {
+    char p[0x26];
+    char lom_gap_0[36]; short s26;
+    int f28; int  f2c;
+    char p30[0x58 - 0x30];
+char lom_gap_1[12]; };
+struct Rec58bArr {
+    int cap, count;
+    Rec58b *arr;
+    int bldg_tu_43c310(int a1, int s, int x, int y);
+};
+int Rec58bArr::bldg_tu_43c310(int, int s, int x, int y)
+{
+    for (int i = 0; i < count; i++)
+        if (arr[i].s26 == s && arr[i].f28 == x && arr[i].f2c == y)
+            return i;
+    return -1;
+}

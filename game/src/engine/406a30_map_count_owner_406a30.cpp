@@ -1,0 +1,16 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/types/c_g1bt.h"
+struct G1AM6A : Map {
+    int map_count_owner_406a30(int owner);
+};
+int G1AM6A::map_count_owner_406a30(int owner)
+{
+    int hi = table.max_used;
+    int n = 0;
+    for (int i = table.first_dynamic; i <= hi; i++) {
+        Entity *e = g_state.map.table.get(i);
+        if (e != 0 && e->class_id == 0 && e->owner == owner && ((G1BT *)e)->combat_unit_blocked_flags_407d50() == 0) n++;
+    }
+    return n;
+}

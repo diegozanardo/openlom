@@ -1,0 +1,24 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct Self {
+    int army_tu_421590();
+#ifdef __LP64__
+    void a(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+#else
+    int a(int);
+#endif
+};
+int Self::army_tu_421590()
+{
+#ifdef __LP64__
+    if (PF(this, int, 392) <= 0)
+        a(8);
+    else
+        a(7);
+    return 0;
+#else
+    if (PF(this, int, 0xc8) <= 0)
+        return a(8);
+    return a(7);
+#endif
+}

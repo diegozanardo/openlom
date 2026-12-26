@@ -1,0 +1,33 @@
+name: build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  macos:
+    name: macOS arm64
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh packaging/macos/build-app.sh
+  linux:
+    name: Linux x86-64 (early test build)
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - run: apt-get update && apt-get install -y clang lld llvm cmake ninja-build python3 pkg-config zlib1g-dev libsdl3-dev
+      - uses: actions/checkout@v4
+      - run: cmake -S game -B build-linux -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_ASM_COMPILER=clang -DLOM_FIND_INSTALL=ON
+      - run: ninja -C build-linux -j 3
+      - name: Calling convention test
+        run: |
+          python3 -B game/tools/thunktest.py . build-thunk --target elf-x86_64
+          clang++ -O0 -fsigned-char build-thunk/main.cpp build-thunk/thunks.s -o build-thunk/thunktest
+          build-thunk/thunktest
+  windows:
+    name: Windows x64, cross-built (early test build)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh packaging/windows/build.sh

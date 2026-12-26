@@ -1,0 +1,18 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+struct Rec20 {
+    int f0, f4, f8;
+    char p[0x20 - 12];
+};
+struct Rec20Arr {
+    int cap, count;
+    Rec20 *arr;
+    Rec20 *bldg_tu_43d300(int a, int b, int c);
+};
+Rec20 *Rec20Arr::bldg_tu_43d300(int a, int b, int c)
+{
+    for (int i = 0; i < count; i++)
+        if (arr[i].f0 == a && arr[i].f4 == c && arr[i].f8 == b)
+            return &arr[i];
+    return 0;
+}

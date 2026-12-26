@@ -1,0 +1,13 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/2b769eecb08d716e.h"
+extern float g_54dcd4, g_54dcd8, g_54dcdc;
+int G8Ent::f4c2a10(int x)
+{
+    float f = 0;
+    if (f4c1c50() == 1 && f4c1cc0() == 1)
+        f = g_54dcd4;
+    if (G2C(unsigned, 96) & 0x20000000)
+        f -= g_54dcd8;
+    f -= g_54dcdc;
+    return (int)(f * x);
+}

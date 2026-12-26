@@ -1,0 +1,14 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/types/c_g10ds.h"
+extern char g_573258[];
+void free_slot_4f5410(G10Ds **pp) __asm__("__Z16free_slot_4f5410PP5G10Fs");
+void free_slot_4f5410(G10Ds **pp)
+{
+    G10Ds *p = *pp;
+    if (p != 0) {
+        p->obj_destroy_4f5300();
+        eng_dbg_free(p, g_573258, 0x3eb, 0);
+        *pp = 0;
+    }
+}

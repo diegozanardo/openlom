@@ -1,0 +1,19 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+#ifdef __LP64__
+#define SLOT_RET char *
+#define SLOT_TAIL return
+#else
+#define SLOT_RET void
+#define SLOT_TAIL
+#endif
+struct SlotM : Slot4c {
+    SLOT_RET m() __asm__("__ZN1T16army_helper_nameEv");
+};
+struct ArmySl : ArmyA {
+    SLOT_RET army_slot_41da20();
+};
+SLOT_RET ArmySl::army_slot_41da20()
+{
+    SLOT_TAIL ((SlotM *)&slots[cur])->m();
+}

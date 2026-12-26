@@ -1,0 +1,37 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/65b4c3bdc940168a.h"
+void __cdecl op_getfatebits(GameScript *vm)
+{
+    int a, b, out;
+    {
+        int i1;
+        float f1;
+        ScriptValue v = ((W2c1VM *)vm)->pop_raise_inline();
+        if (!script_value_decode(&v, &a, &i1, &f1)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    {
+        int i2;
+        float f2;
+        ScriptValue v = ((W2c1VM *)vm)->pop_raise_inline();
+        if (!script_value_decode(&v, &b, &i2, &f2)) {
+            vm->throw_error(0xe);
+            return;
+        }
+    }
+    int r;
+    if (b == -13) {
+        r = ((B42f3c0 *)g_5adc50)->f42f3c0(0, a, &out);
+    } else if (b == -14) {
+        r = ((B42f3c0 *)g_5adc50)->f42f3c0(1, a, &out);
+    } else {
+        vm->set_error_message(g_555f08);
+        VM_PUSH_LOCALVAL(vm, 1, 0);
+        return;
+    }
+    if (r < 0)
+        vm->set_error_message(g_555f20);
+    VM_PUSH_LOCALVAL(vm, 1, out);
+}

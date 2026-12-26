@@ -1,0 +1,15 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a8c4ddd2abf200f.h"
+void __cdecl op_armyresponsecode(GameScript *vm)
+{
+    EngUnit *u;
+    if (fetch_unit(vm, &u)) {
+        int t;
+        int *p = (int *)((W2U *)u)->f4102e0(&t);
+        if (p == 0) {
+            VM_PUSH_LOCALVAL(vm, 1, -1);
+        } else {
+            VM_PUSH_LOCALVAL(vm, 1, *p);
+        }
+    }
+}

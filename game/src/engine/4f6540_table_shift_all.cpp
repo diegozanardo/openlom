@@ -1,0 +1,13 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/1a35c0926dc00392.h"
+void EntityTable::shift_all(int dx, int dy)
+{
+    if (slots == 0)
+        return;
+    for (int i = 0; i <= max_used; i++) {
+        if (slots[i] != 0) {
+            slots[i]->f0c += dx;
+            slots[i]->f10 += dy;
+        }
+    }
+}

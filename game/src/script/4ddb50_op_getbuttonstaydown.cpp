@@ -1,0 +1,17 @@
+#include "../../include/lom/unit.h"
+#include "../frozen/bba6d348506b66a5.h"
+void __cdecl op_getbuttonstaydown(GameScript *vm)
+{
+    ScriptValue v = vm->pop_inline();
+    int x;
+    if (!vmc_dec_int(&v, &x)) {
+        vm->throw_error(0xe);
+        return;
+    }
+    char *o = (char *)((B493330 *)g_5a7b50)->f493330(x);
+    if (o == 0) {
+        vm->set_error_message(g_572890);
+        return;
+    }
+    VM_PUSH_LOCALVAL(vm, 1, (*(int *)(o + ( 24 )) & 4) ? -1 : 0);
+}
