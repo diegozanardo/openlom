@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 extern ScriptValue g_5a7bc4[45];
 extern char g_5729dc[];
 void __cdecl op_setuserproc(GameScript *vm)

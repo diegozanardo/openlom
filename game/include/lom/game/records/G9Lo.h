@@ -1,0 +1,28 @@
+struct G9Lo {
+    int n;
+    int x4; int  x8; int  xc; int  x10;
+    int w[6];
+    G6Pl4 *o2c; G6Pl4  *o30;
+    G6Pl4 *a34[6];
+    G6Pl4 *b4c[6];
+    int i64; char lom_gap_0[4]; int  i68; char lom_gap_1[4]; int  i6c;
+    double d70;
+    int c78[6];
+    int d90[6];
+    int ia8; int  iac;
+    int e[7];
+    int tot; int  id0;
+    unsigned flags;
+    char pd8[0x150 - 0xd8];
+    int s150; int  s154;
+    void f4eb680(int a, int b);
+    void f4eb860(int *src);
+    void f4eb910();
+    int f4ebdf0(int x, int y);
+    int f4ebf80(int a, int b);
+    int f4ec110(int x, int y);
+    void f4ec1c0(int a, int b, int c);
+    int f4ec2b0(int msg, int x, int y);
+    int f4ec440();
+    int f4ec450();
+};

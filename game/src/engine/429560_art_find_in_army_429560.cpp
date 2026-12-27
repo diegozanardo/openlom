@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/lp64.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 G1DNode *G1DFA::f429560(int key, int *out)
 {
     int i = 0;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #include "../../include/lom/lp64.h"
 struct E1VmQ : GameScript {
     void f40adb0(ScriptValue *out) __asm__("__lom_abi_bc09d13cdd");

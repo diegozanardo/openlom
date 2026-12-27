@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/54b2335ab573336e.h"
+#include "../../include/lom/game/core/late_classes.h"
 #include "../../include/lom/direct.h"
 extern "C" char *__cdecl strcat(char *, const char *);
 extern "C" unsigned __cdecl strlen(const char *);

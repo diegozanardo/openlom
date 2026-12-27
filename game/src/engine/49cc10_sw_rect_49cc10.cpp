@@ -1,13 +1,13 @@
-#define LOM_VIEW_0b2dcdf4b1eafc53_784 p -> i
-#define LOM_VIEW_0b2dcdf4b1eafc53_789 p -> i
-#define LOM_VIEW_0b2dcdf4b1eafc53_826 p -> i
-#define LOM_VIEW_0b2dcdf4b1eafc53_876 v . i
-#define LOM_VIEW_0b2dcdf4b1eafc53_911 s [ n ] . tag = t
-#define LOM_VIEW_0b2dcdf4b1eafc53_912 s [ n ] . i = p
-#define LOM_VIEW_0b2dcdf4b1eafc53_947 p -> i
+#define LOM_VIEW_core_containers_784 p -> i
+#define LOM_VIEW_core_containers_789 p -> i
+#define LOM_VIEW_core_containers_826 p -> i
+#define LOM_VIEW_core_containers_876 v . i
+#define LOM_VIEW_core_containers_911 s [ n ] . tag = t
+#define LOM_VIEW_core_containers_912 s [ n ] . i = p
+#define LOM_VIEW_core_containers_947 p -> i
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/0b2dcdf4b1eafc53.h"
+#include "../../include/lom/game/core/containers.h"
 #define I5Fr G6Fr
 #else
 struct I5Fr {

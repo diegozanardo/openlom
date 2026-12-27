@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 #include "../../include/lom/lp64.h"
 void G2aBarter::f435dd0(G2aVm *vm, int pid, unsigned tag, lom_svpay payload)
 {

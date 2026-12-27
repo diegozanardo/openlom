@@ -17,7 +17,7 @@
 #define LOM_BIND_17 __asm__("__ZN5ArmyC7vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN5ArmyC7vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 #include "../../include/lom/types/army_unit.h"
 struct Q {
     int a(int, int, int *) __asm__("__lom_abi_b59eeafc86");

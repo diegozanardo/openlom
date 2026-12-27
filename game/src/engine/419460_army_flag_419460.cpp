@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct LoBL { unsigned lo : 8; unsigned rest : 24; };
 struct ArmyF : ArmyA {
     int army_flag_419460();

@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif
-#include "../frozen/cdfbbcd1edf492c3.h"
+#include "../../include/lom/game/battle/combat_script.h"
 #include "../../include/lom/lp64.h"
 extern unsigned g_5a7d1c;
 extern int g_5a7d20;

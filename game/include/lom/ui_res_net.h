@@ -1,6 +1,7 @@
 #pragma once
 #include "lp64.h"
 #include "fwd.h"
+#include "types/surf_rec.h"
 
 struct B10bSo {
     void *field000;
@@ -512,14 +513,7 @@ struct D4Rm {
     int f489b50(int);
 };
 
-struct D4Surf {
-    unsigned char *buf;
-    int field004;
-    char lom_gap_0[4]; int field008;
-    char lom_gap_1[4]; unsigned pitch;
-    char lom_gap_2[4]; int field010;
-    char lom_gap_3[4]; unsigned char flags;
-    unsigned char pad015[3];
+struct D4Surf : SurfRec {
     void f494a50(int, int, int, int, unsigned int);
     void f494e60(int, int, int, int, unsigned int);
 };
@@ -942,17 +936,6 @@ struct G10Fd {
 };
 
 struct G5Win2 {
-    G5Win2 *next;
-    unsigned fl4;
-    unsigned char pad008[4];
-    int fc;
-    int f10;
-    unsigned char pad014[40];
-    int ox;
-    int oy;
-    unsigned char pad044[8];
-    char *kids;
-    int nkids;
     void f48dc80(int, unsigned int, int);
     void f48dfc0(int);
     int f48e0a0(int, int);
@@ -980,7 +963,6 @@ struct G5Win2 {
 };
 
 struct G10Fn : G5Win2 {
-    unsigned char pad054[44];
     int f48fc00(unsigned int);
     void f490370(int);
     int f490290(int, int);
@@ -1014,15 +996,6 @@ struct G10Ps {
 };
 
 struct G10Rw {
-    G10Rw *next;
-    int f4;
-    int f8;
-    unsigned char pad00c[48];
-    int f3c;
-    int f40;
-    unsigned char pad044[8];
-    int f4c;
-    int f50;
     G10Rc * f48ec90(G10Rc *);
     void f48f020(void *);
     void f48f370(unsigned long, int);

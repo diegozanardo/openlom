@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 #ifdef __LP64__
 struct LomSlotDef4235e0 { void *vt; long long f4, f8; int fc; };
 #endif

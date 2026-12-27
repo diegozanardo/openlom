@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/army/turn_lists.h"
+#include "../../include/lom/game/items/artifacts.h"
 int G1DSelf::f428110(int key)
 {
     f24 |= 8;

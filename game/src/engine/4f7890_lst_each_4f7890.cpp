@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5cc9d4;
 struct G10E3 : Entity {
     char pad4c[4]; int k4c;

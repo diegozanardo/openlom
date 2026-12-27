@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 int G4CS2::f4784f0()
 {
     int ok = 0;

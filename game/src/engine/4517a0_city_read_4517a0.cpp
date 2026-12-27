@@ -17,7 +17,7 @@
 #define LOM_BIND_17 __asm__("__ZN7Holder67vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN4City7vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 struct T4517a0 : Entity {
     int pre(void *fp) __asm__("__ZN4City4readEPv");
     Map *get_map() __asm__("__ZN4G9Ct7f4c6fc0Ev");

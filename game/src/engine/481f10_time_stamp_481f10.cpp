@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern "C" __declspec(dllimport) unsigned __stdcall timeGetTime(void);
 #include "../../include/lom/direct.h"
 struct G5Gs7 : GameState { void time_stamp_481f10(); };

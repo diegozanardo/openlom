@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 extern "C" void *f539610(const char *, const char *);
 extern "C" int f539660(const void *, int, int, void *);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 G7S12 *G7S12::f4b0a10()
 {
     lom_cst(8, &(a0),  (0));

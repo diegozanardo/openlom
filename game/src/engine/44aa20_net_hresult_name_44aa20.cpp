@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 extern char g_579160[];
 const char *G2cNet::m44aa20(int hr)
 {

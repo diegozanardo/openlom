@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/c0b2c23063e60ef2.h"
+#include "../../include/lom/game/script/ops_w4b4.h"
 void __cdecl isgreattempleactive_q(GameScript *vm)
 {
     GameScript *g = vm;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d9495cb653590a3d.h"
+#include "../../include/lom/game/script/ops_h_d.h"
 void __cdecl op_maxterrainspritetypes(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();

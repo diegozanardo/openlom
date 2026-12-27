@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5cc9d4; extern long g_5ae94c;
 struct C4f7770 : Entity {
     char pad[0x68 - 0x4c];

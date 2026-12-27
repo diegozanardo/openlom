@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G10Cq { int f4c5e60(int) __asm__("__ZN4G9Tm7f4c5e60Ei"); int f4c5ec0(int) __asm__("__ZN4G9Tm7f4c5ec0Ei"); };
 struct __attribute__((aligned(8))) G10Ey {
     char p[0x1c];

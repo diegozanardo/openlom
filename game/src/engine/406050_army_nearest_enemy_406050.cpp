@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 struct G1AN6 {
     int f407d50() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
     int f506110(Entity *) __asm__("__ZN5G11Ah24army_flag29_clear_506110EP5G11Ag");

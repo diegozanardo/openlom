@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/nfield.h"
 #include "../../include/lom/types/sound_manager.h"
 extern int g_5cd2f0;

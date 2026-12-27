@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/82f11111a06aa9f0.h"
+#include "../../include/lom/game/script/ops_w4b2.h"
 void __cdecl op_setmaxitems(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();

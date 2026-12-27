@@ -7,6 +7,10 @@ extern float g_587728, g_58772c, g_587730;
 extern double g_54e9a0, g_54e998;
 extern int g_5ae9b4;
 extern char *g_5ae9ac;
+#ifdef __LP64__
+extern float g_lom_edge_worldx;
+extern float g_lom_edge_clipx;
+#endif
 struct E4V11 {
     float f[11];
 };
@@ -37,6 +41,10 @@ struct E4Cm2 {
 extern E4Cm2 *g_585174;
 int ViewCam::light_rows_519b30(int doit)
 {
+#ifdef __LP64__
+    g_lom_edge_worldx = 0.0f;
+    g_lom_edge_clipx = 0.0f;
+#endif
     if (rows == 0)
         return 0;
     f202b8 = rows[0][cw].x - rows[0][0].x;

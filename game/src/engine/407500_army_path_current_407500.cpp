@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #ifdef __LP64__
 extern "C" int *lom_path_pts(const void *path);
 #endif

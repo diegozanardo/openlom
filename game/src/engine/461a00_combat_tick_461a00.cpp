@@ -1,4 +1,4 @@
-#define LOM_VIEW_cdfbbcd1edf492c3_22 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/461a00_combat_tick_461a00.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:T@src/eng/50c7f0_tsprite_all_ready.cpp" ) ; } } ) ;
+#define LOM_VIEW_battle_combat_script_22 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/461a00_combat_tick_461a00.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:T@src/eng/50c7f0_tsprite_all_ready.cpp" ) ; } } ) ;
 #define LOM_VIEW_lp64_15 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/461a00_combat_tick_461a00.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:T@src/eng/50c7f0_tsprite_all_ready.cpp" ) ; } } ) ; return ( unsigned short * ) ( ( ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "include/lom/lp64.h:15: +: object of unknown layout" ) ; } } ) , ( char * ) t + 676
 #define LOM_VIEW_lp64_16 "src/eng/4166d0_army_tu_4166d0.cpp: view unknown step: A:__Z15lom_slot4c_nextl@src/eng/4166d0_army_tu_4166d0.cpp:0 + 0x0 as T:Ar428@src/eng/428a90_army_helper_428a90.cpp" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/461a00_combat_tick_461a00.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:T@src/eng/50c7f0_tsprite_all_ready.cpp"
 #define LOM_VIEW_lp64_168 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/461a00_combat_tick_461a00.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:T@src/eng/50c7f0_tsprite_all_ready.cpp" ) ; } } ) ;
@@ -21,7 +21,7 @@
 #define LOM_VIEW_prelude_86 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/461a00_combat_tick_461a00.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:T@src/eng/50c7f0_tsprite_all_ready.cpp" ) ; } } ) ;
 #define LOM_VIEW_prelude_88 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/461a00_combat_tick_461a00.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:T@src/eng/50c7f0_tsprite_all_ready.cpp" ) ; } } ) ;
 #include "../../include/lom/unit.h"
-#include "../frozen/cdfbbcd1edf492c3.h"
+#include "../../include/lom/game/battle/combat_script.h"
 #include "../../include/lom/lp64.h"
 struct __attribute__((aligned(8))) G3VEnt {
     char p0[0x30];

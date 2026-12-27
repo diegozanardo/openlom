@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ae3b19252f4e64ac.h"
+#include "../../include/lom/game/graphics/surfaces.h"
 #include "../../include/lom/types/army_unit.h"
 struct __attribute__((aligned(8))) D4Tm {
     char p0[0x48];

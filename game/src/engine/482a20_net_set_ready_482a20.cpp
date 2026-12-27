@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_G8Tn.h"
 struct G5PlC : G8Tn { };
 struct G5Res2 { int f48a400() __asm__("__ZN6G5GsAW15net_role_48a400Ev"); void f52cef0(int a, int b) __asm__("__ZN4D2Gn10sel_playerEii"); };

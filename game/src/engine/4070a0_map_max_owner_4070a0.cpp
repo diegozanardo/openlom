@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/army_unit.h"
 struct G1AM70 : Map {
     int map_max_owner_4070a0(int pl);

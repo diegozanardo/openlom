@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct GS {
     Entity *find(int, int) __asm__("__ZN9GameState4findEii");
     void d(void *) __asm__("__lom_abi_d039191f69");

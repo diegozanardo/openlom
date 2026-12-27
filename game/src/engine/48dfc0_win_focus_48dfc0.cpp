@@ -1,11 +1,11 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/direct.h"
 extern char g_5a7b50[];
 void G5Win::f48dfc0(int a)
 {
-    G5ImpP *o = ((G5ImpY *)&g_5a7b50)->f493360((int)LOM_WTAG(this, 0));
+    G5ImpP *o = ((G5ImpY *)&g_5a7b50)->f493360((int)(((lom_win *)(this))->f0c[0].f0));
     if (o != 0 && o->g10 != 0) {
         int *p = ((G5Reg *)&g_res)->f4754c0();
         if (p != 0) {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a8c4ddd2abf200f.h"
+#include "../../include/lom/game/script/ops_w2a.h"
 void __cdecl op_playmusic(GameScript *vm)
 {
     ScriptValue a = vm->pop_inline();
@@ -15,5 +15,5 @@ void __cdecl op_playmusic(GameScript *vm)
     } else {
         s = a.s;
     }
-    ((W2Mu *)g_585408)->f4b3620(s, 0);
+    ((W2Mu *)&g_585408)->f4b3620(s, 0);
 }

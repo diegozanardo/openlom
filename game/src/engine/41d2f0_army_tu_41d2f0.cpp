@@ -1,6 +1,8 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/types/army_unit.h"
+
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/types/c_d2bw.h"
 #include "../../include/lom/types/c_R1k.h"
@@ -15,7 +17,7 @@ struct Tb {
     Entity *f4fbe60(Entity *, int) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei");
 };
 extern Rec1k g_rec_5a8078[];
-struct ArmyQL : ArmyA {
+struct ArmyQL : ArmyUnit {
     void f4164e0(int, int) __asm__("__ZN5ArmyH14army_tu_4164e0Eii");
     int f4154a0() __asm__("__ZN5ArmyH14army_tu_4154a0Ev");
     int f415430() __asm__("__ZN5ArmyH14army_tu_415430Ev");
@@ -71,19 +73,19 @@ int CT::army_tu_41d2f0(ArmyA *e, int no)
             pn = 0;
         Tb *tab = (Tb *)&g_state.map.table;
         if (po) {
-            signed char c = PF(e, char, 2360);
+            signed char c = e->army().f5ac;
             if (c >= 0 && c < po->f4c) {
                 Entity *x = tab->f4fbe60(0, 0);
                 int found = 0;
                 while (x) {
-                    if (x != e && x->owner == e->owner && PF(x, char, 2360) == PF(e, char, 2360)) {
+                    if (x != e && x->owner == e->owner && x->army().f5ac == e->army().f5ac) {
                         found = 1;
                         break;
                     }
                     x = tab->f4fbe60(x, 0);
                 }
                 if (!found) {
-                    po->f4164e0(PF(e, char, 2360), found);
+                    po->f4164e0(e->army().f5ac, found);
                     x = tab->f4fbe60(0, 0);
                     while (x) {
                         if (x->owner == po->owner && x != e) {
@@ -102,12 +104,12 @@ int CT::army_tu_41d2f0(ArmyA *e, int no)
                                 } while (j < n);
                                 goto D1;
                                 F1:
-                                PF(x, char, 2360) = (char)j;
+                                x->army().f5ac = (char)j;
                                 ok = 1;
                                 D1:;
                             }
                             if (!ok)
-                                PF(x, char, 2360) = -1;
+                                x->army().f5ac = -1;
                         }
                         x = tab->f4fbe60(x, 0);
                     }
@@ -140,21 +142,21 @@ int CT::army_tu_41d2f0(ArmyA *e, int no)
                             } while (j < n);
                             goto D2;
                             F2:
-                            PF(x, char, 2360) = (char)j;
+                            x->army().f5ac = (char)j;
                             ok = 1;
                             D2:;
                         }
                         if (!ok)
-                            PF(x, char, 2360) = -1;
+                            x->army().f5ac = -1;
                     }
                     x = tab->f4fbe60(x, 0);
                 }
             } else
-                PF(e, char, 2360) = -1;
+                e->army().f5ac = -1;
         }
     } else {
         if (e->owner == ((R1k *)g_5a7d90)[g_5a7d8c].state && (PF(e, char, 96) & 0x20))
-            ((D2Bw *)&((R1k *)g_5a7d90)[g_5a7d8c])->bt_swap(PF(e, int, 80), -1);
+            ((D2Bw *)&((R1k *)g_5a7d90)[g_5a7d8c])->bt_swap(e->id, -1);
     }
     lom_cst(8, &(e->owner),  (no));
     return 1;

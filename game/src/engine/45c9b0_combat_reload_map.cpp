@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 struct G3MSub4d4c {
     void f40b620(GameScript *vm, unsigned v, int one) __asm__("__ZN8G1BListA7f40b620EPvjj");
 };

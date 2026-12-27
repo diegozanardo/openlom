@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f8285f94b2feb32a.h"
+#include "../../include/lom/game/script/ops_w4c4.h"
 extern "C" void *memset(void *, int, unsigned);
 extern "C" int memcmp(const void *, const void *, unsigned) __asm__("_lom_crt_memcmp");
 int W4c4Mg::f4b9010()

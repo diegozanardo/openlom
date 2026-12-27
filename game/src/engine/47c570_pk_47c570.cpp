@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 #define g_585408 g5_unused_585408
-#include "../frozen/6ccae1928be95a4c.h"
+#include "../../include/lom/game/net/net_ui_packet.h"
 #undef g_585408
 void __stdcall pk_47c570(int *p, int arg)
 {

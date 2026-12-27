@@ -1,0 +1,1455 @@
+#pragma once
+#include "../../types/sound_manager.h"
+#include "../core/script_values.h"
+#pragma once
+#pragma once
+#pragma once
+#pragma once
+#pragma once
+#pragma once
+
+#include "../records/EntityClass.h"
+
+struct Entity;
+struct Map;
+struct GameState;
+
+#include "../../types/entity.h"
+
+#include "../records/PathMark.h"
+
+#include "../../types/aux_base.h"
+
+struct ArmyUnit;
+struct BldgUnit;
+#include "../../types/entity_table.h"
+
+#include "../../types/cell.h"
+
+#include "../../types/loc.h"
+
+#include "../records/TileDefs.h"
+
+#include "../../types/map.h"
+
+#include "../../types/res_mgr.h"
+
+#include "../records/LocObs_2.h"
+#include "../records/MapGuard.h"
+
+#include "../records/Rec1k.h"
+
+#include "../../types/player.h"
+
+#include "../../types/game_state.h"
+
+extern GameState g_state;                        
+extern Entity g_bldg_neutral;                 
+extern char g_move_cs[];                         
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
+extern char eng_dbg_file[];                      
+void __stdcall eng_dbg_free(void *p, const char *file, int line, int z);     
+void *__stdcall eng_dbg_alloc(int, const char *, int, int);
+int __cdecl eng_fwrite(const void *p, int size, int n, void *fp);    
+int __cdecl eng_fread(void *p, int size, int n, void *fp);           
+void __cdecl eng_free(void *p);                  
+void __cdecl eng_qsort(void *base, int n, int size, int (__cdecl *cmp)(const void *, const void *));    
+int __cdecl entity_cmp_a(const void *a, const void *b);    
+int __cdecl entity_cmp_b(const void *a, const void *b);    
+extern unsigned char g_sort_mode;                
+extern int g_sort_flag;                          
+extern int g_total_bytes;                        
+extern MapGuard g_map_guard;                     
+extern ResMgr g_res;                             
+extern LocObs g_locobs;                          
+                             
+extern int g_5788c0;                             
+extern Rec1k g_rec_5a8078[];                     
+extern int g_5d3340;                             
+extern int g_5d3344;                             
+#define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
+
+#include "../../types/unit_slot.h"
+
+#define EF(T, o) (*(T *)((char *)this + (o)))
+
+#define PF(p, T, o) (*(T *)((char *)(p) + LOM_PFOFF(p, T, o)))
+
+#include "../../types/spr_obj.h"
+
+#include "../records/Holder6.h"
+
+#include "../records/SlotM6.h"
+
+#include "../records/MemA.h"
+
+#include "../../types/army.h"
+
+#include "../records/BldgC.h"
+
+#include "../../types/rec5c.h"
+
+#include "../records/Cls9.h"
+
+#include "../records/Cls7.h"
+
+#include "../../types/script_arg.h"
+
+#include "../records/Cls4.h"
+
+#include "../../types/city_slot.h"
+
+#include "../records/City.h"
+
+extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
+
+#include "../records/Map6.h"
+
+#include "../records/GS6.h"
+
+extern int g_5d2d60;
+#include "../records/Elem0c.h"
+#include "../records/Cls50.h"
+
+#pragma once
+
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_EXEC_VALUE_SYM __asm__("__ZN10GameScript13exec_value_svE11ScriptValue")
+#include "../../types/script.h"
+
+typedef void (__cdecl *ScriptOp)(GameScript *vm);
+
+inline void vm_push_valarg(GameScript *vm, ScriptValue v)
+{
+    if (vm->sp != 0) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp - 1;
+        vm->sp = n;
+        s[n] = v;
+        return;
+    }
+    vm->throw_error(3);
+}
+inline ScriptValue vm_pop_raise(GameScript *vm)
+{
+    ScriptValue v;
+    if (vm->sp < vm->stack_limit) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp + 1;
+        vm->sp = n;
+        v = s[n - 1];
+        return v;
+    }
+    vm->raise_error(6);
+    v.tag = 0;
+    return v;
+}
+static inline int vm_num(const ScriptValue &v, double *out)
+{
+    switch (v.tag & 0xff) {
+    case 1: *out = v.i; return 1;
+    case 2: *out = v.i * (1.0 / 256.0); return 1;
+    case 4: *out = v.f; return 1;
+    }
+    return 0;
+}
+static inline int vm_decode_all3(const ScriptValue *p, int *oi, int *of, float *ff)
+{
+    switch (p->tag & 0xff) {
+    case 1:
+        *oi = lom_cld(8, &(p->i));
+        *of = *oi << 8;
+        *ff = (float)*oi;
+        return 1;
+    case 2:
+        *of = lom_cld(8, &(p->i));
+        *oi = *of >> 8;
+        *ff = (float)*of * (1.0 / 256.0);
+        return 1;
+    case 4:
+        *ff = p->f;
+        *of = (int)(*ff * 256.0);
+        *oi = (int)*ff;
+        return 1;
+    }
+    return 0;
+}
+static inline int vm_decode_tagpayload(int tag, int payload, int *oi, int *of, float *ff)
+{
+    switch (tag) {
+    case 1:
+        *oi = payload;
+        *of = *oi << 8;
+        *ff = (float)*oi;
+        return 1;
+    case 2:
+        *of = payload;
+        *oi = *of >> 8;
+        *ff = (float)*of * (1.0 / 256.0);
+        return 1;
+    case 4:
+        *ff = *(float *)&payload;
+        *of = (int)(*ff * 256.0);
+        *oi = (int)*ff;
+        return 1;
+    }
+    return 0;
+}
+static inline int vm_decode_int_float(const ScriptValue *p, int *oi, float *ff)
+{
+    switch (p->tag & 0xff) {
+    case 1:
+        *oi = lom_cld(8, &(p->i));
+        *ff = (float)*oi;
+        return 1;
+    case 2:
+        *oi = p->i >> 8;
+        *ff = (float)p->i * (1.0 / 256.0);
+        return 1;
+    case 4:
+        *ff = p->f;
+        *oi = (int)*ff;
+        return 1;
+    }
+    return 0;
+}
+
+void __fastcall script_trace_helper(GameScript *vm);    
+static inline int vm_conv_int(const ScriptValue &v, int *o)
+{
+    switch (v.tag & 0xff) {
+    case 1: *o = lom_cld(8, &(v.i)); return 1;
+    case 2: *o = v.i >> 8; return 1;
+    case 4: *o = (int)v.f; return 1;
+    }
+    return 0;
+}
+
+static inline void vm_push_tp(GameScript *vm, unsigned t, int p)
+{
+    if (vm->sp != 0) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp - 1;
+        vm->sp = n;
+        lom_cst(8, &(s[n].tag),  (t));
+        lom_cst(8, &(s[n].i),  (p));
+        return;
+    }
+    vm->throw_error(3);
+}
+
+void *__stdcall script_dbg_alloc(int size, const char *file, int line, int z);   
+void __stdcall script_dbg_free(void *p, const char *file, int line, int z);      
+
+static inline int vmc_dec_int(const ScriptValue *p, int *oi)
+{
+    switch (p->tag & 0xff) {
+    case 1: *oi = lom_cld(8, &(p->i)); return 1;
+    case 2: *oi = p->i >> 8; return 1;
+    case 4: *oi = (int)p->f; return 1;
+    }
+    return 0;
+}
+static inline int vmc_dec_int_v(ScriptValue p, int *oi)
+{
+    switch (p.tag & 0xff) {
+    case 1: *oi = p.i; return 1;
+    case 2: *oi = p.i >> 8; return 1;
+    case 4: *oi = (int)p.f; return 1;
+    }
+    return 0;
+}
+static inline int vmc_decode_v(ScriptValue p, int *a, int *b, float *c)
+{
+    return script_value_decode(&p, a, b, c);
+}
+static inline int vmc_dec_int_tp(unsigned tag, int payload, int *oi)
+{
+    switch (tag & 0xff) {
+    case 1: *oi = payload; return 1;
+    case 2: *oi = payload >> 8; return 1;
+    case 4: *oi = (int)*(float *)&payload; return 1;
+    }
+    return 0;
+}
+static inline ScriptDictEntry *vmc_find(GameScript *vm, ScriptDict *d, unsigned tag, int key)
+{
+    int t = tag & 0xff;
+    NameRec *rec;
+    if (t == 5) {
+        rec = vm->names[key];
+        if (d == vm->dict_stack[vm->dict_capacity - 1] && key >= 0 && key < d->count && d->entries[key].key.i == key) {
+            rec->cache_dict = d;
+            rec->cache_index = key;
+            return &d->entries[key];
+        }
+        if (d == rec->cache_dict && rec->cache_index < d->count) {
+            ScriptDictEntry *e = &d->entries[rec->cache_index];
+            if (e->key.i == key && (e->key.tag & 0xff) == 5)
+                return e;
+        }
+        if (d->max_key < 0)
+            return 0;
+        if (key < d->min_key)
+            return 0;
+        if (key > d->max_key)
+            return 0;
+    } else {
+        rec = 0;
+    }
+    for (int i = 0; i < d->count; i++) {
+        ScriptDictEntry *e = &d->entries[i];
+        if (e->key.i == key && (e->key.tag & 0xff) == t) {
+            if (rec) {
+                rec->cache_dict = d;
+                rec->cache_index = i;
+            }
+            return e;
+        }
+    }
+    return 0;
+}
+
+extern "C" int strncmp(const char *, const char *, unsigned);
+extern "C" char *strncpy(char *, const char *, unsigned);
+
+extern GameScript *g_sort_vm;       
+
+extern "C" void qsort(void *, __SIZE_TYPE__, __SIZE_TYPE__, int (__cdecl *)(const void *, const void *));
+extern int __fastcall vmc_41da00(GameScript *vm) __asm__("__ZN5ArmyR17army_reset_41da00Ev");
+
+typedef void (__cdecl *ScriptNativeFn)(GameScript *vm);
+
+#include "../records/FieldTable.h"
+int __stdcall script_field_push(GameScript *vm, int offset, int type, void *base);    
+int __stdcall script_field_pop(GameScript *vm, int offset, int type, void *base);     
+
+int __cdecl fetch_unit(GameScript *vm, EngUnit **out);           
+int __cdecl fetch_unit2(GameScript *vm, EngUnit **out, int *idx);    
+int __cdecl fetch_kind7(GameScript *vm, EngKind7 **out);         
+int __cdecl fetch_kind3(GameScript *vm, EngKind3 **out);         
+int __cdecl fetch_dialog(GameScript *vm, EngDialog **out);       
+int __cdecl fetch_498040(GameScript *vm, EngObj498040 **out);    
+int __cdecl fetch_player(GameScript *vm, EngPlayer **out);       
+int __cdecl fetch_sprite(GameScript *vm, EngSprite **out);       
+
+#include "../records/EngRegistry.h"
+extern EngRegistry g_registry;                            
+
+#include "../records/DialogReg.h"                 
+extern DialogReg g_dialog_reg;                                          
+#include "../records/Reg5a7b50.h"              
+extern Reg5a7b50 g_reg_5a7b50;                                          
+
+int __fastcall script_set_path_660(GameScript *vm, int edx_unused, const char *s);    
+int __fastcall script_set_path_55c(GameScript *vm, int edx_unused, const char *s);    
+int __fastcall script_set_path_764(GameScript *vm, int edx_unused, const char *s);    
+void __fastcall script_set_field_88(GameScript *vm, int edx_unused, int v);           
+
+int __cdecl c3_fwrite(const void *p, int size, int n, void *fp);    
+int __cdecl c3_fread(void *p, int size, int n, void *fp);           
+int __fastcall script_name_to_buf(GameScript *vm, int edx_unused, unsigned tag, int payload, void *fp);    
+int __fastcall script_name_from_buf(GameScript *vm, int edx_unused, ScriptValue *out, void *fp);    
+int __cdecl c3_sprintf(char *buf, const char *fmt, ...);     
+char * __fastcall c3_val_text(GameScript *vm, int edx_unused, unsigned tag, lom_svpay payload, int z);    
+#define vm_push_value vm_push_valarg
+#define vm_decode vm_decode_all3
+#define vm_decode_t vm_decode_tagpayload
+#define vm_decode_if vm_decode_int_float
+
+#pragma intrinsic(strcmp, strcpy, strlen)
+
+static inline void opsa_push_float(GameScript *vm, float f)
+{
+    int n = vm->sp;
+    ScriptValue v;
+    v.tag = 4;
+    v.f = f;
+    if (n != 0) {
+        n--;
+        vm->sp = n;
+        vm->stack[n] = v;
+    } else {
+        vm->throw_error(3);
+    }
+}
+
+static inline ScriptValue opsa_pop_raise(GameScript *vm)
+{
+    ScriptValue v;
+    if (vm->sp < vm->stack_limit) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp + 1;
+        vm->sp = n;
+        v = s[n - 1];
+        return v;
+    }
+    vm->raise_error(6);
+    v.tag = 0;
+    return v;
+}
+
+extern GameScript *g_vm_5a7b78;  
+
+#include "../records/HelpPanels.h"
+extern HelpPanels g_5aa1f0;
+#include "../records/QuestLog.h"
+extern QuestLog g_5aeedc;
+
+extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
+#pragma intrinsic(memset)
+extern "C" double sqrt(double);
+#pragma intrinsic(sqrt)
+#include "../records/K31Map.h"
+
+#include "../records/S12Script.h"
+#include "../../types/pal_ent.h"
+#include "../records/S12Core.h"
+#include "../../types/vec8.h"
+#include "../records/S12Tab.h"
+#include "../../types/rec8.h"
+#include "../records/S12Sub2.h"
+#include "../records/S12Pl.h"
+#include "../records/S12Tsp.h"
+#include "../records/S12City.h"
+
+#include "../../types/rgb6.h"
+#include "../records/LoB.h"
+extern LoB g_5aef04;
+ 
+inline int same_region(unsigned f, int la, int le)
+{
+    if (f & 0x100000)
+        return 1;
+    int t = f & 0x40000;
+    if (t && (f & 0x80000))
+        return 1;
+    if (t) {
+        if (g_5aef04.ready == 0)
+            g_5aef04.f4c6660();
+        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
+            return g_5aef04.eqb(la, le);
+        return 0;
+    }
+    if (f & 0x80000) {
+        if (g_5aef04.ready == 0)
+            g_5aef04.f4c6660();
+        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
+            return g_5aef04.eqc(la, le);
+        return 0;
+    }
+    return 0;
+}
+
+#include "../records/Sp60.h"
+#include "../records/Cls8.h"
+
+#include "../records/ResMgrB9.h"
+extern ResMgrB9 g_584ae8;
+
+#include "../../types/player43c.h"
+#include "../records/GameStateB9.h"
+
+Entity *__cdecl f47cbd0();
+
+#include "../records/TableB9.h"
+extern char g_5ccd70[0xb4];
+extern char g_5cce24[0xb4];
+
+#include "../records/MapB9.h"
+#include "../records/SlotQ.h"
+#include "../records/VmQ.h"
+extern int g_5a7d84;
+extern int g_5a7d88;
+extern int g_5aa18c;
+int __cdecl f504f00(int, int);
+#include "../records/BldB9.h"
+extern int g_5a7d0c;
+extern int g_5a7d10;
+#include "../records/OwnQ.h"
+#include "../records/EntR.h"
+#include "../records/TdB9.h"
+extern "C" __declspec(dllimport) void __stdcall h54d0f8(const char *);
+int __cdecl h53a110(void);
+extern int g_55c9a0[];
+extern int g_55c9c0[];
+extern char g_55cb54[];
+extern float g_54da84;
+#include "../records/MapT.h"
+#include "../records/EntQ.h"
+extern int g_557310[3];
+#include "../records/CityQ.h"
+#include "../../types/bldg_rec17.h"
+#include "../records/BldSite.h"
+#include "../records/BldE_2.h"
+#include "../records/Elem10.h"
+#include "../records/TdAlloc.h"
+#include "../../types/building_out.h"
+extern unsigned g_5d2f30;
+extern int g_5d2f34;
+int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+
+#include "../../types/bldg_req.h"
+#include "../records/MapQ.h"
+#include "../records/PlQ.h"
+#include "../records/EntC.h"
+#include "../records/ArmyQ.h"
+#include "../records/ArmyG.h"
+#include "../records/GsQ.h"
+
+#include "../records/S7Obj.h"
+#include "../records/H7Obj.h"
+#include "../records/P7Obj.h"
+#include "../records/Q7Obj_2.h"
+#include "../records/E7Army.h"
+#include "../records/Rec7.h"
+#include "../records/MapM7.h"
+#include "../records/C7Q.h"
+extern int g_583560;
+extern int g_55b0d0[];
+extern int g_55b0f0[];
+
+#include "../../types/ent_slot10.h"
+extern char g_5787c8;
+extern int g_5787cc;
+
+#include "../records/SpEl.h"
+#include "../records/ArmyRd.h"
+
+#include "../../types/obj_slot16.h"
+extern unsigned g_5d2d00;
+extern int g_5d2d04;
+
+#include "../records/W2NetS.h"
+#include "../../types/w2gm.h"
+#include "../records/W2Sel.h"
+#include "../records/W2Res.h"
+#include "../records/W2Sort.h"
+#include "../records/W2Map.h"
+#include "../records/W2Net.h"
+#include "../records/W2Unt.h"
+#include "../records/W2Snd.h"
+#include "../records/W2GS.h"
+#include "../records/W2Tip.h"
+#include "../records/W2Mus.h"
+#include "../records/W2Scr.h"
+#include "../records/W2Wrap.h"
+#include "../records/W2Ev.h"
+#include "../records/W2Loc.h"
+#include "../records/W2Bart.h"
+#include "../records/W2Reg.h"
+#include "../records/W2Wall.h"
+#include "../records/W2U.h"
+#include "../records/W2Ln.h"
+#include "../records/W2PG.h"
+#include "../records/W2Ar.h"
+#include "../../types/w2sp.h"
+#include "../records/W2Gp.h"
+#include "../records/W2Pl.h"
+#include "../records/W2Dl.h"
+#include "../records/W2PR.h"
+#include "../records/W2K7.h"
+#include "../records/W2Mu.h"
+void __cdecl f51bc30();
+extern char g_5ae958[];
+extern char g_5cd358[];
+extern char g_5cd2ec[];
+extern SoundManager g_585408;
+extern char g_5a9e04[];
+extern char g_5863c8[];
+extern char g_5864f4[];
+extern char g_584d60[];
+extern char g_5876d0[];
+extern char g_572944[];
+
+extern char g_5aee78[];
+
+extern int g_5ae9c8;
+extern char g_584cd4[];
+extern char g_5a7b50[];
+extern char g_5ae8e8[];
+extern char g_584c1c[];
+extern char g_5ccff4[];
+extern char g_55b458[];
+extern W2NetS *g_5d1e84;
+extern char g_5aa64c[];
+extern char g_5557b8[];
+void __cdecl f453010(EngKind3 *k, GameScript *vm, ScriptValue v);
+extern char g_55c6f4[];
+extern char g_55c478[];
+extern char g_55d918[];
+extern char g_55d8f0[];
+extern "C" void *memset(void *, int, unsigned);
+#pragma intrinsic(memset)
+
+#include "../records/B4051c0.h"
+#include "../records/B406140.h"
+#include "../records/B406a30.h"
+#include "../records/B4070a0.h"
+#include "../records/B407860.h"
+#include "../records/B4078c0.h"
+#include "../records/B407c10.h"
+#include "../records/B40b4d0.h"
+#include "../records/B40bf30.h"
+#include "../records/B40c9c0.h"
+#include "../records/B40ca40.h"
+#include "../records/B40d660.h"
+#include "../records/B40e120.h"
+#include "../records/B40f140.h"
+#include "../records/B40f4e0.h"
+#include "../records/B410d10.h"
+#include "../records/B410d50.h"
+#include "../records/B4275c0.h"
+#include "../records/B427720.h"
+#include "../records/B427d70.h"
+#include "../records/B428840.h"
+#include "../records/B428860.h"
+#include "../records/B428c10.h"
+#include "../records/B428c40.h"
+#include "../records/B428f70.h"
+#include "../records/B42e080.h"
+#include "../records/B432430.h"
+#include "../records/B4339d0.h"
+#include "../records/B43b7b0.h"
+#include "../records/B44d560.h"
+#include "../records/B453340.h"
+#include "../records/B460de0_2.h"
+#include "../records/B460e40.h"
+#include "../records/B472740.h"
+#include "../records/B477fa0.h"
+#include "../records/B478070.h"
+#include "../records/B478920.h"
+#include "../records/B478b80.h"
+#include "../records/B479a00.h"
+#include "../records/B479b40.h"
+#include "../records/B479c30.h"
+#include "../records/B47a830.h"
+#include "../records/B481590.h"
+#include "../records/B4819c0.h"
+#include "../records/B482ac0.h"
+#include "../records/B483be0.h"
+#include "../records/B484a20.h"
+#include "../records/B484dc0.h"
+#include "../records/B484f40.h"
+#include "../records/B486b80.h"
+#include "../records/B486d30.h"
+#include "../records/B486d90.h"
+#include "../records/B486e00.h"
+#include "../records/B489710.h"
+#include "../records/B491b60.h"
+#include "../records/B491ec0.h"
+#include "../records/B4923e0.h"
+#include "../records/B492760.h"
+#include "../../types/w2b_records.h"
+#include "../records/B497d80.h"
+#include "../records/B49a270.h"
+#include "../records/B49fb50.h"
+#include "../records/B4a1e00.h"
+#include "../records/B4a2d20.h"
+#include "../records/B4a4510.h"
+#include "../records/B4a61e0.h"
+#include "../records/B4b0e30.h"
+#include "../records/B4b1db0.h"
+#include "../records/B4b32c0.h"
+#include "../records/B4b3620.h"
+#include "../records/B4b3cb0.h"
+#include "../records/B4b6030.h"
+#include "../records/B4b6520.h"
+#include "../records/B4b6af0.h"
+#include "../records/B4b80a0.h"
+#include "../records/B4b9d60.h"
+#include "../records/B4bde30.h"
+#include "../records/B4bef40.h"
+#include "../records/B4befb0.h"
+#include "../records/B4bf000.h"
+#include "../records/B4c0300.h"
+#include "../records/B4c03b0.h"
+#include "../records/B4c19b0.h"
+#include "../records/B4c3a30.h"
+#include "../records/B4c8d40_2.h"
+#include "../records/B4f1b70.h"
+#include "../records/B4fd540.h"
+#include "../records/B4fffc0.h"
+#include "../records/B5004f0.h"
+#include "../records/B5005f0.h"
+#include "../records/B500780.h"
+#include "../records/B505750.h"
+#include "../records/B505a30.h"
+#include "../records/B505a50.h"
+#include "../records/B50b9a0.h"
+#include "../records/B50b9d0.h"
+#include "../records/B512240.h"
+#include "../records/B5122a0.h"
+#include "../records/B51b020.h"
+#include "../records/B521e30.h"
+#include "../records/B522000.h"
+#include "../records/B528ff0.h"
+#include "../records/B52b1d0.h"
+#include "../records/B52b1f0.h"
+#include "../records/B52b640.h"
+#include "../records/B52bd30.h"
+#include "../records/B52d140.h"
+#include "../records/B52fab0.h"
+extern B428f70 *g_5788c4;
+extern B453340 *g_5792f8;
+extern B4a4510 *g_583898;
+extern B410d10 *g_5aee88;
+extern B410d50 *g_5aee9c;
+
+extern char g_584ca8[];
+extern char g_584cc4[];
+
+extern char g_5863bc[];
+
+extern char g_5869f4[];
+
+extern char g_5aa12c[];
+
+extern char g_5ae974[];
+ 
+extern char g_5aee8c[];
+extern char g_5aeea0[];
+extern char g_5aeeb0[];
+extern char g_5aeec0[];
+extern char g_5aeed0[];
+extern char g_5cd2e0[];
+extern char g_5cd328[];
+extern char g_5cd334[];
+extern char g_5cd340[];
+extern char g_5cd34c[];
+ 
+extern char g_555754[];
+extern char g_555764[];
+extern char g_5557c8[];
+extern char g_555960[];
+extern char g_555e24[];
+extern char g_555ea0[];
+extern char g_555ff0[];
+extern char g_557570[];
+extern char g_55b488[];
+extern char g_55c39c[];
+extern char g_55c42c[];
+extern char g_55c700[];
+extern char g_55c988[];
+extern char g_55cd84[];
+extern char g_55cfb0[];
+extern char g_55d4a0[];
+extern char g_55d5e4[];
+extern char g_572684[];
+extern char g_5729c8[];
+extern char g_573398[];
+extern char g_5743c4[];
+extern int g_555d6c;
+extern int g_555d70;
+extern int g_555d74;
+extern int g_5787f8;
+extern int g_5787fc;
+extern int g_58678c;
+extern int g_586790;
+extern int g_5867a0;
+extern int g_5a9dec;
+extern int g_5a9e40;
+extern int g_5aa644;
+extern int g_5aa7b4;
+extern int g_5aad90;
+void __cdecl f453070(EngKind3 *k, int id);
+
+extern char g_5aa78c[];
+extern char g_5aad68[];
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(void *);
+
+static inline int w2b_cvt_f(const ScriptValue *p, float *h)
+{
+    switch (p->tag & 0xff) {
+    case 1: *h = (float)p->i; return 1;
+    case 2: *h = (float)(p->i * (1.0 / 256.0)); return 1;
+    case 4: *h = p->f; return 1;
+    }
+    return 0;
+}
+
+#include "../../types/b449a20_records.h"
+#include "../records/B4111d0.h"
+extern char g_555738[];
+extern char g_555744[];
+int * __cdecl f427b80(int id);
+#include "../records/B435c70.h"
+#include "../records/B406610.h"
+#include "../records/B404ee0.h"
+#include "../records/W2c1VM.h"
+#include "../records/B406020.h"
+#include "../records/B47ac30.h"
+extern char g_585b94[];
+#include "../records/B489560.h"
+#include "../records/B493360.h"
+#include "../records/B4abe50.h"
+#include "../records/B4b1c20.h"
+#include "../records/B4b8060.h"
+extern char g_55d488[];
+#include "../records/B4b9420.h"
+#include "../records/B4b9e20.h"
+static inline int W2c1ClrErr(GameScript *vm)
+{
+    int e = vm->error_code;
+    vm->error_code = 0;
+    vm->error_aux = 0;
+    return e;
+}
+#include "../records/B474e70.h"
+extern char g_55d838[];
+int __cdecl f4bcae0(int a, int *out);
+#include "../records/B4beef0.h"
+extern char g_5727cc[];
+extern char g_572924[];
+extern char g_572970[];
+extern char g_57299c[];
+#include "../records/B505970.h"
+#include "../records/B5059d0.h"
+#include "../records/B51a860.h"
+#include "../records/B4e7400.h"
+#include "../records/B4ed190.h"
+extern int g_5cd2f0;
+extern char *g_5cd2f4;
+extern char g_5d2f10[];
+extern char g_574168[];
+#include "../records/B4d61e0.h"
+ 
+#include "../records/W2c2VM.h"
+extern char g_5557ac[];
+extern char g_5557b8[];
+#include "../records/B529360.h"
+#include "../records/B52b090.h"
+extern char g_555de4[];
+extern char g_5ae8e8[];
+#include "../records/B463010.h"
+#include "../records/B407cc0_2.h"
+#include "../records/B4b7bc0.h"
+#include "../records/B4bcb60.h"
+#include "../records/B4bfdf0.h"
+#include "../records/B491c20.h"
+#include "../records/B508f70.h"
+extern char g_5aea30[];
+extern char g_579274[];
+extern char g_572950[];
+#include "../records/B49a3e0.h"
+#include "../records/B5059a0.h"
+#include "../records/B4747d0.h"
+#include "../records/B4896e0.h"
+#include "../records/B500710.h"
+#include "../records/B498830.h"
+#include "../records/B4c3b20.h"
+#include "../records/B4c8fe0.h"
+ 
+#include "../records/B4927c0.h"
+extern char g_555fa0[];
+extern char g_555fc8[];
+#include "../records/B407ba0.h"
+#include "../records/W2c3VM.h"
+#include "../records/B435960.h"
+#include "../records/B435dd0.h"
+#include "../records/B428f40.h"
+
+#include "../records/B4547d0.h"
+extern char g_5aa1dc[];
+extern char *g_5aa1e4;
+#include "../records/B4562f0.h"
+#include "../records/B405130.h"
+extern char g_5577cc[];
+#include "../records/B407cf0.h"
+#include "../records/B406460.h"
+static inline int W2c3ClrErr(GameScript *vm)
+{
+    int e = vm->error_code;
+    vm->error_code = 0;
+    vm->error_aux = 0;
+    return e;
+}
+#include "../records/B485550.h"
+#include "../records/B4855c0.h"
+#include "../records/B4c4d30.h"
+extern char g_585b94[];
+#include "../records/B498880.h"
+#include "../records/B498e70.h"
+extern char g_55c710[];
+
+#include "../records/B4988d0.h"
+#include "../records/B485080.h"
+#include "../records/B4bded0.h"
+#include "../records/B4bf8d0.h"
+extern char g_584488[];
+#include "../records/B4c0110.h"
+#include "../records/B492850.h"
+#include "../records/B505a00.h"
+extern char g_5729b4[];
+#include "../records/B5047e0.h"
+#include "../records/B527820.h"
+
+#include "../records/B407d50.h"
+#include "../records/W2c4VM.h"
+#include "../records/B424990.h"
+extern char g_555d38[];
+#include "../records/B5071c0.h"
+#include "../records/B432a60.h"
+#include "../records/B435d20.h"
+#include "../records/B4563b0.h"
+#include "../records/B463080.h"
+#include "../records/B4062c0.h"
+#include "../records/B4927f0.h"
+extern char g_557a68[];
+#include "../records/B493330.h"
+#include "../records/B4928e0.h"
+extern char g_55c598[];
+#include "../records/B4a0b70.h"
+#include "../records/B51ab30.h"
+#include "../records/B4ab250.h"
+static inline int w2c4_clr_err(GameScript *vm)
+{
+    int e = vm->error_code;
+    vm->error_code = 0;
+    vm->error_aux = 0;
+    return e;
+}
+#include "../records/B4815b0.h"
+#include "../records/B4b4630.h"
+#include "../records/B4b7df0.h"
+extern char g_55d438[];
+extern char g_572718[];
+extern char g_572890[];
+extern char g_5728d4[];
+extern char g_573a60[];
+extern char g_573a3c[];
+extern char g_573a18[];
+extern char *g_5d2cd8;
+#include "../records/B50a030.h"
+extern char g_5736d0[];
+#include "../records/B500050.h"
+extern char g_5730b0[];
+extern char g_572af0[];
+extern char g_5aea30[];
+extern int g_5aea44;
+extern int *g_5aea50;
+#include "../records/B5091c0.h"
+#include "../records/B4bdf10.h"
+
+extern char g_5adc50[];
+#include "../records/B42e5a0.h"
+#include "../records/B42f120.h"
+#include "../records/B4245a0.h"
+extern char g_572a24[];
+extern char g_5ae958[];
+
+#include "../records/B406c00.h"
+#include "../records/B406d30.h"
+#include "../records/B406e10.h"
+#include "../records/B406ee0.h"
+#include "../records/B406fc0.h"
+#include "../records/B407160.h"
+#include "../records/B4066e0.h"
+#include "../records/B406a80.h"
+#include "../records/B406050.h"
+#include "../records/B409550.h"
+
+extern char g_555710[];
+#include "../records/B406810.h"
+#include "../records/B406510.h"
+#include "../records/B4052d0.h"
+#include "../records/B40a0e0.h"
+extern char g_5aeed0[];
+#include "../records/B40f220.h"
+#include "../records/B4235e0.h"
+#include "../records/B4237d0.h"
+extern char g_5cd340[];
+#include "../records/B427c20.h"
+extern char g_555dcc[];
+#include "../records/B435890.h"
+#include "../records/B435b70.h"
+#include "../records/B436bd0.h"
+#include "../records/B435e80.h"
+#include "../records/B433690.h"
+#include "../records/B435010.h"
+#include "../records/B435670.h"
+#include "../records/B435770.h"
+#include "../records/B44c510.h"
+#include "../records/B44c630.h"
+#include "../records/B44c7d0.h"
+#include "../records/B448f50.h"
+#include "../records/B455f70.h"
+extern double g_54d4b8;
+static inline int w3a1_dec_fixed_v(ScriptValue p, int *o)
+{
+    switch (p.tag & 0xff) {
+    case 1: *o = p.i << 8; return 1;
+    case 2: *o = p.i; return 1;
+    case 4: *o = (int)(p.f * g_54d4b8); return 1;
+    }
+    return 0;
+}
+
+#pragma once
+#include "../records/B4c9930.h"
+#include "../records/B453ac0_2.h"
+#include "../records/B487220.h"
+#include "../records/B47af50.h"
+#include "../records/B483d30.h"
+extern int g_5863b4;
+#include "../records/B478c00.h"
+extern int g_5867a4;
+extern int g_5867a8;
+extern int g_5867b4;
+extern int g_586774;
+extern int g_586778;
+#include "../../types/w3a2sndvt.h"
+#include "../records/B478c00r.h"
+#include "../records/B481820.h"
+#include "../records/B482230.h"
+#include "../records/B482af0.h"
+#include "../records/B483120.h"
+#include "../records/B485670.h"
+#include "../records/B486c50.h"
+#include "../records/B4794b0.h"
+#include "../records/B478a70.h"
+#include "../records/B47a8b0.h"
+#include "../records/B47b7b0.h"
+extern char g_5aa08c[];
+#include "../records/B4727b0.h"
+extern char g_5a9e04[];
+extern int g_5878ac;
+extern int g_5878b0;
+extern int g_5878bc;
+extern int g_5878c0;
+extern char g_573ba0[];
+#include "../records/B4750b0.h"
+#include "../records/B473790.h"
+#include "../records/B4806b0.h"
+extern char g_5729d0[];
+#include "../records/B468410.h"
+#include "../records/B468320.h"
+#include "../records/B457b60.h"
+extern char g_579458[];
+#include "../records/B45a410.h"
+#include "../records/B45a830.h"
+#include "../records/B45a620.h"
+#include "../records/B45aa30.h"
+extern char g_55b4a8[];
+#include "../records/B480130.h"
+
+#pragma once
+#include "../records/B487ed0.h"
+#include "../records/B48a1b0.h"
+#include "../records/B4b40b0.h"
+#include "../records/B4b6200.h"
+#include "../records/B4c4060.h"
+#include "../records/B4c0780.h"
+#include "../records/B4a2c40_2.h"
+#include "../records/B4b30e0.h"
+#include "../records/B4b28b0.h"
+extern int g_5aa710;
+#include "../records/B4a4100.h"
+#include "../records/B4c9990.h"
+#include "../records/B4a0ca0.h"
+#include "../records/B491cd0.h"
+#include "../records/B4aba70.h"
+#include "../records/B4abec0.h"
+#include "../records/B4bb7b0.h"
+extern char g_55d75c[];
+#include "../records/B4bbb70.h"
+#include "../records/B4c5f90.h"
+#include "../records/B498900.h"
+#include "../../types/w3a3pad15e0.h"
+#include "../records/W3a3PlayerRec.h"
+#include "../../types/w3a3memstat.h"
+extern W3a3MemStat g_55e7f0[39];
+extern W3a3MemStat g_55e928[39];
+extern char g_5725ec[], g_55e144[], g_55e14c[], g_55e154[], g_5725dc[], g_5725d0[], g_5725c8[], g_55e0fc[], g_55de90[], g_5725b8[];
+extern int g_58787c;
+#include "../records/B491ef0.h"
+extern char g_5727b4[], g_572798[];
+#include "../records/B492940.h"
+#include "../records/B492b30.h"
+#include "../records/B493420.h"
+
+#pragma once
+#include "../records/B5000f0.h"
+#include "../records/B504ce0.h"
+#include "../records/B519a10.h"
+#include "../records/B519b30.h"
+extern char g_5867c0[];
+#include "../records/B531030.h"
+#include "../records/B505110.h"
+#include "../records/B506010.h"
+#include "../records/B5116b0.h"
+extern char g_573bc4[];
+#include "../records/B51b5d0.h"
+#include "../records/B4e3a70.h"
+#include "../records/B530250.h"
+#include "../records/B4e7300.h"
+#include "../../types/b4d09a0.h"
+#include "../records/B4e7170.h"
+#include "../../types/w3a4vm.h"
+extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
+extern char g_572acc[];
+#include "../records/B4e74d0.h"
+#include "../records/B4ecdf0.h"
+#include "../records/B4ee150.h"
+extern char g_5731a8[];
+int __stdcall f5221f0(int id, int idx);
+#include "../records/B5003d0.h"
+#include "../records/B524100.h"
+extern char g_55c358[];
+extern char g_574134[];
+extern char g_578a80[];
+#include "../records/B52cef0.h"
+#include "../records/B527330.h"
+#include "../records/B5228b0.h"
+extern char g_572ac0[];
+extern char g_572aa4[];
+extern char g_572864[];
+#include "../records/B4fbc50.h"
+#include "../records/B527e90.h"
+#include "../records/B502eb0.h"
+extern char g_55d658[];
+extern char g_5ae974[];
+#include "../records/B5305b0.h"
+#include "../records/B5280f0.h"
+#include "../records/B529a90_2.h"
+#include "../records/B530ae0.h"
+#include "../records/B531120.h"
+extern int g_5869e0;
+extern int g_5869dc;
+extern int g_5869e4;
+extern int g_5869f0;
+extern char g_5743ec[];
+extern char g_5d3820[];
+#include "../../types/w3a4surf.h"
+extern W3a4Surf *g_585174;
+extern void *g_58516c;
+
+#pragma once
+#pragma once
+#include "../records/W2d1VM.h"
+#include "../records/B498770.h"
+#include "../records/B40f1c0.h"
+#include "../records/B453320.h"
+static inline int W2d1ClrErr(GameScript *vm)
+{
+    int e = vm->error_code;
+    vm->error_code = 0;
+    vm->error_aux = 0;
+    return e;
+}
+#include "../records/B4bc970.h"
+extern char g_55d814[];
+extern int g_5af138;
+extern int g_5af13c;
+#include "../records/B4c5ca0.h"
+#include "../records/B4c5e90.h"
+#include "../records/B524300.h"
+extern char g_574110[];
+extern char g_5cd2ec[];
+#include "../records/B4abe80.h"
+#include "../records/B4c1b40.h"
+extern char g_55d92c[];
+void __cdecl f432b30(int id, int *a, int *b, int *c, int *d);
+#include "../records/B404e30.h"
+#include "../records/B47ffc0.h"
+#include "../records/B42aec0.h"
+extern char g_5557a0[];
+extern char g_5739f8[];
+extern char g_5739d8[];
+#include "../records/B50a520.h"
+static inline int w2d1_decf(const ScriptValue *p, float *o)
+{
+    switch (p->tag & 0xff) {
+    case 1: *o = (float)p->i; return 1;
+    case 2: *o = (float)(p->i * (1.0 / 256.0)); return 1;
+    case 4: *(int *)o = lom_cld(8, &(p->i)); return 1;
+    }
+    return 0;
+}
+#include "../records/B469d30.h"
+int __cdecl f4906d0(GameScript *vm, char **out);
+#include "../records/B48d810.h"
+extern char g_55c468[];
+#include "../records/B42f430.h"
+#include "../records/B50a4b0.h"
+extern char g_573934[];
+extern char g_573914[];
+#include "../records/B5080d0.h"
+#include "../records/B4d6220.h"
+extern char g_574148[];
+int __cdecl f432ae0(int a, int b, int c, int d);
+
+#pragma once
+#include "../records/B462e10.h"
+#include "../records/B4050e0_d2.h"
+#include "../records/B4bddd0_d2.h"
+extern char g_55d8b8[];
+#include "../records/B407270_d2.h"
+#include "../records/B4348c0_d2.h"
+#include "../records/B493330_d2.h"
+#include "../records/B4988d0_d2.h"
+#include "../records/B424750_d2.h"
+extern char g_572660[];
+extern char g_57264c[];
+extern char g_57262c[];
+#include "../records/B4bd5b0_d2.h"
+extern char g_55d854[];
+extern char g_55d864[];
+#include "../records/B498720_d2.h"
+#include "../records/B456330_d2.h"
+#include "../records/B459c40_d2.h"
+#include "../records/B492910_d2.h"
+extern char g_57289c[];
+#include "../records/B474ee0_d2.h"
+#include "../records/B498cb0_d2.h"
+#include "../records/B51fe50_d2.h"
+extern char g_573e68[];
+extern char g_573f6c[];
+#include "../records/B4bef40_d2.h"
+extern char g_55c908[];
+extern char g_55c8e0[];
+extern int g_587878;
+extern int g_587874;
+#include "../records/B51ab90_d2.h"
+#include "../records/B508a00_d2.h"
+#include "../records/B492db0_d2.h"
+extern char g_572850[];
+extern char g_579274[];
+#include "../records/B49f300_d2.h"
+#include "../records/B4061f0_d2.h"
+extern int g_5a9dd0[];
+extern char g_5743b8[];
+#include "../records/B507a90_d2.h"
+#include "../../types/s469ae0_d2.h"
+#include "../records/B469ae0_d2.h"
+#include "../records/B492030_d2.h"
+
+#pragma once
+#include "../records/B4a0c00.h"
+#include "../records/B4a44f0.h"
+#include "../records/B4051f0.h"
+#include "../records/B4abdc0.h"
+extern int g_5ae95c;
+#include "../records/B434920.h"
+#include "../records/B410d30.h"
+#include "../records/B44c0c0.h"
+#include "../records/B437380.h"
+extern char g_5ccedc[];
+#include "../records/B4e74a0.h"
+#include "../records/B4bebc0.h"
+#include "../records/B42f3c0.h"
+extern char g_5adc50[];
+extern char g_555f08[];
+extern char g_555f20[];
+#include "../records/B42f480.h"
+#include "../records/B456370.h"
+#include "../records/B480010.h"
+#include "../records/B493300.h"
+extern char g_5728bc[];
+extern int g_5a9dd0[];
+extern char g_5743b8[];
+#include "../records/B51fe20.h"
+extern char g_573f6c[];
+extern char g_573f54[];
+#include "../records/B473a40.h"
+#include "../records/B4928b0.h"
+extern char g_55c598[];
+#include "../records/B4932d0.h"
+extern char g_5728a4[];
+#include "../records/B498aa0.h"
+extern char g_55c710[];
+extern char g_55c71c[];
+#include "../records/B437310.h"
+#include "../records/B493390.h"
+#include "../records/B455210.h"
+extern char g_55c87c[];
+extern char g_55c860[];
+extern char g_55c840[];
+
+#pragma once
+#include "../records/B512300.h"
+#include "../records/B449ab0.h"
+extern char g_55da60[];
+#include "../records/B4c5ec0.h"
+extern char g_5af194[];
+extern char g_573e30[];
+#include "../records/B51c960.h"
+#include "../records/B410cf0.h"
+int __cdecl h453190_d4(void *, int *);
+
+#include "../records/B4298a0.h"
+#include "../records/B508190.h"
+#include "../records/B505d00.h"
+#include "../records/B47fe80.h"
+#include "../records/B455270.h"
+#include "../records/B47ff70.h"
+extern int g_5787d8, g_5787e0, g_5787e4;
+extern int g_5787e8, g_5787f0, g_5787f4;
+#include "../records/B4ee920.h"
+extern char g_573e0c[], g_573df4[];
+#include "../records/B51c940.h"
+int __cdecl f4bdce0(GameScript *vm, int *o);
+#include "../records/B4bde00.h"
+extern char g_55d8b8[];
+int __cdecl f41be40(GameScript *vm, int *o);
+int __cdecl f45a100(int c, int b, int a, int d);
+#include "../../types/r4p4_records.h"
+#include "../records/B476010.h"
+extern char g_5a79f0[];
+#include "../records/B4ed0d0.h"
+#include "../records/B49f410.h"
+
+extern char g_57398c[];
+extern char g_55c958[], g_55c948[];
+#include "../records/B4be000.h"
+#include "../records/B4c3280.h"
+#include "../records/B50a430.h"
+extern char g_5739bc[], g_57399c[];
+#include "../records/B47fed0.h"
+extern char g_55b498[], g_55b488[];
+
+extern char g_573e7c[];
+#include "../records/W4b4AI.h"
+W4b4AI *__cdecl f51d8e0() __asm__("__Z10cur_51d8e0v");
+struct __attribute__((aligned(8))) W4b4Slot {
+    int p00;
+    char lom_gap_0[4]; int p04;
+    char lom_gap_1[4]; int strength;        
+    char p0c[0x24 - 0x0c];
+    char lom_gap_2[20]; unsigned flags;      
+    char lom_gap_3[4]; char p28[0x4c - 0x28];
+    char *f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    int f5228b0(int owner, int idx) __asm__("__ZN4D2Rq14sl_eval_5228b0Eii");
+    void f522000(int *cur, int *max) __asm__("__ZN5G11Sq10sum_522000EPiS0_");
+    void f527e90(lom_iptr key, int *out) __asm__("__ZN5G12Sl7f527e90ElPi");
+    int f522080(char *rec, int owner, int idx) __asm__("__ZN4D2Pq13ev_pop_522080EP4D2Poii");
+    int get_strength(int owner, int idx)
+    {
+        if (flags & 8) {
+            flags &= ~8;
+            char *rec = f521e00();
+            if (rec == 0) {
+                strength = 1;
+                return 1;
+            }
+            ScriptValue pv = *(ScriptValue *)(rec + (344));
+            if ((char)pv.tag != 6 || (pv.tag & 0x100)) {
+                strength = 1;
+                return 1;
+            }
+            return f522080(rec, owner, idx);
+        }
+        return strength;
+    }
+char lom_gap_4[12]; };
+struct __attribute__((aligned(8))) W4b4Unit {
+    char p00[0x28];
+    char lom_gap_0[40]; int owner;           
+    char lom_gap_1[4]; char p2c[0x4c - 0x2c];
+    char lom_gap_2[32]; int nslots;          
+    char lom_gap_3[4]; char p50[0xc4 - 0x50];
+    char lom_gap_4[108]; W4b4Slot slots[1];   
+};
+extern int g_5cd1ec;
+#include "../records/W4b4LevelSet.h"
+struct W4b4Game { void f488660(short lvl, int flag) __asm__("__ZN6G5GsAN15set_pair_488660Ess"); };
+struct W4b4Ent {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual int owner();
+    int id() { return *(int *)(( LOM_VIEW_script_ops_w4b4_2790 )); }
+};
+struct W4b4List { W4b4Ent *f4fbe60(W4b4Ent *after, int kind) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei"); };
+#define W4B4_LIST ((W4b4List *)g_5ae974)
+struct W4b4Map {
+    int f4a51c0(int x, int y) __asm__("__ZN3Map9loc_indexEii");
+    int f4a5240(int x, int y) __asm__("__ZN3Map8get_tileEii");
+    int *f4a8360(int loc) __asm__("__ZN3Map14loc_first_armyEi");
+};
+struct W4b4TerrTab { int f508f10(int tile) __asm__("__ZN4G11L15list_get_508f10Ei"); };
+#define W4B4_MAP ((W4b4Map *)g_5ae958)
+struct __attribute__((aligned(8))) W4b4CEnt {
+    int p00;
+    char lom_gap_0[4]; int dead;            
+    char lom_gap_1[4]; char p08[0x28 - 0x08];
+    char lom_gap_2[32]; int id;              
+    char lom_gap_3[4]; char p2c[0x48 - 0x2c];
+    char lom_gap_4[28]; int owner;           
+    char lom_gap_5[4]; char p4c[0xc4 - 0x4c];
+    char lom_gap_6[112]; W4b4Slot slot0;      
+    int f407d50() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
+};
+struct W4b4CTab {
+    W4b4CEnt *f4f6000(int id) __asm__("__ZN11EntityTable3getEi");
+};
+#define W4B4_CTAB ((W4b4CTab *)g_5ae974)
+#define W4B4_CTAB_LAST (*(int *)(g_5ae974 + 0x18))
+#define W4B4_CTAB_FIRST (*(int *)(g_5ae974 + 0x24))
+extern char g_573064[];
+struct W4b4Slider { int count; void f4eb860(int *vals) __asm__("__ZN4G9Lo7f4eb860EPi"); };
+struct W4b4Sliders { W4b4Slider *f492790(int id) __asm__("__ZN8G6ImpArr7f492790Ei"); };
+struct W4b4MapLoad { void f4a4be0(char *name) __asm__("__ZN4MapY9fn_4a4be0El"); };
+struct W4b4State { void f4eede0(char *name) __asm__("__ZN6G9GsAE14gs_load_4eede0EPc"); void f4604f0() __asm__("__ZN5G3BGs27player_slot_register_4604f0Ev"); };
+static inline char *w4b4_str(GameScript *vm, ScriptValue v)
+{
+    if ((char)v.tag != 8) {
+        vm->throw_error(0xe);
+        return 0;
+    }
+    return (char *)v.i;
+}
+extern char g_5aee6c[];
+extern char g_57321c[];
+struct W4b4SpellDef { void f4f1330(GameScript *vm, int field) __asm__("__ZN5G10Fz14cr_push_4f1330EPvi"); void f4f1310(GameScript *vm, int field) __asm__("__ZN5G10Fz13cr_pop_4f1310EPvi"); };
+struct W4b4SpellTab { W4b4SpellDef *f4efe80(int id) __asm__("__ZN1T12cls4_get_recEi"); };
+#define W4B4_SPELLS ((W4b4SpellTab *)g_5aee6c)
+extern char g_5cd304[];
+extern char g_573ad8[];
+struct W4b4TSType { void f50dff0(GameScript *vm, int field) __asm__("__ZN7T50dff014tsprite_50dff0Eli"); void f50dfd0(GameScript *vm, int field) __asm__("__ZN7T50dfd014tsprite_50dfd0Eli"); };
+struct W4b4TSTab { W4b4TSType *f4b0ee0(int id) __asm__("__ZN4G7Ar7f4b0ee0Ei"); };
+#define W4B4_TSTYPES ((W4b4TSTab *)g_5cd304)
+struct __attribute__((aligned(8))) W4b4Army {
+    char p00[0x28];
+    char lom_gap_0[40]; int id;              
+    char lom_gap_1[4]; char p2c[0x48 - 0x2c];
+    char lom_gap_2[28]; int owner;           
+    int f5071c0(int mask) __asm__("__ZN5G11Ia26army_flag_clear_for_5071c0Ei");
+    int f4c1cf0() __asm__("__ZN5G8Ent7f4c1cf0Ev");
+};
+struct W4b4ArmyList { W4b4Army *f4fbe60(W4b4Army *after, int kind) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei"); W4b4Army *f4fbed0(W4b4Army *after) __asm__("__ZN5G10Ls15lst_find_4fbed0EP5G10Fe"); };
+#define W4B4_ARMIES ((W4b4ArmyList *)g_5ae974)
+struct __attribute__((aligned(8))) W4b4TSprite {
+    char p00[0x28];
+    char lom_gap_0[40]; int id;              
+    char lom_gap_1[4]; char p2c[0x30 - 0x2c];
+    char lom_gap_2[4]; unsigned char flags;  
+    char p31[0x54 - 0x31];
+    char lom_gap_3[36]; int ai;              
+    int f50c7f0() __asm__("__ZN1T17tsprite_all_readyEv");
+};
+struct W4b4TSList { W4b4TSprite *f4fbe60(W4b4TSprite *after, int kind) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei"); };
+struct W4b4Dlg { char p00[0x2c]; char lom_gap_0[36]; ScriptValue proc;   };
+struct W4b4Dlgs { W4b4Dlg *f5005f0(int id) __asm__("__ZN5G10Tb14tab_get_5005f0Ej"); };
+struct W4b4Temple : W4b4Ent { int f50f7e0(int race) __asm__("__ZN7T50f7e014tsprite_50f7e0Ei"); };
+struct W4b4TempleList { W4b4Temple *f4fbe60(W4b4Temple *after, int kind) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei"); };
+#define W4B4_TEMPLES ((W4b4TempleList *)g_5ae974)
+extern char g_573e84[];
+struct W4b4Find { char *f482ac0(int id, int kind) __asm__("__ZN9GameState4findEii"); };
+struct LockDDS;
+extern LockDDS *g_585170;
+extern char g_572a4c[];
+extern char g_572a30[];
+struct W4b4Surf;
+struct W4b4SurfVT {
+    char pad0[0x1c];
+    char lom_gap_0[28]; long (__stdcall *f1c)(W4b4Surf *, int x, int y, LockDDS *src, int *rect, int flags);
+    char pad1[0x64 - 0x20];
+    long (__stdcall *f64)(W4b4Surf *, int *rect, int *desc, int flags, int ev);
+    char pad2[0x80 - 0x68];
+    long (__stdcall *f80)(W4b4Surf *, void *p);
+};
+struct W4b4Surf { W4b4SurfVT *vt; };
+int __cdecl f4756f0(long hr, const char *where) __asm__("__Z7f4756f0i");

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int __stdcall gs_send_ev_4c3280(int a0, int a1, int a2, int a3, int a4)
 {
     G8Ent *x = ((G8Gst *)&g_5aa12c)->f482ac0(a0, 0);

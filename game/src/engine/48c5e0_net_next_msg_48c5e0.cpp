@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern char g_5cd2c4[];
 extern unsigned g_55b574;
 int __cdecl f4b6ef0(const char *fmt, unsigned v) __asm__("__Z26time_wait_turn_wrap_4b6ef0PKci");

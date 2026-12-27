@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 #include "../../include/lom/engplayer.h"
-#include "../frozen/ba8bc24dce8e4a8f.h"
+#include "../../include/lom/game/script/ops_w2d_p2.h"
 void __cdecl op_setplayerindicatorcolor(GameScript *vm)
 {
     float fc, f10;

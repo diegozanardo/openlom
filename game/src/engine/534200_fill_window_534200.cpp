@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
 
 int __cdecl f534330(J4ZStream *, J4Byte *, J4Uint) __asm__("_read_buf_534330");
 

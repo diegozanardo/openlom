@@ -2,7 +2,7 @@
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl sin(double);
 #pragma intrinsic(cos, sin)
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Rst4a59d0 {
     void f517a50(int, int) __asm__("__ZN4S51718core_helper_517a50Eii");
 };

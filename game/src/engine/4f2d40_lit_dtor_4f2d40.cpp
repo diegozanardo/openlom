@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct D1CdObj {
     void f4f5900(int) __asm__("__ZN5G10Rl14obj_rel_4f5900Ei");
 };

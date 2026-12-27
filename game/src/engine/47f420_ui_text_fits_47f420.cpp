@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct __attribute__((aligned(8))) G5Txt {
     int f0; char lom_gap_0[4]; int  f4; int  lh;
     int f47ee90(const char *s, int a) __asm__("__ZN6G4CFnt7f47ee90EPci");

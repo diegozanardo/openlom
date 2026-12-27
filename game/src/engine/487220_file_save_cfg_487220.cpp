@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern char g_556168[];
 extern int g_586770, g_586774, g_586778, g_58677c, g_586784, g_5d20bc;
 void *__cdecl f539610(char *name, char *mode);

@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
 extern "C" void *memcpy(void *, const void *, unsigned) __asm__("_lom_crt_memcpy");
 #pragma intrinsic(memcpy)
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 #define g_585408 g5_unused_585408
-#include "../frozen/6ccae1928be95a4c.h"
+#include "../../include/lom/game/net/net_ui_packet.h"
 #undef g_585408
 void G4CCom::f47c8b0()
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 void G1BListB::f40c030(G1BNodeB *n)
 {
     n->next = pool;

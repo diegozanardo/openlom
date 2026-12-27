@@ -1,4 +1,5 @@
 #pragma once
+#include "surf_rec.h"
 
 struct ArmyH_13;
 struct ArmyQ;
@@ -2847,14 +2848,7 @@ struct D4Rm {
     int f489b50(int);
 };
 
-struct D4Surf {
-    unsigned char *buf;
-    int field004;
-    char lom_gap_0[4]; int field008;
-    char lom_gap_1[4]; unsigned pitch;
-    char lom_gap_2[4]; int field010;
-    char lom_gap_3[4]; unsigned char flags;
-    unsigned char pad015[3];
+struct D4Surf : SurfRec {
     void f494a50(int, int, int, int, int);
     void f494e60(int, int, int, int, int);
 };

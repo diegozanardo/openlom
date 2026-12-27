@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56};
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Q {
     void e() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
     void x(int, int, int) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");

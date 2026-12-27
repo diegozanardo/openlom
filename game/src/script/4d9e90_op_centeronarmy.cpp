@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/c30844d5a7d057a8.h"
+#include "../../include/lom/game/script/ops_w4a_p4.h"
 void __cdecl op_centeronarmy(GameScript *vm)
 {
     EngUnit *u;

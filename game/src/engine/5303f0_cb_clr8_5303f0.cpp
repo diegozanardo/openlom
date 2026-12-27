@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif

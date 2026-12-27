@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
 
 extern "C" int __cdecl huft_build_538000(J4Uint *, J4Uint, J4Uint, const J4Uint *, const J4Uint *, void **, J4Uint *, J4ZStreamI *);
 extern "C" int __cdecl inflate_trees_free_538770(void *, J4ZStreamI *);

@@ -1,13 +1,13 @@
-#define LOM_VIEW_a01f9f7cbc91b602_784 p -> i
-#define LOM_VIEW_a01f9f7cbc91b602_789 p -> i
-#define LOM_VIEW_a01f9f7cbc91b602_826 p -> i
-#define LOM_VIEW_a01f9f7cbc91b602_876 v . i
-#define LOM_VIEW_a01f9f7cbc91b602_911 s [ n ] . tag = t
-#define LOM_VIEW_a01f9f7cbc91b602_912 s [ n ] . i = p
-#define LOM_VIEW_a01f9f7cbc91b602_947 p -> i
+#define LOM_VIEW_map_terrain_784 p -> i
+#define LOM_VIEW_map_terrain_789 p -> i
+#define LOM_VIEW_map_terrain_826 p -> i
+#define LOM_VIEW_map_terrain_876 v . i
+#define LOM_VIEW_map_terrain_911 s [ n ] . tag = t
+#define LOM_VIEW_map_terrain_912 s [ n ] . i = p
+#define LOM_VIEW_map_terrain_947 p -> i
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/types/c_G11U.h"
 #endif
 struct G11Y {

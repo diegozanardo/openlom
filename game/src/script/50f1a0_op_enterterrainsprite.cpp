@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d9495cb653590a3d.h"
+#include "../../include/lom/game/script/ops_h_d.h"
 void __cdecl op_enterterrainsprite(GameScript *vm)
 {LOM_UNSHIFTED("src/vm/50f1a0_op_enterterrainsprite.cpp: view parted flow: V:__Z21op_enterterrainspriteP10GameScript:e:53707@src/vm/50f1a0_op_enterterrainsprite.cpp + 0x0 as A:__ZN4Self16bldg_link_43d490EP6Entity:t");
     ScriptValue v = vm->pop_inline();

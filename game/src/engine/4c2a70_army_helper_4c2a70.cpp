@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 struct UnitK {
     int f4c1d30() __asm__("__ZN5G8Ent7f4c1d30Ev");

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 int __cdecl g1b_40ae20(int) __asm__("__Z23combat_cmd_class_40ae20i");
 struct G1BRec {
     int x;

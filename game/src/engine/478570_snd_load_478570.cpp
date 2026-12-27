@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 extern "C" void *__cdecl memcpy(void *, const void *, unsigned) __asm__("_lom_crt_memcpy");
 #pragma intrinsic(memcpy)
 extern int g_584af0;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif

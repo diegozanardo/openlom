@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 extern char g_5a7aa4[];
 int G5Win::f48ed70(int a)
@@ -14,17 +14,17 @@ int G5Win::f48ed70(int a)
     g_5a7a40 = 0;
     g_5a7a44 = 0;
     int k = 0;
-    if (0 < LOM_WN(this)) {
+    if (0 < (((lom_win *)(this))->f50)) {
         int o = 0;
         do {
-            G5Win *w = (G5Win *)((G5ResY *)&g_res)->f5005f0(LOM_UR_ID(LOM_WKIDS(this) + o));
+            G5Win *w = (G5Win *)((G5ResY *)&g_res)->f5005f0(LOM_UR_ID((((lom_win *)(this))->f4c) + o));
             if (w != 0)
                 w->f48ed70(a);
             k++;
             o += LOM_URSZ;
-        } while (k < LOM_WN(this));
+        } while (k < (((lom_win *)(this))->f50));
     }
     if (g5_unit != 0)
-        g5_unit->f4d09a0(LOM_WTAG(this, 1), (int *)LOM_WVAL(this, 1), 0);
+        g5_unit->f4d09a0((((lom_win *)(this))->f0c[1].f0), (int *)(((lom_win *)(this))->f0c[1].f4), 0);
     return 1;
 }

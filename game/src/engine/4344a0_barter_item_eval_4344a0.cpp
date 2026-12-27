@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
-#include "../frozen/0dd1d2c94f9f68ab.h"
+#include "../../include/lom/game/interface/barter.h"
+#include "../../include/lom/game/interface/barter_buffer.h"
 #include "../../include/lom/lp64.h"
 struct D1BItem : G2aBItem {
     int f434100() __asm__("__ZN4E1It13item_dispatchEv");

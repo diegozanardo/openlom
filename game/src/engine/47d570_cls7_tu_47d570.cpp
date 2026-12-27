@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct ItX;
 struct PoolX {
     ItX *f492850(int id) __asm__("__ZN8G6ImpArr7f492850Ei");

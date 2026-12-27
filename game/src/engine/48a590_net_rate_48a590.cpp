@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern unsigned g_55b578;
 extern int g_583574, g_55b574, g_58358c, g_583588, g_5835e4, g_5cc9d8;
 struct G5NetV { int f4b78c0() __asm__("__ZN3G8N7f4b78c0Ev"); };

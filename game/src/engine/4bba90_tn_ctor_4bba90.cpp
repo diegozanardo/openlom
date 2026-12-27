@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 struct __attribute__((aligned(8))) G8Bz {
     char p[0x34];
     G8Bz() __asm__("__ZN10G1DS42d4c0C2Ev");

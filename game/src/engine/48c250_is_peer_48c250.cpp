@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_g7lv.h"
 #include "../../include/lom/gsoff.h"
 extern int g_583580, g_583584;

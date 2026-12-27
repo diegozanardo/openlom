@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 extern unsigned g_5a7ccc;
 extern int *g_5a7cd0;
 void __cdecl vm_pair_c()

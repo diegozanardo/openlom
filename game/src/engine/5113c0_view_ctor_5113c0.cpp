@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e6d403e4f58e458e.h"
+#include "../../include/lom/game/interface/views_single.h"
 extern "C" void *__cdecl memset(void *, int, unsigned);
 #pragma intrinsic(memset)
 E4Ts::E4Ts()

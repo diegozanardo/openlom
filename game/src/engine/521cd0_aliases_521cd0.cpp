@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 void __stdcall aliases_521cd0(G6Mp *m)
 {
     if (m->f49b110(10) == 0)

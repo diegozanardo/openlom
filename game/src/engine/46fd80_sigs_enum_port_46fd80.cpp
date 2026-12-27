@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/02f398e8120d2871.h"
+#include "../../include/lom/game/net/sigs_api.h"
  
 int g4ds_contains(const char *a, const char *b) __asm__("__Z13sigs_containsPKcS0_");
 int __stdcall sigs_enum_port(int, const char *name, int)

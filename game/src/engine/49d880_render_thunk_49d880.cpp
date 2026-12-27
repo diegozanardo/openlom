@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #ifdef __LP64__
 struct G6Sw;
 extern "C" int _ZN4G6Sw7f49d9a0Ev(G6Sw *s);

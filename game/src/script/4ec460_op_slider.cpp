@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,68,72};
 static const int lom_cs0[] = {0,4,8};
-#include "../frozen/026bfba38fc4574c.h"
+#include "../../include/lom/game/script/ops_w4c5.h"
 #include "../../include/lom/lp64.h"
 extern "C" void *__cdecl memset(void *, int, unsigned);
 #pragma intrinsic(memset)

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 int __cdecl f5394d0(void *f);
 struct G10Pu {
     char *f4fe5b0(char *tail) __asm__("__ZN5G10Pt11path_4fe5b0EPKc");

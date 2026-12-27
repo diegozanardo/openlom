@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d54c88bf76b2bdb8.h"
+#include "../../include/lom/game/interface/views.h"
 struct E4Vx { short x, y, u, v; }; void E4Geo::f511510()
 {
     char **t = tab;

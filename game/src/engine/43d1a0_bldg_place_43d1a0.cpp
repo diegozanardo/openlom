@@ -17,7 +17,7 @@
 #define LOM_BIND_17 __asm__("__ZN7Holder67vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN5BldgC7vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 extern Map g_5ae958;
 struct Self : Entity {
     int c(int);

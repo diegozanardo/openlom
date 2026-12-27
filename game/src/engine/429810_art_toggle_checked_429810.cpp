@@ -1,8 +1,8 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
 struct G1DQ {

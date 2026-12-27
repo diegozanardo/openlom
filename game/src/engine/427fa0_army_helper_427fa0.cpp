@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" int f5397f0(void *, int, int, void *);
 extern int g_5788c0;
 struct ArmyH : ArmyA {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5UnS6 { void f4d09a0(unsigned a, int *b, int c) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi"); };
 extern G5UnS6 *g_5a7b78;
 struct G5GsAL : GameState { int net_apply_cmd3_488610(); };

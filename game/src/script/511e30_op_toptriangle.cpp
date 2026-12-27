@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/70b49bb0680a4137.h"
+#include "../../include/lom/game/script/ops_w4c6.h"
 #include "../../include/lom/direct.h"
 struct __attribute__((aligned(8))) W4c6TtL { W4c6Bm bm; int pts[17]; int out[14]; };
 void __cdecl op_toptriangle(GameScript *vm)

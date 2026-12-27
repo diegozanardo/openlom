@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #ifdef __LP64__
 extern ScriptValue lom_autocalc_should_proc;
 #define g_autocalc_should_proc lom_autocalc_should_proc

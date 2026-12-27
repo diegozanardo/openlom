@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 struct G3KSub {
     LOM_VPI f529180() __asm__("__ZN5G12Sl7f529180Ev");

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,160,172,176,1028,1032,1036,1040,1188,1192};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40};
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 #include "../../include/lom/direct.h"
 extern "C" unsigned strlen(const char *);
 #pragma intrinsic(memset, strlen)

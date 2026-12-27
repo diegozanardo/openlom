@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 #pragma intrinsic(memset)
 extern G2cGuid g_556898;
 struct __attribute__((aligned(8))) G2cSessDesc {

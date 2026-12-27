@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e687aa293634eec2.h"
+#include "../../include/lom/game/battle/army_orders_script.h"
 #include "../../include/lom/lp64.h"
 extern VmQ *g_5a7b78;
 int TableB9::load_c(void *fp, int append)

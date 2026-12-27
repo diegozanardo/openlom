@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 extern char g_5ae974[];
 struct D5Pk {
     char p00[0x18];

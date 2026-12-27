@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,112,116};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68};
-#include "../frozen/757fe46cc5cd6cf0.h"
+#include "../../include/lom/game/video/events_video.h"
 extern "C" int f539660(const void *, int, int, void *);
 struct D2SE {
     char p[0x14];

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7ab137ff7f3844e0.h"
+#include "../../include/lom/game/script/ops_w4b1.h"
 void __cdecl op_getfaithcenterlocation(GameScript *vm)
 {
     int id;

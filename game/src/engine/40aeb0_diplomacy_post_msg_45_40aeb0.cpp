@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 #include "../../include/lom/types/c_g5pktd.h"
 struct G1BBuf {
     void pkt_init_kind_48cc70(int);

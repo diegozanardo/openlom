@@ -2,7 +2,7 @@
 extern "C" size_t lom_crt_fwrite(const void *, size_t, size_t, FILE *);
 #define fwrite lom_crt_fwrite
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #include "../../include/lom/lp64.h"
 #include <stdio.h>
 void GameScript::exec_proc_end(unsigned tag, lom_svpay payload)

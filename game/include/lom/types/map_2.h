@@ -8,6 +8,7 @@ struct Map_2 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     int cw;   
@@ -50,6 +51,7 @@ struct Map_3 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     int cw;   

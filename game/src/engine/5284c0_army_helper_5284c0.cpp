@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 struct Nd {
     int wt() __asm__("__ZN1T19army_helper_sortkeyEv");
 };
@@ -71,7 +71,7 @@ void Self::army_helper_5284c0(int *a, int *b, int *c, int *d)
     *d = 0;
 }
 #else
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Nd {
     int wt();
 };

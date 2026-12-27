@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
+#include "../../include/lom/game/script/ops_g.h"
 #include <math.h>
 #pragma intrinsic(atan2, sqrt)
 void __cdecl op_setformation(GameScript *vm)

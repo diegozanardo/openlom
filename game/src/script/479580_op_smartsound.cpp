@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a1141f2a52632967.h"
+#include "../../include/lom/game/script/ops_w3a2.h"
 void __cdecl op_smartsound(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
@@ -8,5 +8,5 @@ void __cdecl op_smartsound(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4794b0 *)g_585408)->f4794b0(x);
+    ((B4794b0 *)&g_585408)->f4794b0(x);
 }

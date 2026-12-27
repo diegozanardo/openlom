@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_g5pktd.h"
 int __cdecl f4d5c80(int, int) __asm__("__Z25script_tag_is_exec_objecti");
 #pragma pack(push, 1)

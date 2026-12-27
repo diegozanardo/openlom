@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 int G7Map::f4a85f0()
 {
     char *nm = g_5cd358.f4b9570(0x53, -1);

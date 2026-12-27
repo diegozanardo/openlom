@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
 extern int g_5a7d8c;
@@ -56,7 +56,7 @@ int ArmyAi::army_step_407fd0(Ent7 *a, Entity *tgt, int bias, unsigned dir, int u
             m = 9999;
             i = 0;
             do {
-                int n = g_5ae958.loc_step(loc, i, PF(a, int, 168));
+                int n = g_5ae958.loc_step(loc, i, a->army().f54);
                 if (n != loc) {
                     f402200(a, loc, &k0, &k1, &k2);
                     int c = k1 + k0;
@@ -108,7 +108,7 @@ int ArmyAi::army_step_407fd0(Ent7 *a, Entity *tgt, int bias, unsigned dir, int u
         c[0].dir = dir;
         f402200(a, nf, &c[0].friends, &c[0].foes, &c[0].blocked);
         c[0].dist = g_5ae958.chebyshev(loc, nf);
-        int t = PF(a, int, 136) + dir & 7;
+        int t = a->army().facing() + dir & 7;
         if (t > 4)
             t = 8 - t;
         c[0].turn = t;
@@ -118,7 +118,7 @@ int ArmyAi::army_step_407fd0(Ent7 *a, Entity *tgt, int bias, unsigned dir, int u
         c[j].dir = dl;
         f402200(a, nl, &c[j].friends, &c[j].foes, &c[j].blocked);
         c[j].dist = g_5ae958.chebyshev(loc, nl);
-        int t = PF(a, int, 136) + dl & 7;
+        int t = a->army().facing() + dl & 7;
         if (t > 4)
             t = 8 - t;
         c[j].turn = t;
@@ -128,7 +128,7 @@ int ArmyAi::army_step_407fd0(Ent7 *a, Entity *tgt, int bias, unsigned dir, int u
         c[j].dir = dr;
         f402200(a, nr, &c[j].friends, &c[j].foes, &c[j].blocked);
         c[j].dist = g_5ae958.chebyshev(loc, nr);
-        int t = PF(a, int, 136) + dr & 7;
+        int t = a->army().facing() + dr & 7;
         if (t > 4)
             t = 8 - t;
         c[j].turn = t;
@@ -162,8 +162,8 @@ int ArmyAi::army_step_407fd0(Ent7 *a, Entity *tgt, int bias, unsigned dir, int u
                 p++;
             } while (nr < j);
         }
-        PF(a, int, 2216) = 0;
-        if (PF(a, int, 136) != c[m].dir) {
+        a->army().f554 = 0;
+        if (a->army().facing() != c[m].dir) {
             a->f4193e0(c[m].dir);
             return 1;
         }
@@ -187,14 +187,14 @@ int ArmyAi::army_step_407fd0(Ent7 *a, Entity *tgt, int bias, unsigned dir, int u
         }
     } else {
         ((ArmyUnit *)this)->army_helper_401730(a);
-        if ((a->flags & 0x80) && --PF(a, int, 2216) > 0)
+        if ((a->flags & 0x80) && --a->army().f554 > 0)
             return 0;
         if (fo != 0 && ((ArmyUnit *)this)->army_helper_4022c0(a))
             return 1;
         if ((flags & 4) && fr != 0)
             return 0;
         lom_cst(8, &(a->flags),  (a->flags & 0xfffffffb | 2));
-        PF(a, int, 2216) = g_555150;
+        a->army().f554 = g_555150;
         if (a->owner == g_rec_5a7d90[g_5a7d8c].state || g_state.f47c9e0_u(a->owner)) {
             Msg7 g;
             g.d[0] = lom_cld(8, &(a->id));

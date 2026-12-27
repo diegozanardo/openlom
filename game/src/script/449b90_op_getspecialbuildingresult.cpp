@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 struct V449a20 { int f449a20(lom_iptr) __asm__("__ZN1S1fEl"); };

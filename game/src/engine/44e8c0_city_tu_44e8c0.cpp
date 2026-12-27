@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5fec2bdccf14dfc5.h"
+#include "../../include/lom/game/battle/army_orders_classes.h"
 extern "C" char *strcpy(char *, const char *);
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(strcpy, memset)

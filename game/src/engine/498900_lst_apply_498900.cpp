@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 int G6Lst::f498900(int idx, int a, int b, int k, unsigned fl)
 {
     if (idx < 0 || idx >= 10)

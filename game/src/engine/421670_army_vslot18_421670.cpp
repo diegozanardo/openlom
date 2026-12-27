@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 struct Q {
     int a(int *, int, int) __asm__("__ZN4Self18cls7_helper_4b0700EP2R4ii");
 };

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *, char *, unsigned long);
 #include "../../include/lom/direct.h"
 void __fastcall g7_4b4a50(int *s)

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct D2Ac : ArmyC {
     int f420970() __asm__("__ZN4Self14army_tu_420970Ev");
     void f4117f0(int z) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");

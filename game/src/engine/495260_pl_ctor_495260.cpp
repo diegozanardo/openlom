@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 G6Pl::G6Pl(int w_, int h_)
 {
     g_583648 += 0x20;

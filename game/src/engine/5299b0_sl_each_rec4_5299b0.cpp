@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
-#include "../frozen/cc46b52705bed292.h"
+#include "../../include/lom/game/core/pools.h"
+#include "../../include/lom/game/battle/army_orders_slot.h"
 void G12Sl::f5299b0(void *x, G1AVm *vm, unsigned p3, int *p4)
 {
     int i = 0;

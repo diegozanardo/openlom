@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/direct.h"
 extern char g_57350c[];
 extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int);

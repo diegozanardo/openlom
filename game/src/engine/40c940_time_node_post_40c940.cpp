@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 extern char g_5aeea0[];
 struct __attribute__((aligned(8))) G1BCp {
     int d[14];

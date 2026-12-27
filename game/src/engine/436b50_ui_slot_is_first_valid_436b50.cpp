@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 int G2aSlotArr::f436b50(int a)
 {
     int count = 0;

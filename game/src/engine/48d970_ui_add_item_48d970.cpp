@@ -1,27 +1,27 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 int G5Ui::f48d970(unsigned a, int b, int c, int d, lom_iptr e, int f, lom_iptr g, int h, lom_iptr i)
 {
-    if (LOM_WKIDS(this) == 0 || LOM_WN(this) >= LOM_WCAP(this))
+    if ((((lom_win *)(this))->f4c) == 0 || (((lom_win *)(this))->f50) >= (((lom_win *)(this))->f54))
         return -1;
     int *r = ((G5ResY *)&g_res)->f5005f0(a);
     int k;
     if (r != 0) {
-        lom_iptr pu = LOM_WKIDS(this);
-        for (k = 0; k < LOM_WN(this); k++, pu += LOM_URSZ) {
+        lom_iptr pu = (((lom_win *)(this))->f4c);
+        for (k = 0; k < (((lom_win *)(this))->f50); k++, pu += LOM_URSZ) {
             if (LOM_UR_ID(pu) == a)
                 return -2;
         }
         int t = ((G5ResY *)&g_res)->f505750(a);
         if (t != 0)
             return -3;
-        PF(r, int, 216) = k;
-        PF(r, lom_iptr, 208) = lom_p2i(this);
+        ((WinRec *)r)->f7c = k;
+        ((WinRec *)r)->f78 = lom_p2i(this);
     }
-    int n = LOM_WN(this);
-    lom_iptr pi = LOM_WKIDS(this);
+    int n = (((lom_win *)(this))->f50);
+    lom_iptr pi = (((lom_win *)(this))->f4c);
     for (k = 0; k < n; k++, pi += LOM_URSZ) {
         if (LOM_UR_ID(pi) == a && LOM_UR_X(pi) == b && LOM_UR_Y(pi) == c)
             return -4;
@@ -29,19 +29,19 @@ int G5Ui::f48d970(unsigned a, int b, int c, int d, lom_iptr e, int f, lom_iptr g
     int o = n * LOM_URSZ;
     lom_cst(8, &((((lom_urec *)((((lom_win *)(this))->f4c) + o))->id)),  (a));
     lom_cst(8, &((((lom_urec *)((((lom_win *)(this))->f4c) + o))->x)),  (b));
-    LOM_UR_Y(LOM_WKIDS(this) + o) = c;
-    LOM_UR_W8(LOM_WKIDS(this) + o) = 0;
-    lom_iptr q = LOM_WKIDS(this);
+    LOM_UR_Y((((lom_win *)(this))->f4c) + o) = c;
+    LOM_UR_W8((((lom_win *)(this))->f4c) + o) = 0;
+    lom_iptr q = (((lom_win *)(this))->f4c);
     lom_cst(8, &((((lom_urec *)(q + o))->t[0].tag)),  (d));
     LOM_UR_VAL(q + o, 0) = e;
-    q = LOM_WKIDS(this);
+    q = (((lom_win *)(this))->f4c);
     lom_cst(8, &((((lom_urec *)(q + o))->t[1].tag)),  (f));
     LOM_UR_VAL(q + o, 1) = g;
-    q = LOM_WKIDS(this);
+    q = (((lom_win *)(this))->f4c);
     lom_cst(8, &((((lom_urec *)(q + o))->t[2].tag)),  (h));
     LOM_UR_VAL(q + o, 2) = i;
-    LOM_UR_OWN(LOM_WKIDS(this) + o) = LOM_P2I(this);
-    LOM_WN(this) = LOM_WN(this) + 1;
+    LOM_UR_OWN((((lom_win *)(this))->f4c) + o) = LOM_P2I(this);
+    (((lom_win *)(this))->f50) = (((lom_win *)(this))->f50) + 1;
     return n;
 }
 #else

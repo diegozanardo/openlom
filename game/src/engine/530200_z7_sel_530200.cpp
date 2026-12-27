@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 #include "../../include/lom/lp64.h"
 int G12Z7::f530200(int **pp, int *pi)
 {

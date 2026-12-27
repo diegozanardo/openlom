@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/02f398e8120d2871.h"
+#include "../../include/lom/game/net/sigs_api.h"
  
 void __stdcall g4ds_tsprite_count_dec() __asm__("__Z11pool_sub_10v");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());

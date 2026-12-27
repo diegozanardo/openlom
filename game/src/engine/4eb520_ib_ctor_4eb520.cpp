@@ -4,7 +4,7 @@ static const int lom_cv0[] = {0,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,10
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
 static const int lom_cv1[] = {0,68,72};
 static const int lom_cs1[] = {0,4,8};
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/lp64.h"
 G9Ib::G9Ib(int *s)
 {

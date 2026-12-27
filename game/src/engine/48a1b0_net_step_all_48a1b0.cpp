@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_g4ccom.h"
 #include "../../include/lom/types/c_g5pkf.h"
 extern char g_489ee0[] __asm__("__Z17cmp_events_489ee0PiS_");

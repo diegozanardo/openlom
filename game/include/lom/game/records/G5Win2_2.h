@@ -1,0 +1,22 @@
+struct G5Win2 {
+    G5Win2 *next;
+    unsigned fl4;
+    unsigned char pad008[4];
+    int fc;
+    int f10;
+    unsigned char pad014[40];
+    int ox;
+    int oy;
+    unsigned char pad044[8];
+    char *kids;
+    int nkids;
+    void f48dc80(int, int, int);
+    void f48dfc0(int);
+    int f48e0a0(int, int);
+    int f48e260(int, int, int, int);
+    unsigned f48e300(int, int, int, int);
+    int f48e470(int, int, int);
+    int f48e9a0(void *);
+    void f48ea90(int);
+    void f48eb00(int);
+};

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/types/c_g12sl.h"

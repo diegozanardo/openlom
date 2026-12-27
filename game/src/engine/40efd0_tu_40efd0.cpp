@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 #include "../../include/lom/lp64.h"
 int G1CListC::f40efd0(G1CNodeC *src)
 {

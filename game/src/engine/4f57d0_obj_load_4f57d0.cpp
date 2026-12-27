@@ -1,6 +1,11 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/0b2dcdf4b1eafc53.h"
+#include "../../include/lom/game/core/containers.h"
 #include "../../include/lom/lp64.h"
+#ifdef __LP64__
+typedef unsigned char *G10Src;
+#else
+typedef lom_iptr G10Src;
+#endif
 #ifdef __LP64__
 #include "../../include/lom/g6imp.h"
 struct G10Ld {
@@ -14,10 +19,14 @@ struct G10Ld {
     int ic;
     int i10;
 #endif
-    int obj_load_4f57d0(lom_iptr a, int b, void *c);
+#ifdef __LP64__
+    int obj_load_4f57d0(G10Src a, int b, void *c) __asm__("__ZN5G10Ld15obj_load_4f57d0EliPv");
+#else
+    int obj_load_4f57d0(G10Src a, int b, void *c);
+#endif
 };
-extern "C" int __cdecl f4f3ac0(lom_iptr, int, void *, void *, void *);
-int G10Ld::obj_load_4f57d0(lom_iptr a, int b, void *c)
+extern "C" int __cdecl f4f3ac0(G10Src, int, void *, void *, void *);
+int G10Ld::obj_load_4f57d0(G10Src a, int b, void *c)
 {
 #ifdef __LP64__
     return f4f3ac0(a, b, &e.raw, c, &i10);

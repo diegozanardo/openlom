@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/direct.h"
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void *, int);
 extern void *g_584d54;

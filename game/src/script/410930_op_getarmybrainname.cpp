@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a8c4ddd2abf200f.h"
+#include "../../include/lom/game/script/ops_w2a.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_getarmybrainname(GameScript *vm)
 {LOM_UNSHIFTED("src/vm/410930_op_getarmybrainname.cpp: view unknown step: V:__Z19op_getarmybrainnameP10GameScript:p:55137@src/vm/410930_op_getarmybrainname.cpp + 0x0 as T:ScriptValue#4b0136d3");

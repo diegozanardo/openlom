@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G43d910 {
     void m() __asm__("__ZN5BldgCC1Ev");
 };

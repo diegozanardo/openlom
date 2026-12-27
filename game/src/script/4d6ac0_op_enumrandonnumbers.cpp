@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f8285f94b2feb32a.h"
+#include "../../include/lom/game/script/ops_w4c4.h"
 int __cdecl f504f00(int, int);
 void __cdecl op_enumrandonnumbers(GameScript *vm)
 {

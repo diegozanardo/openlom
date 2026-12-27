@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern char g_5cd358[];
 extern int g_5d1f68;
 int G8Gs::f4b9470()

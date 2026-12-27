@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/757fe46cc5cd6cf0.h"
+#include "../../include/lom/game/video/events_video.h"
 struct D2Sc {
     virtual int __stdcall m0() = 0;
     virtual int __stdcall m1() = 0;

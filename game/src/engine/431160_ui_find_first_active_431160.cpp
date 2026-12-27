@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 struct __attribute__((aligned(8))) G2aSlot431160 {
     char b[0x4c];
     void *f529140() __asm__("__ZN5G12Sl7f529140Ev");

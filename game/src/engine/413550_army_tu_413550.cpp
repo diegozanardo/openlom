@@ -1,7 +1,7 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/e687aa293634eec2.h"
+#include "../../include/lom/game/battle/army_orders_script.h"
 #include "../../include/lom/types/army_unit.h"
 #ifdef __LP64__
 #include "../../include/lom/uslot.h"

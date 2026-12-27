@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 #include "../../include/lom/lp64.h"
 void G1DImp::f42d570(G1DImpObj **pp, int id)
 {

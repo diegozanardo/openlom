@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a8c4ddd2abf200f.h"
+#include "../../include/lom/game/script/ops_w2a.h"
 #ifdef __LP64__
 #include "../../include/lom/lp64.h"
 extern "C" void lom_spell_push(void *nl, const void *src, int tag, unsigned long val);

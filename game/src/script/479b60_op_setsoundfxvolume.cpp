@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/game/script/ops_w2b.h"
 void __cdecl op_setsoundfxvolume(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
@@ -15,5 +15,5 @@ void __cdecl op_setsoundfxvolume(GameScript *vm)
     int a = (100 - id) * 25;
     if (a > 0)
         a = -a;
-    ((B479b40 *)g_585408)->f479b40(a);
+    ((B479b40 *)&g_585408)->f479b40(a);
 }

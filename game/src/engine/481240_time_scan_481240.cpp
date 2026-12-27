@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct __attribute__((aligned(8))) G5Scan {
     char p0[8];
     char lom_gap_0[8]; int on;

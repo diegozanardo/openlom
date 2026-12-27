@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
 
 extern "C" void __cdecl _tr_align_535030(J4Deflate *);
 extern "C" void __cdecl _tr_stored_block_534f70(J4Deflate *, char *, J4Ulg, int);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 #ifdef __LP64__
 struct L52e400Cb {
     static void f405130(void *a, void *b) __asm__("__Z28army_cmd_attack_siege_405130P6EntityS0_");

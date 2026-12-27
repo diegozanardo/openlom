@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 static int field_pop_vc5(GameScript *vm, int offset, int type, void *base)

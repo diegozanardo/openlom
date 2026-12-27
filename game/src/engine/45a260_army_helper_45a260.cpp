@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Self : Entity {
     void army_helper_45a260(int i, int x, int y, int z, int *o1, int *o2);
 };

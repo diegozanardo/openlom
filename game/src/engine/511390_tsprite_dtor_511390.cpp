@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct T511390 {
     void d() __asm__("__ZN5Cls50D1Ev");
     T511390 *tsprite_dtor_511390(unsigned fl);

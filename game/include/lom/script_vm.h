@@ -1176,7 +1176,7 @@ struct GameScript {
     int name_capacity;
     NameRec **names;
     AllocNode *alloc_list;
-    char unk_88[4];
+    int f88;
     int percent_comment;
     int error_code;
     ScriptValue cur_token;
@@ -1206,9 +1206,9 @@ struct GameScript {
     int string_bytes;
     int dict_bytes;
     int array_bytes;
-    char unk_a88[8];
+    int fa88; int fa8c;
     int name_bytes;
-    char unk_a94[8];
+    int fa94; int fa98;
     int alloc_bytes;
     char unk_aa0[4];
     void raise_error(int c);   
@@ -1339,6 +1339,16 @@ struct GameScript {
     D4Val * pop(ScriptValue *);   
     void push(ScriptValue);   
 };
+#ifdef __LP64__
+static_assert(__builtin_offsetof(GameScript, f88) == 240, "");
+static_assert(__builtin_offsetof(GameScript, percent_comment) == 244, "");
+static_assert(__builtin_offsetof(GameScript, fa88) == 3664, "");
+static_assert(__builtin_offsetof(GameScript, fa8c) == 3668, "");
+static_assert(__builtin_offsetof(GameScript, name_bytes) == 3672, "");
+static_assert(__builtin_offsetof(GameScript, fa94) == 3676, "");
+static_assert(__builtin_offsetof(GameScript, fa98) == 3680, "");
+static_assert(__builtin_offsetof(GameScript, alloc_bytes) == 3684, "");
+#endif
 
 struct Game_2 {
     unsigned char base_GameState[143564];

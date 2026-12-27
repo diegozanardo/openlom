@@ -1,12 +1,20 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/direct.h"
 extern "C" int abs(int);
 #pragma intrinsic(abs)
+#ifdef __LP64__
+int g_lom_bolt_xstep;
+int g_lom_bolt_ystep;
+#endif
 void G7El::f4a3360(int ax, int ay, int bx, int by)
 {
     struct { int l20; int l1c; int pad[2]; G7Rect r; } L;
     g_583744 = GetTickCount();
+#ifdef __LP64__
+    L.l20 = g_lom_bolt_xstep ? g_lom_bolt_xstep : w54;
+    L.l1c = g_lom_bolt_ystep ? g_lom_bolt_ystep : w54;
+#endif
     while (ax != bx || ay != by) {
         int ox = ax;
         int oy = ay;
@@ -68,6 +76,10 @@ void G7El::f4a3360(int ax, int ay, int bx, int by)
             b2c = 1;
         f4a30b0(ox, oy, ax, ay);
     }
+#ifdef __LP64__
+    g_lom_bolt_xstep = L.l20;
+    g_lom_bolt_ystep = L.l1c;
+#endif
     unsigned t = GetTickCount();
     g_583740 = t - g_583744;
     if (g_5837b0 <= g_583740)

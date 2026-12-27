@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/59626d7c3427855b.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/army/turn_lists.h"
+#include "../../include/lom/game/items/artifacts.h"
 #else
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #endif
 #include "../../include/lom/lp64.h"
 struct G1DPair {

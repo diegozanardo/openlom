@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 void __stdcall f50ce40() __asm__("__Z17tsprite_count_decv");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());
 struct T50d1a0 {

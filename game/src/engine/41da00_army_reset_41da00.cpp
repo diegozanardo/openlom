@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct __attribute__((aligned(8))) ArmyR {
     char p[0x90];
     char lom_gap_0[104]; int f90;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c5df7ee88b3eca8.h"
+#include "../../include/lom/game/battle/army_orders_formation.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/nfield.h"
 struct LfPair {

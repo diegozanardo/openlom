@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7ab137ff7f3844e0.h"
+#include "../../include/lom/game/script/ops_w4b1.h"
 #include "../../include/lom/lp64.h"
 struct W4b1Brain40eb70 {
     void f40eec0(lom_iptr *a, int *b) __asm__("__ZN8G1CNodeC7f40eec0EPP6EntityPi");

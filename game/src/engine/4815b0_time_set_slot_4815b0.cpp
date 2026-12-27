@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5Gs4 : GameState { void time_set_slot_4815b0(int i, int v); };
 void G5Gs4::time_set_slot_4815b0(int i, int v)
 {

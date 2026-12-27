@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/9fdca794a44fb242.h"
+#include "../../include/lom/game/script/ops_w4c1.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/lp64.h"
 #define W4C1_PUSH_OR_ERR(g, val) \

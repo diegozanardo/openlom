@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/757fe46cc5cd6cf0.h"
+#include "../../include/lom/game/video/events_video.h"
 struct D2Po {
     char p00[0x104];
     char lom_gap_0[84]; unsigned f104;

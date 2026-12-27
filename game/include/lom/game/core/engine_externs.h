@@ -1,0 +1,45 @@
+#pragma once
+#include "engine_records.h"
+
+extern Entity g_bldg_neutral;
+extern char g_move_cs[];
+extern char eng_dbg_file[];
+extern unsigned char g_sort_mode;
+extern int g_sort_flag;
+extern int g_total_bytes;
+extern MapGuard g_map_guard;
+extern ResMgr g_res;
+extern LocObs g_locobs;
+extern int g_5788c0;
+extern Rec1k g_rec_5a8078[];
+extern int g_5d3340;
+extern int g_5d3344;
+extern int g_5d2d60;
+extern GameScript *g_sort_vm;
+extern EngRegistry g_registry;
+extern DialogReg g_dialog_reg;
+extern Reg5a7b50 g_reg_5a7b50;
+extern GameScript *g_vm_5a7b78;
+extern HelpPanels g_5aa1f0;
+extern QuestLog g_5aeedc;
+extern char g_5ccd70[0xb4];
+extern char g_5cce24[0xb4];
+extern int g_5a7d84;
+extern int g_5a7d88;
+extern int g_5aa18c;
+extern int g_5a7d0c;
+extern int g_5a7d10;
+extern int g_55c9a0[];
+extern int g_55c9c0[];
+extern char g_55cb54[];
+extern float g_54da84;
+extern int g_557310[3];
+extern unsigned g_5d2f30;
+extern int g_5d2f34;
+extern int g_583560;
+extern int g_55b0d0[];
+extern int g_55b0f0[];
+extern char g_5787c8;
+extern int g_5787cc;
+extern unsigned g_5d2d00;
+extern int g_5d2d04;

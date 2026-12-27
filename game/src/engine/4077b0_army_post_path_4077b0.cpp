@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/c_g5pktd.h"
 struct G1AQr78 {
     int f489b70(void *) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");

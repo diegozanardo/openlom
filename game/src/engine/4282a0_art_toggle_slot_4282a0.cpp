@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 #include "../../include/lom/g1crec.h"
 static inline void g1d_fire(G1DNode *n, int a, int b, int off)
 {

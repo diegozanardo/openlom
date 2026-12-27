@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/lp64.h"
 int G9Tm::f4c62a0(int *param_1, char param_2)
 {

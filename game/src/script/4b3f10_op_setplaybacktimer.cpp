@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/game/script/ops_w2b.h"
 void __cdecl op_setplaybacktimer(GameScript *vm)
 {
     ((B4b32c0 *)g_5863c8)->f4b32c0();

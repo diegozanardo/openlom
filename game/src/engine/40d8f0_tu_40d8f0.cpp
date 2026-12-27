@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 int G1CListA::f40d8f0(int *fp)
 {
     f40e220();

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cn0[] = {8};
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/b5df001a05084232.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/net/message_buffer.h"
 
 int G2BA::f4384c0(int idx, int limit, int pos, int *out)
 {

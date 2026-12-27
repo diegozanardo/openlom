@@ -17,7 +17,7 @@
 #define LOM_BIND_17 __asm__("__ZN7Holder67vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN4City7vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 struct Sub8 {
     virtual void v0();
     virtual void v1();
@@ -34,6 +34,8 @@ void __cdecl f452f30(void *self, void *fp) __asm__("__Z18city_helper_452f30P5P45
 extern void (*lom_city_image)(void *, int *);
 #endif
 struct City : PathMark {
+    Entity *city_army;
+    int owner;
     virtual int vslot8(void *fp);
 };
 int City::vslot8(void *fp)

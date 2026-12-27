@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 void G4CPix::f474e70(unsigned *r, unsigned *g, unsigned *b, unsigned px)
 {
     unsigned v = px & 0xffff;

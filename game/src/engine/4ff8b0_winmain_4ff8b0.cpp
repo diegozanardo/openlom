@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,20,24,28,32,36,40};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32};
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 #define E3IMP extern "C" __declspec(dllimport)
 E3IMP void *__stdcall LoadIconA(void *, const char *);
 E3IMP void *__stdcall LoadCursorA(void *, const char *);

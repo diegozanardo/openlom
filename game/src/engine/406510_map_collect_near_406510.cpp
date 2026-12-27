@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/army_unit.h"
 struct G1AM65 : Map {
     void map_collect_near_406510(int a, int b, int r, unsigned p4, int *p5, G1AVm *vm);

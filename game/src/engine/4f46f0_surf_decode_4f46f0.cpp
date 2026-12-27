@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ae3b19252f4e64ac.h"
+#include "../../include/lom/game/graphics/surfaces.h"
 #include "../../include/lom/types/c_d4bm.h"
 extern D4Bm *g_584aa8;
 extern D4Bm g_573288;

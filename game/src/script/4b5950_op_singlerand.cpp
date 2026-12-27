@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f01b76ece436649e.h"
+#include "../../include/lom/game/script/ops_w2d.h"
 extern "C" int rand(void);
 void __cdecl op_singlerand(GameScript *vmp)
 {

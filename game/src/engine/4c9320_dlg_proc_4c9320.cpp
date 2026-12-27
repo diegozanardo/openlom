@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/lp64.h"
 extern char g_55dad8[], g_584d60[], g_5a9e04[];
 extern "C" __declspec(dllimport) int __stdcall GetDlgItemTextA(void *h, int id, char *buf, int n);

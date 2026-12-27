@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 struct __attribute__((aligned(8))) G2aArmyX {
     char p00[0x28];
     char lom_gap_0[40]; int f28;

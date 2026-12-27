@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 struct G1BNode {
     char p00[0x38];
     char lom_gap_0[56]; G1BNode *f44;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 struct E3W {
     unsigned f472df0(int, int) __asm__("__lom_abi_2b12a9cf15");
     void f472740(unsigned) __asm__("__ZN5G4CUi7f472740Ej");

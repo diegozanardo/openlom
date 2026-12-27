@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern GameScript *g_5a7b78;
 extern int g_5d2d48, g_5d2d4c;
 struct VM2 {

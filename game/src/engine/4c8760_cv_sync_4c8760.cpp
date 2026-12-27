@@ -1,6 +1,6 @@
-#define LOM_VIEW_a01f9f7cbc91b602_3609 char * ) this + ( 31536
+#define LOM_VIEW_map_terrain_3609 char * ) this + ( 31536
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif

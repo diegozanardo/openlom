@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f01b76ece436649e.h"
+#include "../../include/lom/game/script/ops_w2d.h"
 void __cdecl op_adddirtyregion(GameScript *vm)
 {
     float scr;

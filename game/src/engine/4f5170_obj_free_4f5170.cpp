@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/g6cell.h"
 #include "../../include/lom/g6tb.h"
 #ifdef __LP64__
@@ -74,7 +74,7 @@ int __cdecl obj_free_4f5170(unsigned short **pp)
     return 0;
 }
 #else
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 extern void __stdcall f539eb0(void *, int, int, void (__cdecl *)());
 extern void __cdecl e3_4f37d0();
 int __cdecl obj_free_4f5170(unsigned short **pp)

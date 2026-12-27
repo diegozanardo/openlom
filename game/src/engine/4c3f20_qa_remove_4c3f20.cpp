@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int G8Ar::f4c3f20(int i)
 {
     if (i >= 0 && i < cnt) {

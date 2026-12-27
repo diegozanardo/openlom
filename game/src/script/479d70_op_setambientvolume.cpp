@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a3d8ea1f26fb7be0.h"
+#include "../../include/lom/game/script/ops_w4a_p2.h"
 void __cdecl op_setambientvolume(GameScript *vm)
 {
     int vol;
@@ -15,7 +15,7 @@ void __cdecl op_setambientvolume(GameScript *vm)
     int a = (100 - vol) * 25;
     if (a > 0)
         a = -a;
-    ((W4a2B479a00 *)g_585408)->f479d10(a);
+    ((W4a2B479a00 *)&g_585408)->f479d10(a);
     g_5863b4 = -1;
     if (vol > 0)
         ((W4a2B47af50 *)g_5ae958)->f47af50();

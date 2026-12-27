@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #include "../../include/lom/lp64.h"
 void GameScript::impl_ifelse()
 {
@@ -11,6 +11,9 @@ void GameScript::impl_ifelse()
     error_code = 0;
     error_aux = 0;
     if (e == 0) {
+#ifdef __LP64__
+        n = b.tag;
+#endif
         if (!vm_conv_int(c, &n))
             throw_error(0xe);
         if (n != 0)

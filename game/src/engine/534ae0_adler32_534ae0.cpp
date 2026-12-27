@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
 
 #define J4_DO1(buf, i) { s1 += buf[i]; s2 += s1; }
 #define J4_DO2(buf, i) J4_DO1(buf, i) J4_DO1(buf, i + 1)

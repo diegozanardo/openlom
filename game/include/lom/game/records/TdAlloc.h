@@ -1,0 +1,22 @@
+struct TdAlloc {
+    int f00;
+    char p04[4];
+    int f08;
+    int *f0c;
+    char *f10;
+    int f14;
+    int *f18;
+    int *f1c;
+    int *f20;
+    char *f24;
+    char p28[4];
+    int f2c;
+    int f30;
+    int *f34;
+    int *f38;
+    char p3c[0x154 - 0x3c];
+    Elem10 *f154;
+    void free_all();
+    void f5095a0();
+    int f508c70(int ntiles, int nslots, int nrecs);
+};

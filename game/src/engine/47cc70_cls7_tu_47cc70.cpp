@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct T47cc70 : Entity {
     void cls7_tu_47cc70(ArmyA *s);
 };

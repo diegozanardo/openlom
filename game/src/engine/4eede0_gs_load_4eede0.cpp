@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/types/c_g9tmcall.h"
 struct G9S5 { void f4f7120(void *fp, int a, int b) __asm__("__ZN7TableB96load_aEPvii"); void f4fd670() __asm__("__ZN5G10Lc15lst_each_4fd670Ev"); };
 struct G9GsAE : GameState { int gs_load_4eede0(char *name); };

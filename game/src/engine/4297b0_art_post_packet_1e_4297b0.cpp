@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 void __stdcall art_post_packet_1e_4297b0(Entity *a, int v1, int v2, int v3)
 {
     G1DPkt m;

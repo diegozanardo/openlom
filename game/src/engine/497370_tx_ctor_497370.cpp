@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 G6Tx::G6Tx(int x_, int y_, char *t, int n, G6Font *f, int g, int fl_)
 {
     g_58365c += 0x38;

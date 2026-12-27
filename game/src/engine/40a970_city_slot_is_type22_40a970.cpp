@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 struct __attribute__((aligned(8))) G1BRec {
     char p00[0x1c];
     char lom_gap_0[28]; int f1c;

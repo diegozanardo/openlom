@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,12,16,20,24,28,32};
 static const int lom_cs0[] = {0,4,8,12,16,20,24};
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/uslot.h"
 void G9Sc::f4c5370(char *e)
 {LOM_UNSHIFTED("src/eng/4c5370_sc_add_slot_4c5370.cpp: view unknown step: V:__ZN4G9Sc7f4c5370EPc:pv:103022@src/eng/4c5370_sc_add_slot_4c5370.cpp + 0x0 as T:D2Pq@src/eng/522080_ev_pop_522080.cpp");

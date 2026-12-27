@@ -22,6 +22,7 @@ struct M {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -63,6 +64,7 @@ struct M4a83b0 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -108,6 +110,7 @@ struct MapB {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     int cw;   
@@ -148,6 +151,7 @@ struct MapB6 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   

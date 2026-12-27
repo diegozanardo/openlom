@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Vt {
     virtual void v0();
     virtual void v1();
@@ -102,7 +102,7 @@ int Self::sprites_save_map_part(void *fp)
             if (s->loc == g_5aad84) {
                 int ga = ((Vt *)(void *)&g_5aad68)->get();
                 int gb = s->get();
-                if (ga == gb) {
+                if (ga == gb && s->o11 != 0) {
                     rec = 0;
                     eng_fwrite(&rec, 4, 1, fp);
                     s->o11->save(fp);

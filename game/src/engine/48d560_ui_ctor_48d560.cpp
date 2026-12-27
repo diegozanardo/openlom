@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 static_assert(__builtin_offsetof(G5Ui, x0) == (208), "G5Ui x0");
@@ -16,11 +16,11 @@ G5Ui::G5Ui()
     lom_cst(8, &((((lom_win *)(this))->f0c[3].f0)),  (0));
     lom_cst(8, &((((lom_win *)(this))->f0c[4].f0)),  (0));
     lom_cst(8, &((((lom_win *)(this))->f0c[5].f0)),  (0));
-    LOM_WN(this) = 0;
-    LOM_WCAP(this) = 0;
-    LOM_WFL(this) = 0;
-    LOM_WKIDS(this) = 0;
-    LOM_WPAR(this) = 0;
-    PF(this, lom_iptr, 208) = 0;
-    (((lom_win *)(this))->f08) = PF(this, int, 216) = -1;
+    (((lom_win *)(this))->f50) = 0;
+    (((lom_win *)(this))->f54) = 0;
+    (((lom_win *)(this))->f04) = 0;
+    (((lom_win *)(this))->f4c) = 0;
+    (((lom_win *)(this))->f00) = 0;
+    this->x0 = 0;
+    (((lom_win *)(this))->f08) = this->x1 = -1;
 }

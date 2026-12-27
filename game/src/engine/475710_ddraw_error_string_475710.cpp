@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/383ff041d824731f.h"
+#include "../../include/lom/game/interface/hud_time.h"
 extern char s_A_DirectDraw_object_representing_00559c14[];
 extern char s_A_hardware_only_DirectDraw_objec_005598c0[];
 extern char s_A_new_group_cannot_be_created__00558f90[];

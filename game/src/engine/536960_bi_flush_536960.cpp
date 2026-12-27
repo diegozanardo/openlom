@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
-#include "../frozen/633d3a9a516868eb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
+#include "../../include/lom/game/files/zlib_inflate.h"
 
 extern "C" void __cdecl bi_flush_536960(J4Deflate *s)
 {

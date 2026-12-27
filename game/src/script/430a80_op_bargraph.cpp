@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f01b76ece436649e.h"
+#include "../../include/lom/game/script/ops_w2d.h"
 extern char g_555f80[];
 extern "C" void *__cdecl memset(void *, int, unsigned);
 #pragma intrinsic(memset)

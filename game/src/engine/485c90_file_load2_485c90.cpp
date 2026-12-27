@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5ResV { void *f4fe6e0(char *name) __asm__("__ZN5G10Op11open_4fe6e0EPc"); };
 struct G5GsAD : GameState { int file_load2_485c90(char *name); };
 int G5GsAD::file_load2_485c90(char *name)

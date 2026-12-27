@@ -17,7 +17,9 @@
 #define LOM_BIND_17 __asm__("__ZN4Cls77vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN7Holder67vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
+#include "../../include/lom/types/battle_figure.h"
+
 #include "../../include/lom/types/army_unit.h"
 struct Spr {
     void ph(int, int, int, int, int) __asm__("__ZN4E2Ip15imp_draw_49cd80Ejjiii");
@@ -39,7 +41,7 @@ int Cls7::vslot5(int x, int y, int z)
 {
     if (g_5557e0 != 2 && (PF(this, unsigned char, 96) & 0x32) == 0)
         return 0;
-    ArmyUnit *u = g_state.find_unit(PF(this, int, 136), 0);
+    ArmyUnit *u = g_state.find_unit(figure().f44, 0);
     if (u == 0)
         return 0;
     int k = u->f420490();
@@ -47,8 +49,8 @@ int Cls7::vslot5(int x, int y, int z)
         return 0;
     if ((PF(this, unsigned, 96) & 0x40) != 0)
         k = 3;
-    lom_cst(8, &(PF(this, int, 40)),  (x));
-    lom_cst(8, &(PF(this, int, 48)),  (y));
+    lom_cst(8, &(f14),  (x));
+    lom_cst(8, &(f18),  (y));
     if ((PF(this, unsigned, 96) & 0x80) != 0) {
         if (PF(this, Spr *, 312) != 0) {
             PF(this, Spr *, 312)->ph(x, PF(this, int, 320) + y, -1, 0, 2);

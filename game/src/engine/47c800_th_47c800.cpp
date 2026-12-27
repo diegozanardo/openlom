@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 #include "../../include/lom/direct.h"
 #ifdef __LP64__
 void __stdcall f47c800(void *a)

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/757fe46cc5cd6cf0.h"
-#include "../frozen/af376239fb23eebc.h"
+#include "../../include/lom/game/video/events_video.h"
+#include "../../include/lom/game/battle/combat_time_nodes.h"
 #include "../../include/lom/lp64.h"
 extern char g_5aeea0[];
 extern int g_5d2ed0;

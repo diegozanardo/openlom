@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ae3b19252f4e64ac.h"
+#include "../../include/lom/game/graphics/surfaces.h"
 #include "../../include/lom/types/c_d4bm.h"
 #include "../../include/lom/lp64.h"
 struct D4Dd { int dwSize, dwFlags, dwHeight, dwWidth, lPitch; char pad[0x24 - 0x14]; unsigned char *lpSurface; char rest[0x6c - 0x28]; };

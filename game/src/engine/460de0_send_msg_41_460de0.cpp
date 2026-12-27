@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8af2e0886d8e04b4.h"
+#include "../../include/lom/game/battle/messages.h"
 extern G3BRk g_rec_5a7d90[];
 int __stdcall send_msg_41_460de0(int x)
 {

@@ -1,15 +1,15 @@
-#define LOM_VIEW_8fd097f790eb3f26_778 p -> i
-#define LOM_VIEW_8fd097f790eb3f26_783 p -> i
-#define LOM_VIEW_8fd097f790eb3f26_820 p -> i
-#define LOM_VIEW_8fd097f790eb3f26_870 v . i
-#define LOM_VIEW_8fd097f790eb3f26_905 s [ n ] . tag = t
-#define LOM_VIEW_8fd097f790eb3f26_906 s [ n ] . i = p
-#define LOM_VIEW_8fd097f790eb3f26_941 p -> i
+#define LOM_VIEW_map_map_engine_778 p -> i
+#define LOM_VIEW_map_map_engine_783 p -> i
+#define LOM_VIEW_map_map_engine_820 p -> i
+#define LOM_VIEW_map_map_engine_870 v . i
+#define LOM_VIEW_map_map_engine_905 s [ n ] . tag = t
+#define LOM_VIEW_map_map_engine_906 s [ n ] . i = p
+#define LOM_VIEW_map_map_engine_941 p -> i
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #endif
 extern int g_5a7d8c;
 struct V4b0b20 {

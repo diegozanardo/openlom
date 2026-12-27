@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 G9Lt *G9Lt::f4e9d00(G9Lt *src)
 {
     f4e9cb0();

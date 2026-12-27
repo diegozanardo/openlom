@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a1141f2a52632967.h"
+#include "../../include/lom/game/script/ops_w3a2.h"
 void __cdecl op_playambientsfx(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
@@ -12,5 +12,5 @@ err:
         vm->throw_error(0xe);
         return;
     }
-    ((B47a8b0 *)g_585408)->f47a8b0(b, a);
+    ((B47a8b0 *)&g_585408)->f47a8b0(b, a);
 }

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/lp64.h"
 int __cdecl f4a2810(char *data, int size, int *w, int *h) __asm__("__Z14pal_hdr_4a2810PjiPiS0_");
 int __cdecl f4a28f0(char *data, int size, lom_iptr dst, int n) __asm__("__Z17rle_unpack_4a28f0PhjS_j");

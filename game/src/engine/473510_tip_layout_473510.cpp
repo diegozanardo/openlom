@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/687e86f73fb13075.h"
+#include "../../include/lom/game/interface/tips_text.h"
 E1Rc E1Ui::f473510(unsigned a, unsigned b, char *s, int flag)
 {
     int i = 0;

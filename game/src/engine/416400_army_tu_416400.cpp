@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Ent {
     int a(int) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
 };

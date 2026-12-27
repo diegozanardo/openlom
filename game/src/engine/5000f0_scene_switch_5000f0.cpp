@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/app_obj.h"
 #include "../../include/lom/types/gfx_surf.h"

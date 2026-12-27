@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-int EntityTable::insert(Entity *e)
+#include "../../include/lom/game/core/engine.h"
+int EntityTable::insert(EntityBase *e)
 {
     int idx = e->id;
     int lo, hi;
@@ -24,7 +24,7 @@ int EntityTable::insert(Entity *e)
         if (idx == cap)
             return -1;
     }
-    slots[idx] = e;
+    slots[idx] = (Entity *)e;
     lom_cst(8, &(slots[idx]->id),  (idx));
     slots[idx]->table = this;
     lom_cst(8, &(max_used),  (idx >= max_used ? idx : max_used));

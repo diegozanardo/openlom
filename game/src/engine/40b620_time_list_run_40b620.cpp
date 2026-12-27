@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 extern int g_578138;
 void G1BListA::f40b620(void *vm, unsigned thr, unsigned mask)
 {

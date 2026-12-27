@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 void G6Tx::f497770(G6Pl *o, int a, int b)
 {
     if (text == 0)

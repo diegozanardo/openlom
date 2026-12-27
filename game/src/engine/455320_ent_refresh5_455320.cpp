@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G2rReg {
     Entity *f4b0ee0(int id) __asm__("__ZN4G7Ar7f4b0ee0Ei");
 };

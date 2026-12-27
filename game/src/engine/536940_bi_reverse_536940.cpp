@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
 
 extern "C" J4Uint __cdecl bi_reverse_536940(J4Uint code, int len)
 {

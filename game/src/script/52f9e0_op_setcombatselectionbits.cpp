@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/game/script/ops_w2b.h"
 void __cdecl op_setcombatselectionbits(GameScript *vm)
 {
     if (*(int *)(g_slotbase + (g_curslot << 10) + 0x2e8) != 3) {

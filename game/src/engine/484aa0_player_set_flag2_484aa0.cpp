@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5GsX : GameState { void player_set_flag2_484aa0(int a, int on); };
 void G5GsX::player_set_flag2_484aa0(int a, int on)
 {

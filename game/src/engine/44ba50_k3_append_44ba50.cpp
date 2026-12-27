@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/9b3ba35c57782633.h"
+#include "../../include/lom/game/army/pooled_records.h"
 int G2dK3::f44ba50(G2dNode *src, int slot)
 {
     for (G2dNode *n = g_5d2f50.free; n; n = n->next) {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 void G8Ent::f4c2450()
 {
     if (G2C(int, 2380) != -1) {

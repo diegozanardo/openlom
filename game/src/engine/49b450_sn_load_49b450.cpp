@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/68bfe9bd7899bd5c.h"
+#include "../../include/lom/game/files/save_load.h"
 #include "../../include/lom/types/c_g10fr.h"
 #include "../../include/lom/direct.h"
 #ifdef __LP64__
@@ -37,7 +37,7 @@ struct E2Rs3 : G10Fr {
 };
 struct E2Qm {
 #ifdef __LP64__
-    int f4f55d0(lom_iptr a, int b, void **out, int c) __asm__("__ZN5G10Qm11next_4f55d0EliPPvi");
+    int f4f55d0(unsigned char *a, int b, void **out, int c) __asm__("__ZN5G10Qm11next_4f55d0EliPPvi");
 #else
     int f4f55d0(lom_iptr a, int b, int *out, int c);
 #endif
@@ -45,14 +45,14 @@ struct E2Qm {
 extern E2Qm *g_5d1f6c;
 struct E2Fl {
 #ifdef __LP64__
-    lom_iptr a;
+    unsigned char *a;
     long b, c;
     unsigned d;
     int e;
 #else
     int a, b, c, d, e;
 #endif
-    E2Fl(const char *p, int k, lom_iptr z, int y, int w) __asm__("__lom_thisret___ZN4E3Rd16file_read_4fe720EPKcjPcii");
+    E2Fl(const char *p, int k, unsigned char *z, int y, int w) __asm__("__lom_thisret___ZN4E3Rd16file_read_4fe720EPKcjPcii");
     ~E2Fl() __asm__("__lom_thisret___ZN5G10Fi14free_if_4fe9c0Ev");
 };
 struct E2Sn {
@@ -118,12 +118,12 @@ int E2Sn::sn_load(unsigned char *name, int *p2)
             } else if (g_5d1f6c->f4f55d0(fl.a, fl.c, LOM_QOUT(this), 0) != 0) {
                 LOM_SL("f4f55d0 failed");
                 a0 = 0;
-                eng_dbg_free((void *)fl.a, eng_dbg_file, 0x3f6, 0);
+                eng_dbg_free(fl.a, eng_dbg_file, 0x3f6, 0);
             } else {
                 LOM_SL("loaded a0=%p", (void *)a0);
 #ifdef __LP64__
                 {
-                    const char *rb = (const char *)lom_adv((void *)fl.a, 0);
+                    const char *rb = (const char *)lom_adv(fl.a, 0);
                     lom_hx("raw0-40", rb, 0x40);
                     unsigned gt = *(const unsigned *)lom_adv((void *)rb, 0x1c);
                     LOM_SL("raw ngrp=%u gtab=%u", (unsigned)*(const unsigned short *)lom_adv((void *)rb, 0x1a), gt);

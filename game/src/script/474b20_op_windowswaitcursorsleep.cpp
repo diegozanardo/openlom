@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a3d8ea1f26fb7be0.h"
+#include "../../include/lom/game/script/ops_w4a_p2.h"
 #include "../../include/lom/direct.h"
 void __cdecl op_windowswaitcursorsleep(GameScript *vm)
 {

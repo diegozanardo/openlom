@@ -1,0 +1,34 @@
+#pragma once
+struct G9Ob {
+    int a, b;
+    unsigned char c8, c9;
+    char *s;
+    int i10, i14;
+    int a0[16], a1[16], a2[16], a3[16], a4[16], a5[16];
+    lom_iptr w198;
+    void f4c51a0();
+    G9Ob *f4c5200();
+    void f4c51d0();
+    void f4c5210();
+    char *f4c5220();
+    int f4c52a0(int i);
+    int f4c52c0(int i);
+    void f4c52e0(int i, int v);
+    void f4c5310(int i, int v);
+    void f4c5230(const char *p);
+    void f4c5800();
+    int f4c5840(void *fp);
+    int f4c5950(void *fp);
+    char *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    G9Tm *f4c6fb0();
+    G8Ent *f4c54b0(int v, G8Ent *prev);
+    void f4c6f70();
+    void f4c6fd0(int key, unsigned tag, int *p3, G9Vm *vm);
+    short *f4c70f0(int key, unsigned mask);
+    int f4c71c0(int i, int *a, int *b, int *c);
+    void f4c7240(unsigned tag, int *p, G9Vm *vm);
+    int f4c72e0(int a, int b);
+    int f4c8660();
+    int f4c8670();
+    short *f4c7150(short *n, unsigned mask);
+};

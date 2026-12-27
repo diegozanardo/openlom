@@ -2,7 +2,7 @@
 extern "C" FILE *lom_crt_fopen(const char *, const char *);
 #define fopen lom_crt_fopen
 #include "../../include/lom/unit.h"
-#include "../frozen/59a33ed51c330587.h"
+#include "../../include/lom/game/script/ops_w4c3.h"
 #include <stdio.h>
 #include "../../include/lom/direct.h"
 int W4c3Cfg::f487360()

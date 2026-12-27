@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/app_obj.h"
 extern char *g_5736f8;
 char *AppObj::vm_pop_string_505f50(unsigned *a)

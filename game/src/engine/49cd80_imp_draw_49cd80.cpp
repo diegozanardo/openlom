@@ -1,15 +1,15 @@
-#define LOM_VIEW_d3ef522f9abbe3a4_780 p -> i
-#define LOM_VIEW_d3ef522f9abbe3a4_785 p -> i
-#define LOM_VIEW_d3ef522f9abbe3a4_822 p -> i
-#define LOM_VIEW_d3ef522f9abbe3a4_872 v . i
-#define LOM_VIEW_d3ef522f9abbe3a4_907 s [ n ] . tag = t
-#define LOM_VIEW_d3ef522f9abbe3a4_908 s [ n ] . i = p
-#define LOM_VIEW_d3ef522f9abbe3a4_943 p -> i
+#define LOM_VIEW_core_containers_sweep_780 p -> i
+#define LOM_VIEW_core_containers_sweep_785 p -> i
+#define LOM_VIEW_core_containers_sweep_822 p -> i
+#define LOM_VIEW_core_containers_sweep_872 v . i
+#define LOM_VIEW_core_containers_sweep_907 s [ n ] . tag = t
+#define LOM_VIEW_core_containers_sweep_908 s [ n ] . i = p
+#define LOM_VIEW_core_containers_sweep_943 p -> i
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
 #define g_583734 lom_hdr_g583734
 #define g_584ae8 lom_hdr_g584ae8
-#include "../frozen/d3ef522f9abbe3a4.h"
+#include "../../include/lom/game/core/containers_sweep.h"
 #include "../../include/lom/lp64.h"
 #undef g_583734
 #undef g_584ae8

@@ -1,33 +1,33 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
-#define LOM_VIEW_1a35c0926dc00392_1146 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1180 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_131 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_132 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1417 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1418 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1423 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1554 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1555 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1671 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_1672 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_304 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_305 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_476 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_622 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_630 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_739 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_750 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_764 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_773 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_794 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_815 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_866 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_898 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_937 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_946 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_955 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_959 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
-#define LOM_VIEW_1a35c0926dc00392_968 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1146 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1180 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_131 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_132 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1417 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1418 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1423 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1554 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1555 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1671 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_1672 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_304 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_305 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_476 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_622 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_630 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_739 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_750 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_764 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_773 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_794 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_815 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_866 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_898 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_937 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_946 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_955 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_959 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
+#define LOM_VIEW_core_engine_968 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
 #define LOM_VIEW_lp64_15 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ; return ( unsigned short * ) ( ( ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "include/lom/lp64.h:15: +: object of unknown layout" ) ; } } ) , ( char * ) t + 676
 #define LOM_VIEW_lp64_16 "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ; ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/4166d0_army_tu_4166d0.cpp: view unknown step: A:__Z15lom_slot4c_nextl@src/eng/4166d0_army_tu_4166d0.cpp:0 + 0x0 as T:Ar428@src/eng/428a90_army_helper_428a90.cpp"
 #define LOM_VIEW_lp64_168 ( { static char lom_h ; if ( ! lom_h ) { lom_h = 1 ; lom_refused ( "src/eng/415fd0_army_tu_415fd0.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp" ) ; } } ) ;
@@ -57,7 +57,9 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,216,220,224,228,232,236,240,244,272,276,280,292,296,300,304,308,312,316,320,348,352,356,368,372,376,380,384,388,392,396,424,428,432,444,448,452,456,460,464,468,472,500,504,508,520,524,528,532,536,540,544,548,576,580,584,596,600,604,608,612,616,620,624,652,656,660,672,676,680,684,688,692,696,700,728,732,736,748,752,756,760,764,768,772,776,804,808,812,824,828,832,836,840,844,848,852,880,884,888,900,904,908,912,916,920,924,928,956,960,964,976,980,984,988,992,996,1000,1004,1032,1036,1040,1052,1056,1060,1064,1068,1072,1076,1080,1108,1112,1116,1128,1132,1136,1140,1144,1148,1152,1156,1184,1188,1192,1204,1208,1212,1216,1220,1224,1228,1232,1260,1264,1268,1280,1284,1288,1292,1296,1300,1304,1308,1336,1340,1376,1380,1384,1388,1392,1396,1400,1404,1408,1412,1416,1420,1424,1436,1456,1460,1496};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,260,264,268,272,276,280,284,288,292,296,300,304,308,312,316,320,324,328,332,336,340,344,348,352,356,360,364,368,372,376,380,384,388,392,396,400,404,408,412,416,420,424,428,432,436,440,444,448,452,456,460,464,468,472,476,480,484,488,492,496,500,504,508,512,516,520,524,528,532,536,540,544,548,552,556,560,564,568,572,576,580,584,588,592,596,600,604,608,612,616,620,624,628,632,636,640,644,648,652,656,660,664,668,672,676,680,684,688,692,696,700,704,708,712,716,720,724,728,732,736,740,744,748,752,756,760,764,768,772,776,780,784,788,792,796,800,804,808,812,816,820,824,828,832,836,840,844,848,852,856,860,864,868,872,876,880,884,888,892,896,900,904,908,912,916,920};
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/types/army_unit.h"
+
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/types/c_d2bw.h"
@@ -91,7 +93,7 @@ extern int g_5a7bf8;
 extern GameScript *g_5a7b78;
 extern Sl g_5a9ddc;
 void f526300(void *) __asm__("__Z18army_helper_526300P7InfArmy");
-struct ArmyW : ArmyA {
+struct ArmyW : ArmyUnit {
     int army_tu_415fd0(ArmyW *o);
     int f415610(ArmyW *) __asm__("__ZN5ArmyH14army_tu_415610EPS_");
     void f41efa0(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
@@ -112,31 +114,31 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
     if (f4c > 0) {
         char *p = (char *)this + (432);
         do {
-            Entity *e = ((Tb *)&g_state.map.table)->f4f6590(PF(this, int, 80), i);
-            *(Slot4c *)(USLOT(o, PF(o, int, 152))) = *(Slot4c *)(p - ( 48 ));
+            Entity *e = ((Tb *)&g_state.map.table)->f4f6590(id, i);
+            *(Slot4c *)(USLOT(o, o->f4c)) = *(Slot4c *)(p - ( 48 ));
             *(long *)(p - (8)) = 0;
             lom_cst(8, &(*(int *)p),  (0));
             *(long *)(p - (16)) = 0;
             if (e) {
-                lom_cst(8, &(PF(e, int, 136)),  ((lom_cld(8, &PF(o, int, 80)))));
-                lom_cst(8, &(PF(e, int, 144)),  ((lom_cld(8, &PF(o, int, 152)))));
+                lom_cst(8, &(PF(e, int, 136)),  ((lom_cld(8, &o->id))));
+                lom_cst(8, &(e->owner),  ((lom_cld(8, &o->f4c))));
             }
-            PF(o, int, 152)++;
+            o->f4c++;
             i++;
             p += (120);
         } while (i < f4c);
     }
     PF(this, unsigned, 96) &= 0x9fffefff;
     lom_cst(8, &(f4c),  (0));
-    PF(this, int, 2400) = 0;
+    f5cc = 0;
     PF(o, unsigned, 96) &= 0xffffefff;
     o->f415a60();
     o->f415c20(0, -1);
     PF(o, unsigned, 96) &= 0x9fffffff;
-    int a = PF(o, int, 2212);
-    PF(o, int, 2400) = 0;
-    if ((a >= 0 || PF(this, int, 2212) >= 0) && a != PF(this, int, 2212)) {
-        int own = PF(this, int, 144);
+    int a = o->f550;
+    o->f5cc = 0;
+    if ((a >= 0 || f550 >= 0) && a != f550) {
+        int own = owner;
         Pl *pl;
         if (own >= 0 && own < 16)
             pl = (Pl *)&g_state.players[own];
@@ -145,24 +147,24 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
         if (pl != 0)
             pl->f4bb140(this);
     }
-    Ob *x = (Ob *)g_state.find(PF(this, int, 2376), 0);
-    Ob *y = (Ob *)g_state.find(PF(o, int, 2376), 0);
+    Ob *x = (Ob *)g_state.find(f5b4, 0);
+    Ob *y = (Ob *)g_state.find(o->f5b4, 0);
     if (x) {
         if (y) {
             x->f4c23b0(y);
             x->vslot11();
             x->f420630();
-            ((GS3 *)&g_state)->f416400(PF(y, int, 80));
-            PF(o, int, 2376) = -1;
+            ((GS3 *)&g_state)->f416400(y->id);
+            o->f5b4 = -1;
             x->f4c2450();
-            PF(this, int, 2376) = -1;
+            f5b4 = -1;
             x->f4c1bc0(o);
             x->f410af0(-1);
             o->f4c1c20(x);
             o->f420630();
         } else {
             x->f4c2450();
-            PF(this, int, 2376) = -1;
+            f5b4 = -1;
             x->f4c1bc0(o);
             x->f410af0(-1);
             o->f4c1c20(x);
@@ -170,7 +172,7 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
         }
     } else if (y) {
         y->f4c2450();
-        PF(o, int, 2376) = -1;
+        o->f5b4 = -1;
         y->f4c1bc0(o);
         y->f410af0(-1);
         o->f4c1c20(y);
@@ -178,16 +180,16 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
     }
     int sel;
     int fl = 0;
-    if (PF(this, int, 144) == ((R1k *)g_5a7d90)[g_5a7d8c].state && (PF(this, unsigned, 96) & 0x20)) {
-        sel = ( lom_cld ( 8 , & PF(this, int, 80 ) ));
+    if (owner == ((R1k *)g_5a7d90)[g_5a7d8c].state && (PF(this, unsigned, 96) & 0x20)) {
+        sel = ( lom_cld ( 8 , & id ));
         fl = 1;
     } else
         sel = -1;
     ((GS3 *)&g_state)->f483be0(this);
     f526300(o);
     o->vslot11();
-    if ((PF(o, unsigned, 96) & 0x80000) != 0 && PF(o, int, 2212) >= 0) {
-        int own = PF(o, int, 144);
+    if ((PF(o, unsigned, 96) & 0x80000) != 0 && o->f550 >= 0) {
+        int own = o->owner;
         Pl *pl = (own >= 0 && own < 16) ? (Pl *)&g_state.players[own] : 0;
         if (pl != 0)
             pl->army_helper_4bb120(o);
@@ -197,25 +199,25 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
         Entity *e = t->f4fbe60(0, 0);
         int found = 0;
         while (e) {
-            if (e != (Entity *)o && PF(e, int, 144) == PF(o, int, 144) && (PF(e, unsigned, 96) & 0x100000) && PF(e, int, 2204) == PF(o, int, 56)) {
+            if (e != (Entity *)o && e->owner == o->owner && (PF(e, unsigned, 96) & 0x100000) && e->army().f548 == o->location) {
                 found = 1;
                 break;
             }
             e = t->f4fbe60(e, 0);
         }
         if (!found) {
-            Entity *s = t->f4f6000(PF(o, int, 2208));
+            Entity *s = t->f4f6000(o->f54c);
             if (!s)
                 o->f4176d0(0);
             else if (o->f41b670())
-                o->f420b80(PF(s, int, 56), 0x10040, -1, PF(o, int, 2208), PF(o, int, 2212), 0);
+                o->f420b80(s->location, 0x10040, -1, o->f54c, o->f550, 0);
             else
                 PF(o, unsigned, 96) |= 2;
         }
     }
     if (sel >= 0)
-        ((D2Bw *)&((R1k *)g_5a7d90)[g_5a7d8c])->bt_swap(sel, PF(o, int, 80));
-    if (PF(o, int, 144) == ((R1k *)g_5a7d90)[g_5a7d8c].state && ((PF(o, unsigned, 96) & 0x20) || fl))
+        ((D2Bw *)&((R1k *)g_5a7d90)[g_5a7d8c])->bt_swap(sel, o->id);
+    if (o->owner == ((R1k *)g_5a7d90)[g_5a7d8c].state && ((PF(o, unsigned, 96) & 0x20) || fl))
         g_5a7b78->exec_checked(g_5a7bf4, LOM_GPAY(g_5a7bf8), 0);
     g_5a9ddc.f4ba870();
     return 1;

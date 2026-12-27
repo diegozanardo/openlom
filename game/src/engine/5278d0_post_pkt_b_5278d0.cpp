@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 void __stdcall post_pkt_b_5278d0(int a, int b)
 {
     G5Pkt m;

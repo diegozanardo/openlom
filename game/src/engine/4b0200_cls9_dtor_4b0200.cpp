@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct T4b0200 {
     void d() __asm__("__ZN4Cls9D1Ev");
     T4b0200 *cls9_dtor_4b0200(unsigned fl);

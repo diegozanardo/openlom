@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/army/turn_lists.h"
+#include "../../include/lom/game/items/artifacts.h"
 void __stdcall army_send_pkt28_4275c0(int a, int b)
 {
     G1DPkt m;

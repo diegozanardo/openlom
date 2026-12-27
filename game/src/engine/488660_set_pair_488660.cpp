@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5GsAN : GameState { void set_pair_488660(short a, short b); };
 void G5GsAN::set_pair_488660(short a, short b)
 {

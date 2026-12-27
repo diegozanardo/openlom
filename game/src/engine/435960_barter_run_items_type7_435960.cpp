@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 #include "../../include/lom/lp64.h"
 struct G2aArt {
     int f0, f4, f8, fc;

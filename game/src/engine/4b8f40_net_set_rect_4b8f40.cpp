@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int G8Cn::f4b8f40(int i, G8Q4 q)
 {
     if (i >= 1 && i <= 4) {

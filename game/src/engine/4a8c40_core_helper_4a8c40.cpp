@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 extern const double g_54dae8;

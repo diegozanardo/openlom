@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 int __cdecl g7_4a2ae0(const unsigned char *data, int size, unsigned char *pal);

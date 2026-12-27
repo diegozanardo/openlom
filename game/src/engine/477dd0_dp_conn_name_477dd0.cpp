@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" __declspec(dllimport) void *__stdcall GlobalAlloc(unsigned, unsigned long);
 extern "C" __declspec(dllimport) void *__stdcall GlobalLock(void *);
 extern "C" __declspec(dllimport) void *__stdcall GlobalHandle(const void *);

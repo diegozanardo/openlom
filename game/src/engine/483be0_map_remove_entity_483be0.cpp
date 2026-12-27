@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern char g_5a7a14[];
 struct G5VE {
     ~G5VE(); virtual void scalar_dtor_slot(unsigned);

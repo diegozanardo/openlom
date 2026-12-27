@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 int G12Bt::f52d290(int id)
 {LOM_UNSHIFTED("src/eng/52d290_bt_start3_52d290.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as V:__ZN5G12Bt7f52d290Ei:u:97688@src/eng/52d290_bt_start3_52d290.cpp"); LOM_UNSHIFTED("src/eng/52d290_bt_start3_52d290.cpp: view parted type: V:__ZN5G12Bt7f52d290Ei:u:97688@src/eng/52d290_bt_start3_52d290.cpp + 0x0 as T:G12Un48#2cee5e43");
     G12Un48 *u = (G12Un48 *)((G12Cb *)&g_5aa12c)->f482ac0(id, 3);

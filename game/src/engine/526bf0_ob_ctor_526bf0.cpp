@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 G12Ob *G12Ob::f526bf0()
 {
     g_5d3808 += 0x20;

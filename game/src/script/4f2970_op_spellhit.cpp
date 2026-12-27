@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d5989541aa498cc9.h"
+#include "../../include/lom/game/script/ops_h_c.h"
 void __cdecl op_spellhit(GameScript *vm)
 {
     int a, b, c, d;

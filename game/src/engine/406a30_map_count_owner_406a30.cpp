@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/c_g1bt.h"
 struct G1AM6A : Map {
     int map_count_owner_406a30(int owner);

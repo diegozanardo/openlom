@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 #ifdef __LP64__
 #include "../../include/lom/uslot.h"
 #define G2A_SLOT_UID(o, u) (*lom_uword(lom_urow((o), (u)), 0x20))

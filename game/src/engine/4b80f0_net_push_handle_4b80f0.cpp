@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4};
 static const int lom_cs0[] = {0,4};
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int G8N::f4b80f0(int v)
 {
     if (G2C(int, 12) >= 4)

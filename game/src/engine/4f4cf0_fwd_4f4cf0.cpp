@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/0b2dcdf4b1eafc53.h"
+#include "../../include/lom/game/core/containers.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 typedef G6Fr G10Fw;
@@ -23,7 +23,7 @@ int G10Rx::fwd_4f4cf0(G10Fw *a, int b, int c, int d, int e, int *f)
     return f4f4d20(a, G10SFA(G10C(a)), b, c, d, e, f, 1);
 }
 #else
-#include "../frozen/0b2dcdf4b1eafc53.h"
+#include "../../include/lom/game/core/containers.h"
 struct G10Fw {
     int p[3];
     int c;

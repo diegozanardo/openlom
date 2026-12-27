@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f52bc28d5f2a7fe3.h"
+#include "../../include/lom/game/script/ops_w2d_p1.h"
 #include "../../include/lom/lp64.h"
 extern int g_5792fc;
 struct __attribute__((aligned(8))) B453360 {

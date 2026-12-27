@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5Tab { int cap; int n; int *arr; int tab_toggle_486d30(int key); };
 int G5Tab::tab_toggle_486d30(int key)
 {

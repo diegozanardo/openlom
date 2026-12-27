@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 struct D1Rg : G4CQ {
     G4CRc clip;
     int f476010(G4CRc r) __asm__("__ZN7G4CClip7f476010E5G4CRc");

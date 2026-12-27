@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 G12Z8 *G12Z8::f530ed0()
 {
     lom_cst(8, &(f00),  (0));

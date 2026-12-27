@@ -11,12 +11,13 @@ sound, scripts and trademarks belong to their owners.
 | System | State |
 |---|---|
 | macOS on Apple silicon | The tested version. It has been played. It is the reference for the scenarios below. |
-| Linux x86-64 | Early test build. Same game state, pictures and timing as the Mac build in all five scenarios. Tested in a container and with automated scenarios without a screen. A real desktop, sound, window and the folder picker have not been tried. Needs glibc 2.38 or newer (Ubuntu 24.04, Debian 13). |
-| Windows x64 | Early test build. Under Wine, the same saves, timing, random rolls and pictures as the Mac build in all five scenarios. Tested under Wine only, never on a real Windows PC. |
+| Linux x86-64 | Early test build. In automated runs it drew the same pictures and followed the same timeline as the Mac build in every scenario compared. In six trade-screen scenarios, leftover memory in the trade window's internal lists differs, which players do not see. Tested in a container and with automated scenarios without a screen. A real desktop, sound, window and the folder picker have not been tried. Needs glibc 2.38 or newer (Ubuntu 24.04, Debian 13). |
+| Windows x64 | Early test build. Under Wine, in automated runs without a screen, the download started new games, fought a battle from a saved game, and saved and loaded. Tested under Wine only, never on a real Windows PC. |
 
-The five scenarios are automated runs: menus, saving and loading, a normal game, a battle and a Chaos game. They compare
+The 71 scenarios are automated runs: new games, saving and loading, battles and sieges, spells, temples and faith,
+quests, trade, prisoners and spies, city and army screens, a game won from start to finish and a game lost. They compare
 this project's builds with each other, not with the original game.
-A Linux arm64 build also matched in all five, but no arm64 download or build steps are offered yet.
+No arm64 download or build steps are offered yet.
 
 ## Get the game
 

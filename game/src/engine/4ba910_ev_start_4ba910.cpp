@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern char g_5ae974[];
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 #include "../../include/lom/direct.h"

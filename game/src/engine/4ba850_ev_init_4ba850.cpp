@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 G8Ev *G8Ev::f4ba850()
 {
     G2C(int, 24) = 0;

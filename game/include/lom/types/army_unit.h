@@ -97,12 +97,12 @@ struct ArmyUnit : Entity {
     unsigned f407d60() __asm__("__ZN4G1BT22army_flag_bit10_407d60Ev");
     unsigned f407d70() __asm__("__ZN4G1BT22army_flag_bit28_407d70Ev");
     unsigned f407d80() __asm__("__ZN4G1BT22army_flag_bit11_407d80Ev");
+    __attribute__((always_inline)) int &facing() { return *(int *)&city_army; }
     int f420620() __asm__("__ZN6ArmySl17army_slot0_420620Ev");
     int f4205e0() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
     int f420600() __asm__("__ZN6ArmySl16army_slot_420600Ev");
     void *f431160(int) __asm__("__ZN16G2aSlotArr43116027ui_find_first_active_431160Ei");
 #include "army_calls.h"
-    __attribute__((always_inline)) int &facing() { return *(int *)&city_army; }
     int &player48() { return owner; }
 };
 

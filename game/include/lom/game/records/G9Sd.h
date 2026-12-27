@@ -1,0 +1,20 @@
+struct G9Sd {
+    ~G9Sd(); virtual void scalar_dtor_slot(unsigned);
+    int p4[6];
+    char lom_gap_0[24]; int f1c;
+    char lom_gap_1[4]; int p20[9];
+    char lom_gap_2[36]; int f44;
+    int f48;
+    int f4c;
+    int f50;
+    int f54;
+    int f58;
+    int f5c;
+    int f60;
+    int f64;
+    int f68;
+    int f6c;
+    int f70;
+    int f74;
+    void f4ef600();
+};

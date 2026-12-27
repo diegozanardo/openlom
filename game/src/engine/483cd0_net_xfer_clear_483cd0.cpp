@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5GsK : GameState { void net_xfer_clear_483cd0(); };
 void G5GsK::net_xfer_clear_483cd0()
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_t4fbff0.h"
 struct O4a90b0 {
     void f519b30(int a) __asm__("__ZN4E4Lt17light_rows_519b30Ei");

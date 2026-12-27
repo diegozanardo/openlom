@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 int G1DSelf::f428210(int *p)
 {
     if (PF(h427b80(*p), unsigned char, 32) & 0x10)

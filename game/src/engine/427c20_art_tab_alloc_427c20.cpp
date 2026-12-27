@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 int G1CArtTab::f427c20(int n)
 {
     ((G1CVmLink *)g_5788b8)->f4d61b0(g_5788d0);

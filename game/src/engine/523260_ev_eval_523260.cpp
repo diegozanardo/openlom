@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 extern GameScript *g_5a7b78;
 struct __attribute__((aligned(8))) D2Rk {
@@ -24,7 +24,7 @@ lom_uptr D2Rk::ev_eval_523260(int param)
     return (t.tag & 0xff) == 8 ? (lom_uptr)t.p : 0;
 }
 #else
-#include "../frozen/757fe46cc5cd6cf0.h"
+#include "../../include/lom/game/video/events_video.h"
 struct D2Rk {
     char p00[0x24];
     unsigned f24;

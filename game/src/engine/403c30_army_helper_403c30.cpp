@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Q {
     void a(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
 };

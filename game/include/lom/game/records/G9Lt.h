@@ -1,0 +1,22 @@
+struct G9Lt {
+    int a0; int  a4; int  a8;
+    G9Rc r[32];
+    int n20c; int  n210; lom_iptr n214;
+    int n218; int  n21c;
+    int n220; int  n224;
+    int n228; int  n22c; int  n230; int  n234;
+    void f4e9cb0();
+    G9Lt *f4e9d00(G9Lt *src);
+    unsigned f4e9f00();
+    void f4e9f30(unsigned bits);
+    void f4ea340(int idx, int kind, unsigned type, lom_iptr val);
+    void f4e9db0(G6Pl *surf, int px, int py);
+    int f4ea0a0(int msg, int x, int y);
+    G9V2 f4ea470(int idx, int kind);
+    void f4ea160(unsigned a, int b, int c, int d);
+    int f4ea300();
+    int f4ea320();
+    int f4e9f90(int x, int y);
+    void f4e9d90();
+    void f4e9da0();
+};

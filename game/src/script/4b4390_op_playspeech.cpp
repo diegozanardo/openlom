@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/game/script/ops_w2b.h"
 void __cdecl op_playspeech(GameScript *vm)
 {
     ScriptValue a = vm->pop_inline();
@@ -18,5 +18,5 @@ void __cdecl op_playspeech(GameScript *vm)
     if (s == 0)
         vm->set_error_message(g_55cfb0);
     else
-        ((B4b3620 *)g_585408)->f4b3620(s, 1);
+        ((B4b3620 *)&g_585408)->f4b3620(s, 1);
 }

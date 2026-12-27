@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/383ff041d824731f.h"
+#include "../../include/lom/game/interface/hud_time.h"
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 extern "C" __declspec(dllimport) void *__stdcall SetCapture(void *h);

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a8c4ddd2abf200f.h"
-#include "../frozen/e6d39cd04be92214.h"
+#include "../../include/lom/game/script/ops_w2a.h"
+#include "../../include/lom/game/script/ops_w4c4_c.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_setplayerbars(GameScript *vm)
 {

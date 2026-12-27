@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 struct D2Zm : G12Z6 {
     int sq_near_unit(int x, int y, int flag);
 };

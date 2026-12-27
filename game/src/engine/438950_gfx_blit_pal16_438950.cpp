@@ -1,21 +1,12 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/types/surf_rec.h"
+#include "../../include/lom/game/net/session.h"
 #include "../../include/lom/direct.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
-struct G2cSurf {
-    unsigned char *data;
-    int a;
-    int lom_sp0;
-    int b;
-    int lom_sp1;
-    int pitch;
-    int lom_sp2;
-    lom_iptr x10;
-    unsigned flags;
-};
-#define G2C_PAL(s) LOM_I2P(unsigned short *, LOM_X10V(*(s)))
-#define G2C_PAL_SET(s, v) LOM_X10SET(*(s), LOM_P2I(v))
+typedef SurfRec G2cSurf;
+#define G2C_PAL(s) LOM_I2P(unsigned short *, (s)->f10)
+#define G2C_PAL_SET(s, v) ((s)->f10 = LOM_P2I(v))
 #else
 struct G2cSurf {
     unsigned char *data;
@@ -30,10 +21,7 @@ struct G2cBlit {
     G2cSurf *s;
     int x, y, w, h;
 };
-struct G2cPage {
-    unsigned short *bits;
-    int a; char lom_gap_0[4]; int  b;
-    char lom_gap_1[4]; int pitch;
+struct G2cPage : SurfRec {
     void gfx_blit_pal16_438950(G2cBlit *p, int dx, int dy);
 };
 extern unsigned short *g_5851b8;
@@ -49,11 +37,11 @@ void G2cPage::gfx_blit_pal16_438950(G2cBlit *p, int dx, int dy)
     }
     G2cSurf *s = p->s;
     int w = p->w;
-    int pp = pitch >> 1;
-    int srcSkip = s->pitch - w;
+    int pp = f0c >> 1;
+    int srcSkip = s->f0c - w;
     int dstSkip = pp - w;
-    unsigned char *src = LOM_I2P(unsigned char *, p->y * s->pitch + p->x + LOM_P2I(s->data));
-    unsigned short *dst = bits + (dy * pp + dx);
+    unsigned char *src = LOM_I2P(unsigned char *, p->y * s->f0c + p->x + LOM_P2I(s->f00));
+    unsigned short *dst = ((unsigned short *)f00) + (dy * pp + dx);
     int bit = 0x200;
     for (int row = 0; row < p->h; row++) {
         do {

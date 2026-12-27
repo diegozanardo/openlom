@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 #include "../../include/lom/types/army_unit.h"
 int __stdcall combat_set_cmd_14_4078c0(int a)
 {

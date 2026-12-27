@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/383ff041d824731f.h"
+#include "../../include/lom/game/interface/hud_time.h"
 extern int g_58364c;
 struct D3Pool487ed0 {
     void *f491ec0(int id) __asm__("__ZN8G6ImpArr7f491ec0Ei");

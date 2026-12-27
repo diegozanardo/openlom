@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 #include "../../include/lom/lp64.h"
 void G8Ar::f4c4060(int a0, lom_svpay a1, G8Vm *vm)
 {

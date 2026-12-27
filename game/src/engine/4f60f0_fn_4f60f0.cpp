@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern char g_573378[];
 extern void(__stdcall *g_54d0f8)(char *);
 #include "../../include/lom/direct.h"

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 struct __attribute__((aligned(8))) G8Pl2 { char p[0x100]; char lom_gap_0[16]; int n; };
 extern int g_584440[];
 struct G8Gm2 {

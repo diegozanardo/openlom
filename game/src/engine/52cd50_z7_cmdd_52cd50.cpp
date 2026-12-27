@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 void G12Z7::f52cd50()
 {
     int id = ((G12Tab *)&g_5ae974)->f4518d0(f00, f52d0e0());

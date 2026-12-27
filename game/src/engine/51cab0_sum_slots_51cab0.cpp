@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/types/c_G11U.h"
 struct D2Sl : G11U {
     void sum_slots_51cab0(G9Ob *o, unsigned mask, int *a, int *b, int *c);

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,20,24,28,72,76};
 static const int lom_cs0[] = {0,4,8,12,16,20};
-#include "../frozen/9fdca794a44fb242.h"
+#include "../../include/lom/game/script/ops_w4c1.h"
 struct __attribute__((aligned(8))) W4c1Tko : W4c1Tk {
     char lom_gap_0[4]; int z48;
 };

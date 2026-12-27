@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct D5Nav {
     char p00[0x18];
     char lom_gap_0[8]; int *f18;

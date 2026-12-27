@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5PkM { unsigned net_ack_mask_48cb80(); int f48cbf0(int a) __asm__("__ZN5G5PkL20net_needs_ack_48cbf0Ei"); };
 unsigned G5PkM::net_ack_mask_48cb80()
 {

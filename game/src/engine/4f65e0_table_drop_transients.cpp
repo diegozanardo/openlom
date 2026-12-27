@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 void EntityTable::drop_transients(int a)
 {LOM_UNSHIFTED("src/eng/4f65e0_table_drop_transients.cpp: view parted flow: T:Entity@src/eng/4f65e0_table_drop_transients.cpp + 0x0 as T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp"); LOM_UNSHIFTED("src/eng/4f65e0_table_drop_transients.cpp: view parted type: T:T47cb00@src/eng/47cb00_cls7_tu_47cb00.cpp + 0x0 as T:Entity@src/eng/4f65e0_table_drop_transients.cpp");

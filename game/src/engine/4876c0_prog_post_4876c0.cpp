@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 struct G5UnS3 : GameScript {
     void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");

@@ -1,5 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/types/army_unit.h"
+
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
 #include "../../include/lom/direct.h"
 extern char g_55cc80[];
@@ -43,7 +45,7 @@ void Self::cls9_tu_4aeff0(Entity *t)
         OutputDebugStringA(g_55cc80);
         return;
     }
-    s[3] = ( lom_cld ( 8 , & PF(this, int, 80 ) ));
+    s[3] = ( lom_cld ( 8 , & id ));
 #ifdef __LP64__
     s[5] = *lom_uword(lom_urow(this, 0), 0x20);
     int v = ((Army4aeff0 *)this)->f68;
@@ -51,7 +53,7 @@ void Self::cls9_tu_4aeff0(Entity *t)
     s[5] = PF(this, int, 0xe4);
     int v = PF(this, int, 0x68);
 #endif
-    s[6] = ( lom_cld ( 8 , & PF(t, int, 80 ) ));
+    s[6] = ( lom_cld ( 8 , & t->id ));
     s[4] = 0;
     s[7] = 0;
     s[8] = r->f50;
@@ -59,7 +61,7 @@ void Self::cls9_tu_4aeff0(Entity *t)
     s[10] = g_55cc24;
     s[11] = (v != 0x12) - 1 & 2;
     v = -1;
-    s[0] = ( lom_cld ( 8 , & PF(this, int, 56 ) ));
+    s[0] = ( lom_cld ( 8 , & location ));
     s[1] = 0;
     s[2] = v;
     s[17] = 0;
@@ -76,7 +78,7 @@ void Self::cls9_tu_4aeff0(Entity *t)
     s[16] = v;
     int *p = g_5aa12c.cls9_tu_4ad860(s);
     ((Entity *)p)->cls9_tu_4aec10();
-    g_5ae958.get_flagword(&flags, PF(this, int, 56));
+    g_5ae958.get_flagword(&flags, location);
     if ((flags & 0x200000) != 0)
         p[(45)] = p[(45)] | 0x100000;
 }

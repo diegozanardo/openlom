@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 #include "../../include/lom/lp64.h"
 void G1CListC::f40f220(Entity *ent, unsigned tag, lom_svpay payload, int unused, int key)
 {

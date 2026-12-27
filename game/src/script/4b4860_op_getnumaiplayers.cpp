@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a8c4ddd2abf200f.h"
+#include "../../include/lom/game/script/ops_w2a.h"
 void __cdecl op_getnumaiplayers(GameScript *vm)
 {
     signed char a = ((W2Gp *)g_5aa64c)->f4b1db0(1)->a;

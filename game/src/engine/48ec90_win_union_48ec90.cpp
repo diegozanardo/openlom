@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 extern char g_5a7b50[];
 G5Rect *G5Win::f48ec90(G5Rect *out)
@@ -8,8 +8,8 @@ G5Rect *G5Win::f48ec90(G5Rect *out)
     int o = 0;
     int l, t, r, b;
     if (p != 0) {
-        l = LOM_WOX(this);
-        t = LOM_WOY(this);
+        l = (((lom_win *)(this))->f3c);
+        t = (((lom_win *)(this))->f40);
         r = p[(4)] + -1 + l;
         b = p[(5)] + -1 + t;
     } else {
@@ -19,10 +19,10 @@ G5Rect *G5Win::f48ec90(G5Rect *out)
         r = -1;
     }
     int k = 0;
-    if (0 < LOM_WN(this)) {
+    if (0 < (((lom_win *)(this))->f50)) {
         do {
             G5Rect lr;
-            G5Rect *q = ((G5Win *)(LOM_WKIDS(this) + o))->f48eb70(&lr);
+            G5Rect *q = ((G5Win *)((((lom_win *)(this))->f4c) + o))->f48eb70(&lr);
             if (q->l <= l)
                 l = q->l;
             if (q->t <= t)
@@ -33,7 +33,7 @@ G5Rect *G5Win::f48ec90(G5Rect *out)
                 b = q->b;
             k++;
             o += LOM_URSZ;
-        } while (k < LOM_WN(this));
+        } while (k < (((lom_win *)(this))->f50));
     }
     out->l = l;
     out->t = t;

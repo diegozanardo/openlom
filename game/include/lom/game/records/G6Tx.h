@@ -1,0 +1,23 @@
+struct G6Tx {
+    int x, y;
+    char *text;
+    int len, n10;
+    G6Font *font;
+    int p18;
+    unsigned char fl;
+    char p1d[3];
+    int cur;
+    int a24, a28, a2c, a30, a34;
+    G6Tx(int x_, int y_, char *t, int n, G6Font *f, int g, int fl_);
+    int f4978f0();
+    void f497770(G6Pl *o, int a, int b);
+    int f497940();
+    void f497a00();
+    void f497a20();
+    void f497ac0(int on);
+    int f497d80(int v);
+    int f497dc0();
+    int f497dd0();
+    int f497e00();
+    int f498110();
+};

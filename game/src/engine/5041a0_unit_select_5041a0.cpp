@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d54c88bf76b2bdb8.h"
+#include "../../include/lom/game/interface/views.h"
 void E4Cu::f5041a0(int a, int b)
 {
     int id;

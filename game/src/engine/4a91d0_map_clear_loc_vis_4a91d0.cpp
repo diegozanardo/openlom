@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/54b2335ab573336e.h"
+#include "../../include/lom/game/core/late_classes.h"
 void J2Map::f4a91d0()
 {
     int i = 0;

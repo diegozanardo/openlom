@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8de875538ab016e0.h"
+#include "../../include/lom/game/battle/army_orders_tdalloc.h"
 int TdAlloc::f508c70(int ntiles, int nslots, int nrecs)
 {
     int i, j;

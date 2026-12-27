@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct T47e990 {
     void dt() __asm__("__ZN4Cls7D1Ev");
     T47e990 *cls7_dtor_47e990(unsigned fl);

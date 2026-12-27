@@ -1,13 +1,13 @@
-#define LOM_VIEW_6b3ead00d8dc0cf4_780 p -> i
-#define LOM_VIEW_6b3ead00d8dc0cf4_785 p -> i
-#define LOM_VIEW_6b3ead00d8dc0cf4_822 p -> i
-#define LOM_VIEW_6b3ead00d8dc0cf4_872 v . i
-#define LOM_VIEW_6b3ead00d8dc0cf4_907 s [ n ] . tag = t
-#define LOM_VIEW_6b3ead00d8dc0cf4_908 s [ n ] . i = p
-#define LOM_VIEW_6b3ead00d8dc0cf4_943 p -> i
+#define LOM_VIEW_graphics_sprite_import_780 p -> i
+#define LOM_VIEW_graphics_sprite_import_785 p -> i
+#define LOM_VIEW_graphics_sprite_import_822 p -> i
+#define LOM_VIEW_graphics_sprite_import_872 v . i
+#define LOM_VIEW_graphics_sprite_import_907 s [ n ] . tag = t
+#define LOM_VIEW_graphics_sprite_import_908 s [ n ] . i = p
+#define LOM_VIEW_graphics_sprite_import_943 p -> i
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/lp64.h"
 #endif
 struct L49dbe0 {

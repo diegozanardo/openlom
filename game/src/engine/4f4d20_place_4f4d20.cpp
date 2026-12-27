@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/g6cell.h"
 #ifdef __LP64__
 extern void *lom_584aac;

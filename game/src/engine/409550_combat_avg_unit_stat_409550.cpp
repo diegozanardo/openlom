@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 #include "../../include/lom/types/army_unit.h"
 extern EntityTable g_5ae974;
 struct __attribute__((aligned(8))) G1BPl {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 void __stdcall f46ba20() __asm__("__Z11pool_sub_10v");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());

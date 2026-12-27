@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 struct B492790 { int *f492790(int) __asm__("__ZN8G6ImpArr7f492790Ei"); };
 void __cdecl op_getslider(GameScript *vm)
 {

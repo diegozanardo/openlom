@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Elem20 {
     char b[0x20];
     Elem20() __asm__("__lom_thisret___ZN4Bldg10add_579084Ev");

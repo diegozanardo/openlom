@@ -76,8 +76,6 @@ struct lom_urec {
 };
 #define LOM_WINSZ 0x80
 #define LOM_URSZ ((int)sizeof(lom_urec))
-#define LOM_WX0OFF 0x78
-#define LOM_WX1OFF 0x7c
 #define LOM_WPAR(t) (((lom_win *)(t))->f00)
 #define LOM_WFL(t) (((lom_win *)(t))->f04)
 #define LOM_WID(t) (((lom_win *)(t))->f08)
@@ -90,8 +88,6 @@ struct lom_urec {
 #define LOM_WKIDS(t) (((lom_win *)(t))->f4c)
 #define LOM_WN(t) (((lom_win *)(t))->f50)
 #define LOM_WCAP(t) (((lom_win *)(t))->f54)
-#define LOM_WX0(t) (*(lom_iptr *)((char *)(t) + LOM_WX0OFF))
-#define LOM_WX1(t) (*(int *)((char *)(t) + LOM_WX1OFF))
 #define LOM_UR_X(r) (((lom_urec *)(r))->x)
 #define LOM_UR_Y(r) (((lom_urec *)(r))->y)
 #define LOM_UR_W8(r) (((lom_urec *)(r))->w8)
@@ -404,8 +400,6 @@ struct lom_urec {
 #define LOM_WKIDS(t) (*(int *)((char *)(t) + 0x4c))
 #define LOM_WN(t) (*(int *)((char *)(t) + 0x50))
 #define LOM_WCAP(t) (*(int *)((char *)(t) + 0x54))
-#define LOM_WX0(t) (*(int *)((char *)(t) + 0x78))
-#define LOM_WX1(t) (*(int *)((char *)(t) + 0x7c))
 #define LOM_UR_X(r) (*(int *)((char *)(r) + 0))
 #define LOM_UR_Y(r) (*(int *)((char *)(r) + 4))
 #define LOM_UR_W8(r) (*(int *)((char *)(r) + 8))

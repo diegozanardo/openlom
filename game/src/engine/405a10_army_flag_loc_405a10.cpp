@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 struct __attribute__((aligned(8))) G1AF1 {
     char p[0xc];
     char lom_gap_0[12]; int loc;

@@ -1,0 +1,25 @@
+struct TdAlloc {
+    int f00;
+    unsigned char pad004[4];
+    int f08;
+    int *f0c;
+    char *f10;
+    int f14;
+    int *f18;
+    int *f1c;
+    int *f20;
+    char *f24;
+    unsigned char pad028[4];
+    int f2c;
+    int f30;
+    int *f34;
+    int *f38;
+    unsigned char pad03c[264];
+    int cols;
+    unsigned char pad148[4];
+    int cw;
+    int ch;
+    void *cells;
+    int n;
+    void f5095a0();
+};

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60};
-#include "../frozen/9fdca794a44fb242.h"
+#include "../../include/lom/game/script/ops_w4c1.h"
 void __cdecl op_eventalarm(GameScript *vm)
 {
     float scr;

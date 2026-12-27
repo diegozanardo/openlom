@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern GameScript *g_5a7b78;
 struct VM2 {
     void run(unsigned, int *, int) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");

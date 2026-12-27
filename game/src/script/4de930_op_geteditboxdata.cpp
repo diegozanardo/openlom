@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/026bfba38fc4574c.h"
+#include "../../include/lom/game/script/ops_w4c5.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 struct L492 { long f492de0(int) __asm__("__ZN8G6ImpArr7f492de0Ei"); };

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 int __stdcall team_of_army(int id)
 {
     Entity *e = g_state.find(id, 0);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 #include "../../include/lom/direct.h"
 void G4CUi::f4739e0()
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct __attribute__((aligned(8))) Elem9 {
     char b[0x34];
     Elem9() __asm__("__lom_thisret___ZN5Slots15cls9_slots_initEv");

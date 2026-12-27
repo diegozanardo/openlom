@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_tableb9call.h"
 struct G5S8 { void f4a5390(void *fp); };
 #ifdef __LP64__

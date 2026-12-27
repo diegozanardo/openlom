@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
+#include "../../include/lom/game/script/ops_g.h"
 void __cdecl op_buybuildingoffaith(GameScript *vm)
 {
     int o1, o2, o3, o4, id;

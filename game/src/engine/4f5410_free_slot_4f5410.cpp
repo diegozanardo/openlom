@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_g10ds.h"
 extern char g_573258[];
 void free_slot_4f5410(G10Ds **pp) __asm__("__Z16free_slot_4f5410PP5G10Fs");

@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/view_cam.h"
 struct C517 {
     float f[11];
@@ -11,6 +11,10 @@ struct Cm517 {
 };
 extern Cm517 g_5ae958;
 extern char *g_5ae9ac;
+#ifdef __LP64__
+extern float g_lom_edge_worldx;
+extern float g_lom_edge_clipx;
+#endif
 extern float g_587728, g_58772c, g_587730;
 extern double g_54e9a0, g_54e998;
 void ViewCam::core_helper_517a50(int x, int y)
@@ -18,6 +22,10 @@ void ViewCam::core_helper_517a50(int x, int y)
     C517 tmp;
     C517 c;
     int v;
+#ifdef __LP64__
+    g_lom_edge_worldx = 0.0f;
+    g_lom_edge_clipx = 0.0f;
+#endif
     if (x < 0)
         x = x % cw + cw;
     else if (x >= cw)

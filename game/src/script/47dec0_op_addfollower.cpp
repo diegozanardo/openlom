@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e4fde36bb6deafa2.h"
+#include "../../include/lom/game/script/ops_lefta.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_addfollower(GameScript *vm)
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern char g_5cd358[];
 int __stdcall net_apply_rects_4b94f0(int *p)
 {

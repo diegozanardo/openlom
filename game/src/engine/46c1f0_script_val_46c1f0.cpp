@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/cdfbbcd1edf492c3.h"
+#include "../../include/lom/game/battle/combat_script.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/dragobj.h"
 struct __attribute__((aligned(8))) G3SEnt {

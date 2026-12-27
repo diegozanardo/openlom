@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct __attribute__((aligned(8))) Elem30 {
     char b[0x30];
     Elem30() __asm__("__ZN10S_75d4237cC1Ev");

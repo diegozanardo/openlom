@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" int __cdecl g10_rle4240(signed char *s, unsigned char *d, int w, int h, int stride)
 {
     int adv = stride + w;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 struct G2aUnpack {
     static int __cdecl f432b30(int packed, int *t, int *b, int *c, int *d) __asm__("__Z25barter_unpack_item_432b30iPiS_S_S_");
 };

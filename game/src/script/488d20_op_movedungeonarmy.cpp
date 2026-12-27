@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 struct OpsaDg {
     char pad0[0x1c];
     char lom_gap_0[28]; int loc;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/lp64.h"
 extern char g_5aa698[];
 extern char *g_557fd0[];

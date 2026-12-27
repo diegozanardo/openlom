@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 int __cdecl fetch_kind3(GameScript *vm, EngKind3 **out)
 {
     ScriptValue v = vm->pop_inline();

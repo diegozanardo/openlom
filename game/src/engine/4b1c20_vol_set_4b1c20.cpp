@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 void G7Lv::f4b1c20(char a, char b, int c)
 {
     char *p = f4b1db0(a);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_g8cn.h"
 #include "../../include/lom/types/c_g9ring.h"
 extern unsigned char g_55b57c;

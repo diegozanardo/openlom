@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int G8Tn::f4bde00(int i, int kind, int v)
 {
     int *p = f4bdca0(i, kind);

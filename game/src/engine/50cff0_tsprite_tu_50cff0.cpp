@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_g6sn.h"
 struct R50cff0 { G6Sn *f492850(int) __asm__("__ZN8G6ImpArr7f492850Ei"); };
 extern R50cff0 g_5a7b50;

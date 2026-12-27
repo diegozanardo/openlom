@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #ifdef __LP64__
 extern "C" int _ZN5G6Pl57f47ef90Eii(G6Pl5 *k, int a, int b) __asm__("__ZN1S1fEii$40c0fefd");
 extern "C" int _ZN8G6ImpArr7f493300Eiii(G6ImpArr *s, int a, int b, int c);

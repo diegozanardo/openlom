@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #ifdef __LP64__
 void f491680(void *self) __asm__("__ZN5G6Imp7f491680Ev");
 void render_thunk_491670(void *self)

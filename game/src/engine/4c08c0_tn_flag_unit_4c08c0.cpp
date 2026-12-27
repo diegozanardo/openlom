@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__

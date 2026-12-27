@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/b5df001a05084232.h"
-#include "../frozen/0dd1d2c94f9f68ab.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/net/message_buffer.h"
+#include "../../include/lom/game/interface/barter_buffer.h"
 struct D1Q : G2BQ {
     void buf_flush_cmds_4387a0(int p);
 };

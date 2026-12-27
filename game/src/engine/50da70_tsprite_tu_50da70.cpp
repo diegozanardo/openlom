@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7abc53d52cd98769.h"
+#include "../../include/lom/game/battle/army_orders_tsprite.h"
 #include "../../include/lom/types/terrain_sprite.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__

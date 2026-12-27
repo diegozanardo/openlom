@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5ae9c4;
 struct Sc41f { int f51ab30(int, int, int, int) __asm__("__ZN7E4GBase3v10Eiiii"); };
 extern Sc41f g_5876d0;

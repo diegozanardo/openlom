@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 struct G5CellP { void f489960() __asm__("__ZN7G5Cell3C1Ev"); };
 struct G5PktC { lom_iptr pkt_init_48cc40(); };

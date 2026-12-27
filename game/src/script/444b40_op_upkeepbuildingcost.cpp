@@ -1,8 +1,8 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #else
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #endif
 #ifdef __LP64__
 #define CITY_ONE(c) (((City *)(c))->slots[0].one)

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 struct __attribute__((aligned(8))) G9Pr { int a; char lom_gap_0[4]; int  b; };
 void G9Vm::f4ecc30(int v)
 {

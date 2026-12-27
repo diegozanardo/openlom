@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/02f398e8120d2871.h"
+#include "../../include/lom/game/net/sigs_api.h"
 extern "C" int __cdecl g4ds_cmp3(const char *, const char *, unsigned int) __asm__("_lom_crt_strncmp");
 int sigs_contains(const char *a, const char *b)
 {

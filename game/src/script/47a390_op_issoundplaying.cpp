@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
-#include "../frozen/b8f95680a6ec80f6.h"
+#include "../../include/lom/game/script/machine.h"
+#include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_issoundplaying(GameScript *vm)
 {
     ScriptValue v = vm_pop_raise(vm);
@@ -10,7 +10,7 @@ void __cdecl op_issoundplaying(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    SndObj **po = g_585408;
+    SndObj **po = (SndObj **)&g_585408;
     SndEnt *pe = g_5854fc;
     int found = 0;
     for (; pe < g_5854fc + 5; pe++, po++) {

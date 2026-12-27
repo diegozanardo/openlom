@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_g10fl.h"
 struct G5GsY : GameState { void set_phase_flag_484dc0(int v); };
 void G5GsY::set_phase_flag_484dc0(int v)

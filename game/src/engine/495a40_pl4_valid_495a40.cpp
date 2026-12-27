@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 int G6Pl4::f495a40()
 {
     if (a != 0 && a->a0 != 0 && b >= 0 && c >= 0 && b + d <= a->w && c + e <= a->h && d >= 0 && e >= 0)

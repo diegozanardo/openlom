@@ -4,7 +4,7 @@ static const int lom_cv0[] = {0,12,19248};
 static const int lom_cs0[] = {0,4,8};
 extern char g_5a8078[];
 #include "../../include/lom/lp64.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/script_push.h"
 extern "C" char *__cdecl strcat(char *, const char *);
 #pragma intrinsic(strcat)

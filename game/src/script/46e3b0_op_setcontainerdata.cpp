@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59a33ed51c330587.h"
+#include "../../include/lom/game/script/ops_w4c3.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_setcontainerdata(GameScript *vm)
 {

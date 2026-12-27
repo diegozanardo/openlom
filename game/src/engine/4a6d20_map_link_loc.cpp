@@ -1,19 +1,22 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #ifdef __LP64__
 extern "C" void lom_log(int, const char *, ...);
 extern "C" char *getenv(const char *);
 static int lom_trace_loc_on = -1;
 static int lom_trace_loc_n;
 #endif
-int Map::link_loc(Entity *e, int loc)
+int Map::link_loc(EntityBase *e, int loc)
 {
 #ifdef __LP64__
     if (lom_trace_loc_on < 0)
         lom_trace_loc_on = getenv("LOM_TRACE_LOC") != 0;
     if (lom_trace_loc_on && cells_count == 16384 && lom_trace_loc_n < 4000) {
         lom_trace_loc_n++;
-        lom_log(1, "trace_loc class=%d owner=%d loc=%d x=%d y=%d lw=%d ra=%p", e->class_id, e->owner, loc, loc % lw, loc / lw, lw, __builtin_return_address(0));
+        if (e->class_id == 0)
+            lom_log(1, "trace_loc class=%d owner=%d loc=%d x=%d y=%d lw=%d ra=%p", e->class_id, ((Entity *)e)->owner, loc, loc % lw, loc / lw, lw, __builtin_return_address(0));
+        else
+            lom_log(1, "trace_loc class=%d owner=- loc=%d x=%d y=%d lw=%d ra=%p", e->class_id, loc, loc % lw, loc / lw, lw, __builtin_return_address(0));
     }
 #endif
     if (loc < 0 || loc >= loc_count)
@@ -24,6 +27,6 @@ int Map::link_loc(Entity *e, int loc)
             return 1;
     }
     e->next = head;
-    locs[loc].head = e;
+    locs[loc].head = (Entity *)e;
     return 1;
 }

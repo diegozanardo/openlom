@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 int G7Map::f4b17d0(G7En *e, int a2, int a3, int a4)
 {
     char *buf = (char *)eng_dbg_alloc(loc_count, eng_dbg_file, 0x3fa, 0);

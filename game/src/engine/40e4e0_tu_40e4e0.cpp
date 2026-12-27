@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 int G1CListB::f40e4e0(int *fp)
 {
     int n = 0;

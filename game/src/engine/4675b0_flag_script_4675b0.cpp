@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/cdfbbcd1edf492c3.h"
+#include "../../include/lom/game/battle/combat_script.h"
 #include "../../include/lom/types/script_env.h"
 #include "../../include/lom/lp64.h"
 struct G3QVm : GameScript {

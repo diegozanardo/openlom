@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/65b4c3bdc940168a.h"
+#include "../../include/lom/game/script/ops_w2d_p3.h"
 #ifdef __LP64__
 #include "../../include/lom/g6imp.h"
 #include "../../include/lom/g6tb.h"

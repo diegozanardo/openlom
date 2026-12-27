@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G1DS42d4c0 {
     int w0; char lom_gap_0[4]; int  w4; char lom_gap_1[4]; int  w8; char lom_gap_2[4]; int  wc;
     void *w10; void  *w14; void  *w18; void  *w1c;

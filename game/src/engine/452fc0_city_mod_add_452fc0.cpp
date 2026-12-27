@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/4b9f4761c5f37372.h"
+#include "../../include/lom/game/city/city_records.h"
 struct G2dModSrc : G2dMod {
     int city_mod_add_452fc0(G2dCity *c);
 };

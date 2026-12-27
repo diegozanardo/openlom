@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/lp64.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern char g_55cc18[];
 struct Item4af2c0 {
     void f49ab90(int) __asm__("__ZN4G6Sn7f49ab90Ei");

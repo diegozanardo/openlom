@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/757fe46cc5cd6cf0.h"
+#include "../../include/lom/game/video/events_video.h"
 struct __attribute__((aligned(8))) D2Sp {
     char p00[0x6c];
     char lom_gap_0[88]; int f6c;

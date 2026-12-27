@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
-#define WID0I ((int)LOM_WTAG(this, 0))
-#define WID0U LOM_WTAG(this, 0)
+#define WID0I ((int)(((lom_win *)(this))->f0c[0].f0))
+#define WID0U (((lom_win *)(this))->f0c[0].f0)
 #else
 #define WID0I (*(int *)((char *)this + 0xc))
 #define WID0U (*(unsigned *)((char *)this + 0xc))
@@ -50,8 +50,8 @@ void G5Win::f48ee50(int *p, int a)
 {
     G5Rect r;
 #ifdef __LP64__
-    unsigned x = LOM_WOX(LOM_UR_OWN(this)) + *(int *)this;
-    int y = LOM_WOY(LOM_UR_OWN(this)) + *(int *)((char *)this + ( 8 ));
+    unsigned x = (((lom_win *)(LOM_UR_OWN(this)))->f3c) + *(int *)this;
+    int y = (((lom_win *)(LOM_UR_OWN(this)))->f40) + *(int *)((char *)this + ( 8 ));
 #else
     unsigned x = *(int *)(*(int *)((char *)this + 0x28) + 0x3c) + *(int *)this;
     int y = *(int *)(*(int *)((char *)this + 0x28) + 0x40) + *(int *)((char *)this + 4);
@@ -65,7 +65,7 @@ void G5Win::f48ee50(int *p, int a)
     } else {
         if (o->f491910(&r, x, y) != 0) {
 #ifdef __LP64__
-            if (a != 0 && (*(unsigned char *)&LOM_WFL(LOM_UR_OWN(this)) & 8) == 0) {
+            if (a != 0 && (*(unsigned char *)&(((lom_win *)(LOM_UR_OWN(this)))->f04) & 8) == 0) {
                 int *q = ((E2Ub *)LOM_UR_OWN(this))->f48ee40();
 #else
             if (a != 0 && (*(unsigned char *)(*(int *)((char *)this + 0x28) + 4) & 8) == 0) {

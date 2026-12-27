@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 void G2cNet::m44af90(void *m)
 {
     char type[0x64];

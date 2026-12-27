@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 void __cdecl g3_45a360(int *, int *, char) __asm__("__Z15dir_rotate_pairPiS_c");
 int loc_offset_rotated(int loc, int dx, int dy, int dir)
 {

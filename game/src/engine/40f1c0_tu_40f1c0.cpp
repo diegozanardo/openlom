@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 #include "../../include/lom/lp64.h"
 int G1CListC::f40f1c0(ArmyA *a, unsigned mask, int unused, int key)
 {

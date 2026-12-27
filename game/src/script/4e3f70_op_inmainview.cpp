@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/4dbc6c47f3ec61f7.h"
+#include "../../include/lom/game/script/ops_f.h"
 void __cdecl op_inmainview(GameScript *vm)
 {
     int s = g_5a8078[g_5a7d8c << 8];

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
-#include "../frozen/0dd1d2c94f9f68ab.h"
+#include "../../include/lom/game/interface/barter.h"
+#include "../../include/lom/game/interface/barter_buffer.h"
 extern char g_5af194[];
 extern D1Rec1k g_rec_5a7d90[];
 struct D1Barter : G2aBarter {

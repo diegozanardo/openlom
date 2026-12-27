@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/4b9f4761c5f37372.h"
+#include "../../include/lom/game/city/city_records.h"
 int __cdecl city_mod_remove_453070(G2dCity *c, int id)
 {
     int n = 0;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ae3b19252f4e64ac.h"
+#include "../../include/lom/game/graphics/surfaces.h"
 struct D4Ln {
     unsigned char *buf;
     int w;

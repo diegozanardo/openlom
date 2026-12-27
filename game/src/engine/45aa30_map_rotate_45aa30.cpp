@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/687e86f73fb13075.h"
+#include "../../include/lom/game/interface/tips_text.h"
 #include <math.h>
 #pragma intrinsic(cos, sin, atan2, sqrt)
 extern double g_54d6d0;

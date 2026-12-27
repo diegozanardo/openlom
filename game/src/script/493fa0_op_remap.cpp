@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/82f11111a06aa9f0.h"
+#include "../../include/lom/game/script/ops_w4b2.h"
 #include "../../include/lom/lp64.h"
 struct W4b2_4926e0 { int f4926e0(int id, int pal) __asm__("__ZN8G6ImpArr7f4926e0Eii"); };
 void __cdecl op_remap(GameScript *vm)

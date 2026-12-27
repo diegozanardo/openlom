@@ -1,0 +1,20 @@
+struct S12Core {
+    unsigned char pad000[620];
+    char f26c[4];
+    unsigned char pad270[1040];
+    char f680[4];
+    unsigned char pad684[640];
+    unsigned char s904;
+    unsigned char pad905[3];
+    unsigned char s908;
+    unsigned char pad909[3];
+    unsigned char s90c;
+    unsigned char pad90d[3];
+    unsigned char s910;
+    unsigned char pad911[3];
+    unsigned char s914;
+    unsigned char pad915[3];
+    unsigned char s918;
+    void f474e70(int *, int *, int *, unsigned);
+    void f495b00(void *);
+};

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/lp64.h"
-#include "../frozen/1522c08f8d4ebc89.h"
+#include "../../include/lom/game/interface/tips_rect.h"
 #include "../../include/lom/direct.h"
 struct E1Menu {
     char pad0[0x684];

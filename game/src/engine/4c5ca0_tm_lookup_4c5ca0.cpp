@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 unsigned G9Tm::f4c5ca0(int a, int b)
 {
     int i = ((G9Ct *)&g_5ae958)->f4a6180(a, b);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 int G12Z8::f530cc0(int lo, int hi)
 {
     int r = (g_5743e4 + f00 * 2) % g_5743e8;

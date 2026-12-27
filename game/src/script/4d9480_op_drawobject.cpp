@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f8285f94b2feb32a.h"
+#include "../../include/lom/game/script/ops_w4c4.h"
 extern char g_55c598[];
 void __cdecl op_drawobject(GameScript *vm)
 {

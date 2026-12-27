@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/types/sound_manager.h"
 void G6Pl3::f495900(int on)
 {

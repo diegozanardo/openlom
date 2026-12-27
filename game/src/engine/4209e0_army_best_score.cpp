@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/lp64.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Gt {
     char *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
     int f4a4c30(int) __asm__("__ZN3Map10tile_flagsEi");

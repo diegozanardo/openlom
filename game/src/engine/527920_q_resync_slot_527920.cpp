@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 int G12Q::f527920(int *p)
 {
     G12Army *a = f485080(p[0], 0x2f);

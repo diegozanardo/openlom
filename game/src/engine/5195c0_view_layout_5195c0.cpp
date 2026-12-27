@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 struct __attribute__((aligned(8))) D5Vw {
     char p00[0x1b8];
     char lom_gap_0[4]; int f1b8; int  f1bc; int  f1c0; int  f1c4; int  f1c8; int  f1cc; int  f1d0; int  f1d4; int  f1d8;

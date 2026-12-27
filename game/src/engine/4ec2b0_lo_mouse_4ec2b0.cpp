@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 int G9Lo::f4ec2b0(int msg, int x, int y)
 {
     if (id0 >= 0) {

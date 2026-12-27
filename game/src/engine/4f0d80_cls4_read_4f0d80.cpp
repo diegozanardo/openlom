@@ -16,7 +16,7 @@
 #define LOM_BIND_17 __asm__("__ZN7Holder67vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN7Holder67vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 #ifdef __LP64__
 #define FR4(lv) ({ int t_ = 0; int r_ = eng_fread(&t_, 4, 1, fp); (lv) = t_; r_; })
 #else

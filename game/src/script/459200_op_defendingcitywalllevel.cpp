@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 void __cdecl op_defendingcitywalllevel(GameScript *vm)
 {
     int x = g_defending_walllevel;

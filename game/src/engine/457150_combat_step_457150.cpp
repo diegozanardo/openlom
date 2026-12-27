@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/687e86f73fb13075.h"
+#include "../../include/lom/game/interface/tips_text.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
 

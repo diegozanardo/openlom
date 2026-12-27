@@ -1,6 +1,6 @@
-#define LOM_VIEW_c0b2c23063e60ef2_2790 char * ) this + ( 80
+#define LOM_VIEW_script_ops_w4b4_2790 char * ) this + ( 80
 #include "../../include/lom/unit.h"
-#include "../frozen/c0b2c23063e60ef2.h"
+#include "../../include/lom/game/script/ops_w4b4.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_enumplayercities(GameScript *vm)
 {

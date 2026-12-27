@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern void __stdcall f539eb0(void *, int, int, void (__cdecl *)());
 extern void __cdecl d1_4f5770() __asm__("__ZN1DD1Ev");
 extern char g_573258[];

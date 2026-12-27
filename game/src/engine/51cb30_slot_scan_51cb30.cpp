@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,12,16,412};
 static const int lom_cs0[] = {0,4,8,12};
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 struct __attribute__((aligned(8))) D2Qe {
     char p[0x1c];
     char lom_gap_0[28]; int f1c;

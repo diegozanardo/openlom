@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/lp64.h"
 struct G6DDSD { int dwSize, fl, h, w, pitch, p14[4]; lom_iptr surf; int p28[17]; };
 struct G6DDPF { int dwSize, dwFlags, rest[6]; };

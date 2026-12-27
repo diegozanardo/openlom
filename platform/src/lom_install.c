@@ -37,7 +37,7 @@ typedef struct walk {
     void *ud;
 } walk;
 
-static const char *const required[] = {"lomse.exe", "gs.mpq", "imp.mpq", "pic.mpq", "sndfx.mpq", "special.mpq", "map/"};
+static const char *const required[] = {"lomse.exe", "gs.mpq", "imp.mpq", "pic.mpq", "sndfx.mpq", "map/"};
 
 static void join(char *out, size_t n, const char *dir, const char *rel)
 {
@@ -676,6 +676,7 @@ static int ui_pick(void *ud, const char *message, char *out, size_t n)
     SDL_zero(f);
     SDL_PropertiesID props = SDL_CreateProperties();
     SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_TITLE_STRING, "Choose your Lords of Magic folder");
+    SDL_SetStringProperty(props, SDL_PROP_FILE_DIALOG_ACCEPT_STRING, "Use This Folder");
     SDL_ShowFileDialogWithProperties(SDL_FILEDIALOG_OPENFOLDER, picked_folder, &f, props);
     while (!SDL_GetAtomicInt(&f.done)) {
         SDL_PumpEvents();

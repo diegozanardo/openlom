@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 extern G1CListC g_5aeed0;
 G1CNodeC *G1CArmyC::f4102e0(int *out)
 {

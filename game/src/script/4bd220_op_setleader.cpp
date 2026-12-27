@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 struct B4bbcc0 { void f4bbcc0(int, int) __asm__("__lom_abi_0f77d1c84e"); };
 void __cdecl op_setleader(GameScript *vm)
 {

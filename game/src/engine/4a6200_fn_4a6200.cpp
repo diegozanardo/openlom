@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Rst4a6200 {
     void f519b30(int) __asm__("__ZN4E4Lt17light_rows_519b30Ei");
 };

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct E2Rg : Map {
     int ct_ring(int p, unsigned m, int ref);
 };

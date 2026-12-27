@@ -1,0 +1,710 @@
+#pragma once
+#include "../../types/sound_manager.h"
+#include "../core/engine_protos.h"
+ 
+#pragma once
+
+#include "../records/TileDefs.h"
+
+#include "../../types/map.h"
+
+#include "../../types/game_state.h"
+
+extern GameState g_state;                        
+
+void __stdcall eng_dbg_free(void *p, const char *file, int line, int z) __asm__("_lom_storm_SMemFree");     
+void *__stdcall eng_dbg_alloc(int, const char *, int, int) __asm__("_lom_storm_SMemAlloc");
+int __cdecl eng_fwrite(const void *p, int size, int n, void *fp);    
+int __cdecl eng_fread(void *p, int size, int n, void *fp);           
+void __cdecl eng_free(void *p);                  
+
+#define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
+
+#include "../records/Holder6.h"
+
+#include "../../types/army.h"
+
+#include "../records/BldgC.h"
+
+#include "../records/Cls9.h"
+
+#include "../records/Cls7.h"
+
+#include "../records/Cls4.h"
+
+#include "../records/City.h"
+
+#include "../records/Elem0c.h"
+#include "../records/Cls50.h"
+
+#pragma once
+
+inline void vm_push_valarg(GameScript *vm, ScriptValue v)
+{
+    if (vm->sp != 0) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp - 1;
+        vm->sp = n;
+        s[n] = v;
+        return;
+    }
+    vm->throw_error(3);
+}
+inline ScriptValue vm_pop_raise(GameScript *vm)
+{
+    ScriptValue v;
+    if (vm->sp < vm->stack_limit) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp + 1;
+        vm->sp = n;
+        v = s[n - 1];
+        return v;
+    }
+    vm->raise_error(6);
+    v.tag = 0;
+    return v;
+}
+static inline int vm_num(const ScriptValue &v, double *out)
+{
+    switch (v.tag & 0xff) {
+    case 1: *out = v.i; return 1;
+    case 2: *out = v.i * (1.0 / 256.0); return 1;
+    case 4: *out = v.f; return 1;
+    }
+    return 0;
+}
+static inline int vm_decode_all3(const ScriptValue *p, int *oi, int *of, float *ff)
+{
+    switch (p->tag & 0xff) {
+    case 1:
+        *oi = lom_cld(8, &(p->i));
+        *of = *oi << 8;
+        *ff = (float)*oi;
+        return 1;
+    case 2:
+        *of = lom_cld(8, &(p->i));
+        *oi = *of >> 8;
+        *ff = (float)*of * (1.0 / 256.0);
+        return 1;
+    case 4:
+        *ff = p->f;
+        *of = (int)(*ff * 256.0);
+        *oi = (int)*ff;
+        return 1;
+    }
+    return 0;
+}
+static inline int vm_decode_tagpayload(int tag, int payload, int *oi, int *of, float *ff)
+{
+    switch (tag) {
+    case 1:
+        *oi = payload;
+        *of = *oi << 8;
+        *ff = (float)*oi;
+        return 1;
+    case 2:
+        *of = payload;
+        *oi = *of >> 8;
+        *ff = (float)*of * (1.0 / 256.0);
+        return 1;
+    case 4:
+        *ff = *(float *)&payload;
+        *of = (int)(*ff * 256.0);
+        *oi = (int)*ff;
+        return 1;
+    }
+    return 0;
+}
+static inline int vm_decode_int_float(const ScriptValue *p, int *oi, float *ff)
+{
+    switch (p->tag & 0xff) {
+    case 1:
+        *oi = lom_cld(8, &(p->i));
+        *ff = (float)*oi;
+        return 1;
+    case 2:
+        *oi = p->i >> 8;
+        *ff = (float)p->i * (1.0 / 256.0);
+        return 1;
+    case 4:
+        *ff = p->f;
+        *oi = (int)*ff;
+        return 1;
+    }
+    return 0;
+}
+
+static inline int vm_conv_int(const ScriptValue &v, int *o)
+{
+    switch (v.tag & 0xff) {
+    case 1: *o = lom_cld(8, &(v.i)); return 1;
+    case 2: *o = v.i >> 8; return 1;
+    case 4: *o = (int)v.f; return 1;
+    }
+    return 0;
+}
+
+static inline void vm_push_tp(GameScript *vm, unsigned t, int p)
+{
+    if (vm->sp != 0) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp - 1;
+        vm->sp = n;
+        lom_cst(8, &(s[n].tag),  (t));
+        lom_cst(8, &(s[n].i),  (p));
+        return;
+    }
+    vm->throw_error(3);
+}
+
+void *__stdcall script_dbg_alloc(int size, const char *file, int line, int z);   
+void __stdcall script_dbg_free(void *p, const char *file, int line, int z);      
+
+static inline int vmc_dec_int(const ScriptValue *p, int *oi)
+{
+    switch (p->tag & 0xff) {
+    case 1: *oi = lom_cld(8, &(p->i)); return 1;
+    case 2: *oi = p->i >> 8; return 1;
+    case 4: *oi = (int)p->f; return 1;
+    }
+    return 0;
+}
+static inline int vmc_dec_int_v(ScriptValue p, int *oi)
+{
+    switch (p.tag & 0xff) {
+    case 1: *oi = p.i; return 1;
+    case 2: *oi = p.i >> 8; return 1;
+    case 4: *oi = (int)p.f; return 1;
+    }
+    return 0;
+}
+static inline int vmc_decode_v(ScriptValue p, int *a, int *b, float *c)
+{
+    return script_value_decode(&p, a, b, c);
+}
+static inline int vmc_dec_int_tp(unsigned tag, int payload, int *oi)
+{
+    switch (tag & 0xff) {
+    case 1: *oi = payload; return 1;
+    case 2: *oi = payload >> 8; return 1;
+    case 4: *oi = (int)*(float *)&payload; return 1;
+    }
+    return 0;
+}
+static inline ScriptDictEntry *vmc_find(GameScript *vm, ScriptDict *d, unsigned tag, int key)
+{
+    int t = tag & 0xff;
+    NameRec *rec;
+    if (t == 5) {
+        rec = vm->names[key];
+        if (d == vm->dict_stack[vm->dict_capacity - 1] && key >= 0 && key < d->count && d->entries[key].key.i == key) {
+            rec->cache_dict = d;
+            rec->cache_index = key;
+            return &d->entries[key];
+        }
+        if (d == rec->cache_dict && rec->cache_index < d->count) {
+            ScriptDictEntry *e = &d->entries[rec->cache_index];
+            if (e->key.i == key && (e->key.tag & 0xff) == 5)
+                return e;
+        }
+        if (d->max_key < 0)
+            return 0;
+        if (key < d->min_key)
+            return 0;
+        if (key > d->max_key)
+            return 0;
+    } else {
+        rec = 0;
+    }
+    for (int i = 0; i < d->count; i++) {
+        ScriptDictEntry *e = &d->entries[i];
+        if (e->key.i == key && (e->key.tag & 0xff) == t) {
+            if (rec) {
+                rec->cache_dict = d;
+                rec->cache_index = i;
+            }
+            return e;
+        }
+    }
+    return 0;
+}
+
+extern int __fastcall vmc_41da00(GameScript *vm);
+
+int __cdecl c3_sprintf(char *buf, const char *fmt, ...);     
+    
+#define vm_push_value vm_push_valarg
+#define vm_decode vm_decode_all3
+#define vm_decode_t vm_decode_tagpayload
+#define vm_decode_if vm_decode_int_float
+
+#pragma intrinsic(strcmp, strcpy, strlen)
+
+static inline void opsa_push_float(GameScript *vm, float f)
+{
+    int n = vm->sp;
+    ScriptValue v;
+    v.tag = 4;
+    v.f = f;
+    if (n != 0) {
+        n--;
+        vm->sp = n;
+        vm->stack[n] = v;
+    } else {
+        vm->throw_error(3);
+    }
+}
+
+static inline ScriptValue opsa_pop_raise(GameScript *vm)
+{
+    ScriptValue v;
+    if (vm->sp < vm->stack_limit) {
+        ScriptValue *s = vm->stack;
+        int n = vm->sp + 1;
+        vm->sp = n;
+        v = s[n - 1];
+        return v;
+    }
+    vm->raise_error(6);
+    v.tag = 0;
+    return v;
+}
+
+extern "C" void *memset(void *, int, unsigned);
+#pragma intrinsic(memset)
+
+#pragma intrinsic(sqrt)
+#include "../records/K31Map.h"
+
+#include "../records/LoB.h"
+extern LoB g_5aef04;
+ 
+inline int same_region(unsigned f, int la, int le)
+{
+    if (f & 0x100000)
+        return 1;
+    int t = f & 0x40000;
+    if (t && (f & 0x80000))
+        return 1;
+    if (t) {
+        if (g_5aef04.ready == 0)
+            g_5aef04.f4c6660();
+        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
+            return g_5aef04.eqb(la, le);
+        return 0;
+    }
+    if (f & 0x80000) {
+        if (g_5aef04.ready == 0)
+            g_5aef04.f4c6660();
+        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
+            return g_5aef04.eqc(la, le);
+        return 0;
+    }
+    return 0;
+}
+
+#include "../records/Sp60.h"
+#include "../records/Cls8.h"
+
+#include "../records/ResMgrB9.h"
+extern ResMgrB9 g_584ae8;
+
+#include "../records/GameStateB9.h"
+
+#include "../records/MapB9.h"
+
+#include "../records/VmQ.h"
+
+int __cdecl f504f00(int, int);
+
+#include "../records/MapT.h"
+
+#include "../records/CityQ.h"
+
+#include "../records/Elem10.h"
+
+#include "../records/MapQ.h"
+
+#include "../records/ArmyG.h"
+#include "../records/GsQ.h"
+
+#include "../records/E7Army.h"
+
+#include "../records/MapM7.h"
+#include "../records/C7Q.h"
+
+#include "../records/SpEl.h"
+#include "../records/ArmyRd.h"
+
+#pragma once
+
+#pragma pack(push, 1)
+#include "../../types/g5pkt.h"
+#pragma pack(pop)
+#include "../records/G5PktInit.h"
+#include "../records/G5PktSink.h"
+extern int g_5cd2f0;
+extern char *g_5cd2f4;
+#include "../records/G5Net.h"
+extern G5Net *g_5d1e84;
+#include "../records/G5Gs.h"
+#include "../records/G5Res585408.h"
+extern SoundManager g_585408;
+#include "../records/G5Pl.h"
+#include "../records/G5Army2.h"
+#include "../records/G5ArmyM.h"
+#include "../../types/g5_records_2.h"
+#include "../records/G5EntQ.h"
+#include "../records/G5MapMv_2.h"
+
+extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned);
+extern unsigned g_5834d4;
+extern int g_5834d8;
+#include "../records/G5Q.h"
+#include "../records/G5PkH.h"
+#include "../records/G5NetW.h"
+#include "../records/G5UiMem.h"
+#include "../records/G5Ui.h"
+extern int g_583648;
+#include "../records/G5ResY.h"
+
+#include "../records/G5Reg.h"
+extern int g5_reg[4];
+extern char g5_s55c340[];
+#include "../records/G5ImpP.h"
+#include "../records/G5ImpQ.h"
+#include "../records/G5ImpO.h"
+#include "../records/G5ImpY.h"
+struct G5Surf;
+#include "../records/G5Win.h"
+extern "C" __declspec(dllimport) int __stdcall PtInRect(const G5Rect *r, long x, long y);
+extern G5Win *g_583614;
+extern "C" __declspec(dllimport) int __stdcall ReleaseCapture(void);
+#include "../records/G5Spr.h"
+
+extern lom_iptr g_583610w;
+extern int g_5aa128;
+#include "../records/G5Surf.h"
+extern int g_5a7ac8, g_5a7acc;
+#include "../records/G5ObjU.h"
+extern G5ObjU g_5d20a0;
+extern int g_55c338, g_583618, g_58360c, g_55c334;
+extern int g_5a7a38, g_5a7a40, g_5a7a44;
+#include "../records/G5Rg2.h"
+#include "../records/G5UnitU.h"
+extern G5UnitU *g5_unit;
+#include "../records/G5Win2.h"
+
+#include "../records/G5E12.h"
+#include "../records/G5Arr.h"
+
+#include "../records/G7Rect.h"
+struct G7Pipe;
+#include "../records/G7Blit.h"
+#include "../records/G7Cam.h"
+extern G7Blit *g_583730;
+#include "../../types/g7_records.h"
+#include "../records/G7Imp.h"
+#include "../records/G7ImpPool.h"
+extern G7ImpPool g_5836f4;
+void __cdecl g7_49f130(G7Imp *p);
+struct GameScript;
+#include "../records/G7Gs.h"
+#include "../records/G7Bits.h"
+#include "../records/G7Tab.h"
+#include "../records/G7Rec_2.h"
+void __stdcall g7_4a1c10(lom_iptr a, lom_iptr b, int bit);
+#include "../records/G7Rd.h"
+int __cdecl g7_4a2ae0(int h, unsigned char *buf, int arg);
+#include "../records/G7Arm.h"
+extern unsigned g_583740, g_583744, g_5837b0;
+unsigned __cdecl f53a110(void);
+#include "../records/G7El.h"
+#include "../records/G7Cq.h"
+#include "../records/G7N920.h"
+#include "../records/G7Ey.h"
+extern lom_iptr g_583898;
+#include "../records/G7Sl.h"
+#include "../records/G7Cr.h"
+extern G7Cr g_583750;
+extern G7El g_583758;
+void __cdecl g7_4a42d0();
+void __cdecl g7_4a4330();
+extern int g_5837b8;
+extern unsigned char g_5853f0, g_5853f8, g_585400;
+extern int g_5853ec, g_5853f4, g_5853fc;
+#include "../records/G7Pb.h"
+int __cdecl g7_4a2380(const char *name, int arg);
+int __cdecl g7_548ed0(unsigned char *a, const void *b, int n);
+extern char g_55c980[];
+#include "../records/G7Cmd.h"
+
+extern float g_54da78;
+int __stdcall g7_4a5390(void *fp);
+int __cdecl g7_53a140(void *fp, int off, int whence);
+struct G7En;
+#include "../records/G7Pf.h"
+#include "../records/G7Map.h"
+unsigned __cdecl f53a110(void);
+
+#include "../records/G7Tb4.h"
+extern double g_54dae8;
+
+#include "../records/G7Sub_3.h"
+#include "../records/G7Net.h"
+extern G7Net g_5cd358;
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTempPathA(unsigned long, char *);
+int __cdecl f53af20(char *pat, G7Ff *d);
+int __cdecl f53b050(int h, G7Ff *d);
+void __cdecl f53a790(const char *s);
+extern short g_5cd1c0;
+void __stdcall g7_4a8700(short id);
+#include "../records/G7Fs.h"
+extern G7Fs g_5876d0;
+extern char g_556168[];
+extern char g_5572ec[];
+extern int g_55b1b0;
+void *__cdecl f539610(char *name, char *mode);
+char *__cdecl g7_4a4810();
+int __stdcall g7_4a61e0(int a, int b);
+void __stdcall g7_4b69a0(int a, int b, int c);
+void __cdecl f4afdd0();
+void __cdecl g7_4afdc0();
+void __cdecl f4afe30();
+void __cdecl g7_4afe20();
+
+#include "../records/G7Tri_2.h"
+#include "../../types/g7vt.h"
+#include "../records/G7Ob2.h"
+extern G7Ob2 g_5cd2c4;
+extern int g_5851a0;
+#include "../records/G7PI.h"
+#include "../records/G7T1.h"
+#include "../records/G7T2.h"
+#include "../records/G7GsA.h"
+int __stdcall g7_4b6030(int a);
+#include "../records/G7Nm.h"
+#include "../../types/g7nb.h"
+extern int g_583ad4;
+extern int g_583ad8;
+void __stdcall f4b1e60(int *a, int *b, int c);
+void __stdcall g7_4b1e40(int a);
+void __stdcall g7_4b6520(int a);
+#include "../records/G7Zz.h"
+#include "../records/G7Cmb.h"
+#include "../records/G7AE.h"
+#include "../records/G7AC.h"
+#include "../records/G7Sq.h"
+#include "../records/G7GsB.h"
+#include "../records/G7Rs.h"
+#include "../records/G7Tk.h"
+struct G7Nw2;
+#include "../records/G7Slots.h"
+#include "../records/G7Gs3.h"
+#include "../records/G7S12.h"
+#include "../records/G7Un.h"
+extern G7Un *g_5a7b78;
+extern unsigned g_584430;
+extern int g_584434;
+extern unsigned g_584438;
+extern int g_58443c;
+extern int g_5843e4;
+extern unsigned g_5843e8;
+extern int g_5843ec;
+void __cdecl g7_4b69b0();
+void __cdecl g7_4b69e0();
+void __cdecl g7_4b4940();
+#include "../records/G7E30.h"
+#include "../records/G7Gr_2.h"
+extern int g_58364c;
+#include "../../types/g7gq.h"
+#include "../records/G7Sd.h"
+#include "../records/G7Fc.h"
+#include "../records/G7Tr3b.h"
+int __cdecl g7_4b6b30(int i);
+int __cdecl g7_4b6b70(int i);
+#include "../records/G7Chk.h"
+#include "../records/G7Pr.h"
+
+#include "../records/G7Cp.h"
+#include "../records/G7Is.h"
+extern G7Is g_5a7b50;
+#include "../records/G7Rm.h"
+#include "../records/G7Lv.h"
+struct G7Ifc;
+
+#include "../records/G7Pq.h"
+#include "../records/G7Base.h"
+#include "../records/G7Cl.h"
+#include "../records/G7Ks.h"
+struct G7Nw2;
+#include "../records/G7Kt.h"
+extern unsigned g_584428;
+extern int g_58442c;
+int __cdecl f4b6b30(int i);
+int __cdecl f4b6b70(int i);
+#include "../records/G7Tb.h"
+extern char g_583ac4;
+extern char g_583ac5;
+extern char g_583ac6;
+extern int g_584418;
+extern unsigned g_584420;
+extern unsigned g_5843f8;
+extern int g_5843fc;
+int __cdecl g7_4b48e0();
+extern char g_58662c[];
+extern void *g_5867bc;
+#include "../records/G7Pk_2.h"
+extern char g_55ce54[];
+int __cdecl f53a090(char *buf, const char *fmt, ...);
+#include "../records/G7Fp_3.h"
+#include "../records/G7A.h"
+#include "../records/G7Rm2.h"
+extern char g_58674d;
+extern int g_5863b8;
+extern int g_584cd0;
+
+#include "../records/G7Sx1.h"
+#include "../records/G7Sx2.h"
+#include "../records/G7Sc.h"
+extern char g_58664c[];
+#include "../records/G7En.h"
+#include "../records/G7Cap.h"
+#include "../records/G7Etab.h"
+
+void __stdcall g7_4b6900(char *p, int n);
+
+#include "../records/G7Sl2.h"
+int __stdcall g7_4a9e00(int id);
+#include "../records/G7Lv2.h"
+G7Z1 *__fastcall g7_4b3290(G7Z1 *p);
+
+#include "../records/G7Rt.h"
+#include "../records/G7M2.h"
+extern int g_584440, g_584444, g_584448, g_58444c;
+#include "../records/G7Nw2.h"
+#include "../records/G7Bb.h"
+extern int g_586644;
+void __fastcall g7_4b2d60(G7Pk *p);
+#include "../records/G7NiMem_2.h"
+#include "../records/G7Ni.h"
+extern int g_5cd364, g_5cd368;
+extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
+
+extern int g_586770, g_586778;
+#include "../records/G7Lv3.h"
+int __stdcall g7_4a9ea0(int a, int b);
+void __fastcall g7_4b3990(char *t);
+
+extern "C" int __cdecl strncmp(const char *, const char *, unsigned);
+#include "../records/G7UiM.h"
+#include "../records/G7UiP.h"
+void __fastcall f4b2820(G7Ui4 *p);
+#include "../records/G7Cn.h"
+
+extern unsigned g_584408;
+extern int g_58440c;
+extern char g_583ef0[];
+
+extern int g_5aa7d4, g_5aadb0;
+int __fastcall g7_4b4970(G7Bb *b);
+lom_uptr __stdcall g7_4b0b80(unsigned tag, int *pl, int p3);
+char *__cdecl g7_4b54c0();
+int __cdecl f548ec0(void *fp);
+int __cdecl f548e10(int n);
+int __stdcall g7_4b1e60(int *p1, int *p2, int p3);
+
+extern char g_579274[];
+G7Sv *__fastcall g7_4b4460(G7Sv *s);
+extern int g_584aa0, g_584aa4, g_584ae4, g_584424;
+void __fastcall g7_4b4a50(int *s);
+#include "../../types/g7mu.h"
+extern int g_55ce64;
+
+extern int g_583650;
+#include "../../types/g7rc.h"
+#include "../records/G7Cv.h"
+#include "../records/G7Dst.h"
+#include "../records/G7Mm1.h"
+#include "../records/G7Mm2.h"
+#include "../records/G7Mm3.h"
+#include "../records/G7Mm4.h"
+extern int g_5838a4;
+#include "../records/G7Mp.h"
+extern int g_555148;
+#include "../records/G7Hm.h"
+
+struct G7ZSc;
+#include "../records/G7ZSp.h"
+#include "../records/G7Sm.h"
+#include "../records/G7ZSl.h"
+extern int g_5878e8;
+extern int g_55ca60[];
+extern int g_5878fc[];
+extern int g_587920[];
+extern G7Sc g_5a7a14;
+extern int g_5a7aa4;
+extern G7Rect *g_5a7ab4;
+
+extern char g_55aef8[], g_55aef0[];
+extern unsigned short *g_584cbc;
+extern short *g_58525c;
+extern int g_585248;
+#include "../records/G7Ob.h"
+
+#include "../records/G7Mc.h"
+extern int g_55cb30[];
+struct G7Ds2;
+
+#include "../records/G7Ss.h"
+int __cdecl g7_53ac20(void *fp);
+struct G7Vn {
+    virtual void *d(int fl);
+    virtual void v1();
+    virtual int v2(char *s);
+    virtual int v3(int a);
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual int v16();
+    virtual void v17();
+    char pb[0xd8 - 4];
+    char lom_gap_0[12]; int fd8;
+    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
+    static void operator delete(void *p) { if (p) eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
+};
+struct G7Vn1 : G7Vn {
+    char pc[0x398 - 220];
+    G7Vn1() __asm__("__ZN8G4dsSigsC1Ev");
+char lom_gap_0[8]; };
+struct G7Vn2 : G7Vn {
+    char pc[0x4e8 - 220];
+    G7Vn2() __asm__("__lom_thisret___ZN6G2cNet7m449f70Ev");
+    void f44a030(char *s) __asm__("__ZN6G2cNet7m44a030EPKc");
+char lom_gap_0[8]; };
+struct G7Vn3 : G7Vn {
+    char pc[0x40c - 220];
+    G7Vn3() __asm__("__ZN9G4dsSigs2C1Ev");
+};
+#include "../records/G7Ow2.h"
+#include "../records/G7Ey2.h"
+extern G7Ey2 *g_5831dc;
+#include "../records/G7Y.h"
+#include "../records/G7Z.h"
+
+int __cdecl g7_53b220(int *t);
+double __cdecl g7_53b200(int t1, int t0);
+#include "../records/G7Pal.h"
+void __fastcall g7_4b2820(char *p);

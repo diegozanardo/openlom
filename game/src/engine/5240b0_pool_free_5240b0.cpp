@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 void __stdcall f529820() __asm__("__Z18static_dtor_529820v");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());
 void G12Pool::f5240b0()

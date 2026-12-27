@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 int G7Map::f4a8580(int clr)
 {
     void *fp = f539610(g7_4a4810(), g_5572ec);

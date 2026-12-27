@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5fec2bdccf14dfc5.h"
+#include "../../include/lom/game/battle/army_orders_classes.h"
 extern int g_5792b0;
 void __cdecl city_free_4530e0(City *) __asm__("__Z18city_release_chainP10ChainOwner");
 extern "C" void lom_sdtor_City(void *, unsigned) __asm__("__ZN7T452c2016city_dtor_452c20Ej");

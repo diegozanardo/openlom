@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" __declspec(dllimport) void *__stdcall GetDC(void *);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void *, void *);
 extern "C" __declspec(dllimport) unsigned __stdcall GetSystemPaletteEntries(void *, unsigned, unsigned, S12PalEnt *);

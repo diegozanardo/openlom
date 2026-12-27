@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 int __cdecl g12_52bf80(int *a, int *b)
 {
     G12Ar *x = ((G12Q2 *)&g_5aa12c)->f485080((LOM_UNSHIFTED("src/eng/52bf80_cmp_52bf80.cpp:4: []: object of unknown layout"), a[1]), 0x2f);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f01b76ece436649e.h"
+#include "../../include/lom/game/script/ops_w2d.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_naddunit(GameScript *vm)
 {

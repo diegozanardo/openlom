@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/69a87054a361fd60.h"
+#include "../../include/lom/game/script/ops_w4a_p1.h"
 struct __attribute__((aligned(8))) W4a1Obj12 : W4a1Obj4 {
     int pad[2];
 };

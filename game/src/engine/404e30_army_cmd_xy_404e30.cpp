@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 struct G1AHx : ArmyA {
     void army_cmd_xy_404e30(int id, int x, int y);
 };

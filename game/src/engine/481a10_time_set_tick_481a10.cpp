@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/direct.h"
 struct G5Gs6 : GameState { void time_set_tick_481a10(int v); };
 void G5Gs6::time_set_tick_481a10(int v)

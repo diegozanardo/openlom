@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 extern int g_5a7ac8, g_5a7acc;
 struct E3Dst {
     void f496340(void *, int, int, int) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");

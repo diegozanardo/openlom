@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 #include "../../include/lom/direct.h"
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy, strcmp)

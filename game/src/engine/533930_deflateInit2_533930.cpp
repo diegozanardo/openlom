@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
 
 extern "C" void __cdecl deflateEnd_533f50(J4ZStream *);
 extern "C" void *__cdecl zcalloc_534ab0(void *, J4Uint, J4Uint);

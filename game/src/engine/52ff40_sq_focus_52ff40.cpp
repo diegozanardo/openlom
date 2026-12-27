@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 struct __attribute__((aligned(8))) D2Uf {
     char p00[0x0c];
     char lom_gap_0[12]; int f0c;

@@ -1,7 +1,6 @@
 #pragma once
 
 struct G10Fn : G5Win2 {
-    unsigned char pad054[44];
     int f48fc00(int);
     void f490370(int);
 };
@@ -31,15 +30,6 @@ struct G10Ps {
 };
 
 struct G10Rw {
-    G10Rw *next;
-    int f4;
-    int f8;
-    unsigned char pad00c[48];
-    int f3c;
-    int f40;
-    unsigned char pad044[8];
-    int f4c;
-    int f50;
     G10Rc * f48ec90(G10Rc *);
     void f48f020(void *);
     void f48f370(unsigned long, int);

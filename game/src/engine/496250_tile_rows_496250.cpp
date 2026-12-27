@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_58364c;
 struct __attribute__((aligned(8))) D1R5 {
     int f0; char lom_gap_0[4]; int  f4; int  f8; int  fc; int  f10;

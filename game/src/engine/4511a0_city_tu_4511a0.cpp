@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
 struct T4511a0 : GameState {

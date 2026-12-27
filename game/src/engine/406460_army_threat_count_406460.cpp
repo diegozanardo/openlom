@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/c_g1bt.h"
 struct G1AT64B {
     int f405a30(int) __asm__("__ZN5G1AF22goEi");

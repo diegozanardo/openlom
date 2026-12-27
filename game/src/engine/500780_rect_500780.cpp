@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_g4cclip.h"
 struct G10Rw {
     Rect4 *f48ec90(Rect4 *r) __asm__("__ZN5G5Win7f48ec90EP6G5Rect");

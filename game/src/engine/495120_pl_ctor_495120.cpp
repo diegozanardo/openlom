@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #ifdef __LP64__
 #include "../../include/lom/g6imp.h"
 #define G6O_INFO(o) ((unsigned char *)((G6ImpEnt *)(o)->h)->raw)

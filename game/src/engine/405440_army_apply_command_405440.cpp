@@ -1,6 +1,8 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
+#include "../../include/lom/types/army_unit.h"
+
 #include "../../include/lom/lp64.h"
 extern GameScript *g_5a7b78;
 extern int g_5a7c5c;
@@ -57,12 +59,12 @@ int G1AGs::army_apply_command_405440(int *m)
     if (e->f420580() != 0) {
         if (g_state.f47c9e0_call(e->owner) != 0 && g_rec_5a8078[g_5a7d8c].state == 3) {
             if (m[1] == 0x11 && e->f4c2330() > 0) {
-                PF(e, int, 2400) = 0xffff;
+                e->army().f5cc = 0xffff;
                 lom_cst(8, &(e->flags),  (e->flags | 0x20000000));
-                PF(e, int, 2408) = 0;
+                e->army().f5d4 = 0;
                 e->f5070a0();
             }
-            int c = PF(e, int, 200);
+            int c = e->army().f68;
             if (c == 0x18)
                 return 0;
             if (m[1] != 0x18 && (c == 0x11 || c == 0x32))
@@ -70,7 +72,7 @@ int G1AGs::army_apply_command_405440(int *m)
         }
         e->f417800(m);
         if (m[3] >= 0)
-            PF(e, int, 2204) = m[3];
+            e->army().f548 = m[3];
     } else {
         e->f4176d0(0);
     }
@@ -85,8 +87,8 @@ int G1AGs::army_apply_command_405440(int *m)
     case 6: {
         if (e->f506100() == 0) {
             lom_cst(8, &(e->flags),  (e->flags | 0x20000000));
-            PF(e, int, 2400) = 0xffff;
-            PF(e, int, 2408) = 0;
+            e->army().f5cc = 0xffff;
+            e->army().f5d4 = 0;
         }
         e->f5070a0();
         G1AE5 *o = (G1AE5 *)lookup_army(m[2], 0x2f);
@@ -96,13 +98,13 @@ int G1AGs::army_apply_command_405440(int *m)
     }
     case 0x1a:
         if ((f2 & 0x20000000) != 0) {
-            PF(e, int, 2400) = 0;
+            e->army().f5cc = 0;
             lom_cst(8, &(e->flags),  (f2 & 0xdfffffff));
             return 1;
         }
         lom_cst(8, &(e->flags),  (f2 | 0x20000000));
-        PF(e, int, 2400) = 0xffff;
-        PF(e, int, 2408) = 0;
+        e->army().f5cc = 0xffff;
+        e->army().f5d4 = 0;
         e->f5070a0();
         return 1;
     case 0x17:
@@ -136,11 +138,11 @@ int G1AGs::army_apply_command_405440(int *m)
         if (g_state.f47c9e0_call(e->owner) != 0) {
             Entity *o = lookup_army(m[2], 0x2f);
             if (o != 0 && (PF(o, unsigned char, 232) & 0x10) != 0)
-                o = (Entity *)((G1AS5 *)&PF(e, int, 200))->f4057d0(m, e, o);
+                o = (Entity *)((G1AS5 *)&e->army().f68)->f4057d0(m, e, o);
             PF(o, unsigned char, 232) |= 0x10;
         }
         break;
     }
     lom_cst(8, &(e->flags),  (e->flags & 0xfffbbfff));
-    return ((G1AS5 *)&PF(e, int, 200))->f4058e0(m);
+    return ((G1AS5 *)&e->army().f68)->f4058e0(m);
 }

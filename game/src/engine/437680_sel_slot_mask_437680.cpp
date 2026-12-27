@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/6142b5eec1c93c4b.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/interface/selection.h"
 unsigned G2BSel::f437680(G2BSelArmy *a)
 {
     unsigned mask = 0;

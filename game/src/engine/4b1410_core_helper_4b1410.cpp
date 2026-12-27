@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 void *__stdcall eng_dbg_alloc(int, const char *, int, int);
 struct T4b1410 {
     char p[0xc8];

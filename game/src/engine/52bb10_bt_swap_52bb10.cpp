@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 extern unsigned g_5a7bf4;
 extern int *g_5a7bf8;
 struct D2Bw : G12Bt {

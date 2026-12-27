@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 #pragma intrinsic(strlen, strcpy)
 extern char g_5733a8[], g_5733ac[], g_5733b0[], g_5733b8[], g_5733c8[], g_5733d0[], g_5733d8[], g_5733e8[], g_5733f8[];
 extern int g_5d2ca4;

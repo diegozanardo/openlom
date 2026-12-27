@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/lp64.h"
 #pragma intrinsic(strlen, strcpy)
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, void *);

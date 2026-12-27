@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 void __cdecl f4b54c0(void);
 #ifdef __LP64__
 struct LomRs {

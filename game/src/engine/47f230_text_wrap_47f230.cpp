@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/687e86f73fb13075.h"
+#include "../../include/lom/game/interface/tips_text.h"
 struct E1Wrap : E1Font {
     void text_wrap_47f230(void *o, char *s, int *r, int align, int lim, int skip);
 };

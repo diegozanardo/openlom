@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 struct __attribute__((aligned(8))) D1UiK {
     char p[0x10];
     int f472740(unsigned) __asm__("__ZN5G4CUi7f472740Ej");

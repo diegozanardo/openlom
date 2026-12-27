@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 void __cdecl op_getplayerretreatedlocation(GameScript *vm)
 {
     ScriptValue v = ((W2c2VM *)vm)->pop_raise_inline();

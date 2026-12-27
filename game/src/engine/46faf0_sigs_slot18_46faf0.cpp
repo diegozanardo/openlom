@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/02f398e8120d2871.h"
+#include "../../include/lom/game/net/sigs_api.h"
  
 int G4dsSigs::v18()
 {

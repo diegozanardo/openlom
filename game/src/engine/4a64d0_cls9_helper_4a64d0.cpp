@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern double d_54daa0;
 extern float f_54dac0, f_54da90;
 struct Self : Map {

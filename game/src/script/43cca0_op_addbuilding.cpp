@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
-#include "../frozen/831ac9329695627a.h"
+#include "../../include/lom/game/script/ops_g.h"
+#include "../../include/lom/game/script/ops_lefta_b.h"
 void __cdecl op_addbuilding(GameScript *vm)
 {
     int v1, v2, v3, v4, v5, v6, v7;

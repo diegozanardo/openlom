@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
-#include "../frozen/1522c08f8d4ebc89.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
+#include "../../include/lom/game/interface/tips_rect.h"
 extern int g_5d20bc;
 void E1Ui::f476980(E1RL *l)
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e687aa293634eec2.h"
+#include "../../include/lom/game/battle/army_orders_script.h"
 extern GameStateB9 g_5aa12c;
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);

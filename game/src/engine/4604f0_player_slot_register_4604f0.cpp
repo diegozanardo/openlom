@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G3BTbl { Entity *f4fbe60(Entity *, int) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei"); };
 struct __attribute__((aligned(8))) G3BGs {
     char p0[0x4848];

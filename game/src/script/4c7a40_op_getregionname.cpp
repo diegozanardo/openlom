@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a080a71934b7e9df.h"
+#include "../../include/lom/game/script/ops_w4a_p3.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_getregionname(GameScript *vm)
 {

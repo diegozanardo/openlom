@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/types/c_g9obcall.h"
 struct __attribute__((aligned(8))) D2Dse {
     char pad[8];

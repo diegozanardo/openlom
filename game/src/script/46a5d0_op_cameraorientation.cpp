@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/82f11111a06aa9f0.h"
+#include "../../include/lom/game/script/ops_w4b2.h"
 extern double g_rec_54d7e8;
 void __cdecl op_cameraorientation(GameScript *vm)
 {

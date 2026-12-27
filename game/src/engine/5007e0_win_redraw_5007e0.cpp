@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/types/c_g4cclip.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 #include "../../include/lom/direct.h"

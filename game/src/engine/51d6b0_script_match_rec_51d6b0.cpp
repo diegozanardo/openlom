@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/c_g9tmcall.h"
 struct D5Tb : G9TmCall {

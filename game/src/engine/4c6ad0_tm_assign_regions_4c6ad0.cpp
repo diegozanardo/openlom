@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/abb6a18abaf62055.h"
+#include "../../include/lom/game/core/late_classes_regions.h"
 #include "../../include/lom/direct.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__

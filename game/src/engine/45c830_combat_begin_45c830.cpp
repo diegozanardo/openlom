@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/cdfbbcd1edf492c3.h"
+#include "../../include/lom/game/battle/combat_script.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/c_g2bnet.h"
 extern unsigned g_5a7d1c;

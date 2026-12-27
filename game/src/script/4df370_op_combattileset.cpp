@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a8c4ddd2abf200f.h"
+#include "../../include/lom/game/script/ops_w2a.h"
 void __cdecl op_combattileset(GameScript *vm)
 {
     ScriptValue a = vm->pop_inline();

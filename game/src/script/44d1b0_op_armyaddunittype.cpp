@@ -1,6 +1,6 @@
 extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/84b531e12fd6693d.h"
+#include "../../include/lom/game/script/ops_w4c2.h"
 #ifdef __LP64__
 #include "../../include/lom/uslot.h"
 #endif

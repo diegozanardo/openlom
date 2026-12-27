@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/383ff041d824731f.h"
+#include "../../include/lom/game/interface/hud_time.h"
 extern Map g_5ae958;
 struct __attribute__((aligned(8))) G3IThis {
     char p[0x5c];

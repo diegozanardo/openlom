@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern char g_5a7b78[], g_5a7bf4[], g_5a7bf8[], g_5a9ddc[], g_5aa12c[];
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__

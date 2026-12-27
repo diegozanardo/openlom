@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 int Map::get_flagword(unsigned *out, int loc)
 {
     if (loc < 0 || loc >= loc_count)

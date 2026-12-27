@@ -47,6 +47,7 @@ struct Entity : EntityBase {
     unsigned char flags_b0() const { return *(const unsigned char *)&flags; }
     Entity *city_army;
     int owner;
+    __attribute__((always_inline)) struct ArmyUnit &army() { return *(struct ArmyUnit *)this; }
     __attribute__((always_inline)) struct BattleFigure &figure() { return *(struct BattleFigure *)this; }
     __attribute__((always_inline)) ArmyUnit *&stationed_army() { return *(ArmyUnit **)&owner; }
     void __ZN6Holder1fEi$147de341(int) __asm__("__ZN6Holder1fEi$147de341");

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern int g_583ad4;
 extern int g_583ad8;
 struct G5GsM : GameState { int net_post_pkt5d_483ed0(); };

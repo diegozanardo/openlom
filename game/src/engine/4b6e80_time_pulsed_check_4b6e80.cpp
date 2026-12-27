@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int f48c550(void) __asm__("__Z22net_can_advance_48c550v");
 int f48c340(void) __asm__("__Z22net_has_payload_48c340v");
 void f48c5e0(void) __asm__("__Z19net_next_msg_48c5e0v");

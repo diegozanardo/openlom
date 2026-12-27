@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 void G6Xx::f498e70(int *a, int *b, char *c, char *d)
 {
     *a = -1;

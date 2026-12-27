@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #ifdef __clang__
 int __thiscall next_active_487b10(char *self) __asm__("?next_active_487b10@G5GsAH@@QAEXXZ");
 int __thiscall next_active_487b10(char *self)

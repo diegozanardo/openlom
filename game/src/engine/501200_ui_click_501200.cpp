@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/types/c_g4cuicall.h"
 struct __attribute__((aligned(8))) D5En {
     char p00[0x44];

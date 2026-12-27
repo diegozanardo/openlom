@@ -17,7 +17,7 @@
 #define LOM_BIND_17 __asm__("__ZN7Holder67vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN5BldgC7vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 #include "../../include/lom/lp64.h"
 struct Val {
     int t;

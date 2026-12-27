@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/621234a747fa5d1e.h"
+#include "../../include/lom/game/script/ops_h.h"
 struct OhMis34 {
     ScriptValue v1;
     ScriptValue v2;

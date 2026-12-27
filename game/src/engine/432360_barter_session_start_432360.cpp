@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 #include "../../include/lom/lp64.h"
 extern int g_578b48;
 extern int g_5a7c3c;

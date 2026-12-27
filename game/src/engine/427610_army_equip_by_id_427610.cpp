@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 int __stdcall army_equip_by_id_427610(int *rec)
 {
     G1CArmyS *a = (G1CArmyS *)g_state.lookup_army(rec[0], 0x2f);

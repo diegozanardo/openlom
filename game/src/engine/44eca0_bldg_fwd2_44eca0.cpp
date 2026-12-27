@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 struct Self {
     virtual void vp_();
     int a(int, int) __asm__("__ZN7Holder66vslot1Eii");

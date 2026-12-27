@@ -1,0 +1,20 @@
+struct W4c1Sm {
+    void f52e9e0();
+    void f52ea30();
+    void f52ea80();
+    void f52eaf0();
+    void f52eb40();
+    void f52ed80();
+    void f52ee90();
+    void f52efa0();
+    void f52f240();
+    void f52f4e0();
+    void f52fcf0();
+    void f52fd60();
+    void f52fdc0();
+    void f52fe20();
+    void f52fe80();
+    void f52fee0();
+    void f530390();
+    void f530420();
+};

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59a33ed51c330587.h"
-#include "../frozen/a89f5f5be343adc3.h"
+#include "../../include/lom/game/script/ops_w4c3.h"
+#include "../../include/lom/game/script/ops_w3a2_b.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
 struct W486Q : GameScript {

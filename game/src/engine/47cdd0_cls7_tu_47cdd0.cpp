@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct __attribute__((aligned(8))) T47cdd0 {
     char p[0x44];
     char lom_gap_0[68]; int f44; char lom_gap_1[4]; int  f48; char lom_gap_2[4]; int  f4c;

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
-#include "../frozen/ba8bc24dce8e4a8f.h"
+#include "../../include/lom/game/script/ops_w2c.h"
+#include "../../include/lom/game/script/ops_w2d_p2.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 struct __attribute__((aligned(8))) LomPage4dd040 { void *pix; int w, gap0, h, gap1, pitch, gap2; void *pal; int flags, gap3; void *z18; char *name; };

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
-#include "../frozen/0b2dcdf4b1eafc53.h"
+#include "../../include/lom/game/core/containers.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/lp64.h"
 struct __attribute__((aligned(8))) G10Q {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/84b531e12fd6693d.h"
+#include "../../include/lom/game/script/ops_w4c2.h"
 void __cdecl op_waypointsattack(GameScript *vm)
 {
     GameScript *g = vm;

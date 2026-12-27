@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 void G8Tn::f4bbf80(int a, int b, int c)
 {
     G2C(int, 5872) = a;

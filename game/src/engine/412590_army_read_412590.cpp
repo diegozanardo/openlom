@@ -22,7 +22,9 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
  
  
  
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
+#include "../../include/lom/types/army_unit.h"
+
 #include "../../include/lom/direct.h"
 struct ImpBlk {
     int w[4];
@@ -215,7 +217,7 @@ place:
         return 1;
     }
     if (fl & 0x800) {
-        if (PF(this, int, 2368) != -1 && owner != PF(this, int, 2380)) {
+        if (army().f5b0 != -1 && owner != army().f5b8) {
             lom_cst(8, &(flags),  (fl & ~0x800));
             return 1;
         }

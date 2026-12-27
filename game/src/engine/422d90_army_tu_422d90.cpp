@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/sound_manager.h"
 struct O4b {
     void f4ba870() __asm__("__ZN4G8Ev7f4ba870Ev");

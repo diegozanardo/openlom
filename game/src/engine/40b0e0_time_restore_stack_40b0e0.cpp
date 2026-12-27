@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,20,24,28,72,76};
 static const int lom_cs0[] = {0,4,8,12,16,20};
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 extern int g_555728;
 extern int g_578138;
 struct G1BVm {

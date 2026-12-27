@@ -31,6 +31,7 @@ struct E2Lv {
 struct E2Mk {
     unsigned char pad000[28];
     char lom_gap_0[12]; EntityTable tbl;   
+    char lom_table_tail[32];
     unsigned char pad054[16];
     char lom_gap_1[16]; unsigned *locs;   
     int n;   

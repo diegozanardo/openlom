@@ -1,0 +1,35 @@
+#pragma once
+struct J2Bolt {
+    char p00[8];
+    char lom_gap_0[4]; int f8;
+    char p0c[8];
+    int wrap;
+    char lom_gap_1[4]; char p18[0x54 - 0x18];
+    char lom_gap_2[60]; J2Cl *cells;
+    int p58;
+    char lom_gap_3[4]; int cw;
+    char lom_gap_4[4]; int ch;
+    J2Loc *locs;
+    int nlocs;
+    int w;
+    int h;
+    char lom_gap_5[4]; char p74[0xa8 - 0x74];
+    J2Cl *a8;
+    J2Vc *ac;
+    int vx;
+    int vy;
+    int vw;
+    int vh;
+    char pc0[0xd8 - 0xc0];
+    char lom_gap_6[8]; J2Td td;
+    char pe0[0x22c - 0xd9];
+    char lom_gap_7[44]; J2Vc *defs;
+    int ndefs;
+    int f4a9470();
+    int f4a5170(int, int) __asm__("__ZN3Map10cell_indexEii");
+    void f4a4be0(const char *) __asm__("__ZN4MapY9fn_4a4be0El");
+    int f4a4f20(int, int, int) __asm__("__ZN8Mp4a4f209fn_4a4f20Eiii");
+    int f4aafe0(J2Vc *, short *, int *) __asm__("__ZN4G7Tm7f4aafe0EPiPsPf");
+    void f4aaf50(int, int, int) __asm__("__ZN5G7Map7f4aaf50Eiii");
+    void f4a9ca0(int) __asm__("__ZN3Map10notify_locEi");
+};

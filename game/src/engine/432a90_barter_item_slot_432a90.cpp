@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 G2aBItem *G2aBarter::f432a90(int a, int side, int idx)
 {
     if (idx < 0 || idx >= 7)

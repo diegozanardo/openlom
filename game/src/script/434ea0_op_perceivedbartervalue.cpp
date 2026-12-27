@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/65b4c3bdc940168a.h"
+#include "../../include/lom/game/script/ops_w2d_p3.h"
 void __cdecl op_perceivedbartervalue(GameScript *vm)
 {
     int a, id;

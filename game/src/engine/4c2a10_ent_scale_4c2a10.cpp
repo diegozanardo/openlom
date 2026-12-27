@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern float g_54dcd4, g_54dcd8, g_54dcdc;
 int G8Ent::f4c2a10(int x)
 {

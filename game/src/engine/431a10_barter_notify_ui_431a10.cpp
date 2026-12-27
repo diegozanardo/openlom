@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 struct G2aMsg431a10 {
     char b[0x100 + 8];
     void f48cc40() __asm__("__ZN6G5PktC15pkt_init_48cc40Ev");

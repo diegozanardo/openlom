@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 extern char g_55ce68[];
 extern int g_583ae0[2];
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);

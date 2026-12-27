@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 int __stdcall file_write_hdr_4839a0(void *fp, char *a, char *b)
 {
     int h = 0xa4;

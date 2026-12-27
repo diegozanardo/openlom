@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #ifdef __LP64__
 struct R5a {
     void *f4927c0(int) __asm__("__ZN8G6ImpArr7f4927c0Ei");

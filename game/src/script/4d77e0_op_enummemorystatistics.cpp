@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1db504221628be5f.h"
+#include "../../include/lom/game/script/ops_w3a3.h"
 #include "../../include/lom/lp64.h"
 static inline void w3a3_pushtp(GameScript *vm, unsigned t, lom_svpay p)
 {
@@ -38,11 +38,11 @@ void __cdecl op_enummemorystatistics(GameScript *vm)
     W3A3_STAT(g_55e144, g_vm_5a7b78->string_bytes);
     W3A3_STAT(g_55e14c, g_vm_5a7b78->dict_bytes);
     W3A3_STAT(g_55e154, g_vm_5a7b78->array_bytes);
-    W3A3_STAT(g_5725dc, *(int *)&g_vm_5a7b78->unk_a88[0]);
-    W3A3_STAT(g_5725d0, *(int *)&g_vm_5a7b78->unk_a88[4]);
+    W3A3_STAT(g_5725dc, g_vm_5a7b78->fa88);
+    W3A3_STAT(g_5725d0, g_vm_5a7b78->fa8c);
     W3A3_STAT(g_5725c8, g_vm_5a7b78->name_bytes);
-    W3A3_STAT(g_55e0fc, *(int *)&g_vm_5a7b78->unk_a94[0]);
-    W3A3_STAT(g_55de90, *(int *)&g_vm_5a7b78->unk_a94[4]);
+    W3A3_STAT(g_55e0fc, g_vm_5a7b78->fa94);
+    W3A3_STAT(g_55de90, g_vm_5a7b78->fa98);
     ScriptValue a, b;
     a.tag = 8;
     LOM_SVW(a, LOM_SVP(g_5725b8));

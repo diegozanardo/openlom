@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dcbfa322e7753fb4.h"
-#include "../frozen/eb891f48b1ab8adb.h"
-#include "../frozen/633d3a9a516868eb.h"
+#include "../../include/lom/game/files/zlib_base.h"
+#include "../../include/lom/game/files/zlib.h"
+#include "../../include/lom/game/files/zlib_inflate.h"
 
 int __cdecl f537270(J4InflateBlocks *, J4ZStreamI *, int) __asm__("_inflate_blocks_537270");
 void __cdecl f537160(J4InflateBlocks *, J4ZStreamI *, J4Ulg *) __asm__("_inflate_blocks_reset_537160");

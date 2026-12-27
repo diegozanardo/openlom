@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/c0b2c23063e60ef2.h"
+#include "../../include/lom/game/script/ops_w4b4.h"
 void __cdecl op_enumaiterrainsprites(GameScript *vm)
 {LOM_UNSHIFTED("src/vm/4fd280_op_enumaiterrainsprites.cpp: view parted flow: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:W4b4TSprite#54ad1ce5");
     ScriptValue p = ((W2d1VM *)vm)->pop_raise_inline();

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
 extern char g_5791c8[][40];

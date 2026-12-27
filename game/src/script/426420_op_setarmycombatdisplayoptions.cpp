@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6fe7c3a39ef24206.h"
+#include "../../include/lom/game/script/ops_c.h"
 static inline int dec_store(const ScriptValue *p)
 {
     switch (p->tag & 0xff) {

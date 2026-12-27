@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern char g_5aa64c[];
 struct G8Rm { int f48a400() __asm__("__ZN6G5GsAW15net_role_48a400Ev"); };
 void G8Cn::f4b7f90()

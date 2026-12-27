@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 #ifdef __LP64__
 struct L52ece0Cb {
     void f404f30(void *a, int v) __asm__("__ZN1S1fEP1Os");

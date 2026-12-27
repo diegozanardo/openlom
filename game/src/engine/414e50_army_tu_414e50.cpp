@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/e687aa293634eec2.h"
+#include "../../include/lom/game/battle/army_orders_script.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
 extern GameScript *g_5a7b78;
@@ -30,14 +30,14 @@ int ArmyT::army_tu_414e50(unsigned mask, int *out)
     flags &= 0xffffefff;
     e->flags &= 0xffffefff;
     flags &= 0x9fffffff;
-    PF(this, int, 2400) = 0;
+    f5cc = 0;
     e->flags &= 0x9fffffff;
-    PF(e, int, 2400) = 0;
+    e->army().f5cc = 0;
     lom_cst(8, &(PF(e, int, 136)),  ((lom_cld(8, &PF(this, int, 136)))));
     lom_cst(8, &(e->owner),  ((lom_cld(8, &owner))));
-    lom_cst(8, &(PF(e, int, 2368)),  ((lom_cld(8, &f5b0))));
-    PF(e, int, 2376) = f5b4;
-    PF(e, int, 2380) = f5b8;
+    lom_cst(8, &(e->army().f5b0),  ((lom_cld(8, &f5b0))));
+    e->army().f5b4 = f5b4;
+    e->army().f5b8 = f5b8;
     PF(e, int, 2384) = f5bc;
     PF(e, int, 2388) = f5c0;
     PF(e, int, 2392) = f5c4;

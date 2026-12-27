@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
-#include "../frozen/c2d3a0a28f146bd0.h"
+#include "../../include/lom/game/script/ops_w2b.h"
+#include "../../include/lom/game/script/ops_w4c1_c.h"
 void __cdecl op_addauratype(GameScript *vm)
 {
     float scr;

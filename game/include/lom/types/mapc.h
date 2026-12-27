@@ -8,6 +8,7 @@ struct MapC {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     int cw;   
@@ -61,6 +62,7 @@ struct MapD {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int f5c;   
@@ -109,6 +111,7 @@ struct MapLoad {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     int cw;   

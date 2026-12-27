@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 void __cdecl art_pool_static_dtor_427af0(void)
 {
     if (g_578800 & 1)

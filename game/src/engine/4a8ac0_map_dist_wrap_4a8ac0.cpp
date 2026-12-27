@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include <stdlib.h>
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 int G7Map::f4a8ac0(int a, int b, int *px, int *py)
 {
     int dx = a % lw - b % lw;

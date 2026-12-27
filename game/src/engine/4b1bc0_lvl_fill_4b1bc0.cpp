@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 extern char g_55cde8[];
 extern char g_55ce20[];
 void G7Lv2::f4b1bc0(int a)

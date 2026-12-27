@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 void G9Ob::f4c5800()
 {
     for (int i = 0; i < 16; i++) {

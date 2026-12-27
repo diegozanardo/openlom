@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8af2e0886d8e04b4.h"
+#include "../../include/lom/game/battle/messages.h"
 #include "../../include/lom/gsoff.h"
 int __stdcall send_msg_41_460e40(int x, int flag)
 {

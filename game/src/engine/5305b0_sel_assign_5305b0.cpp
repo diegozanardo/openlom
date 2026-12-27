@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
 struct D5Cmb { ArmyUnit *f485080(int id, int k) __asm__("__ZN9GameState11lookup_armyEii"); };

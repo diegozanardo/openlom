@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 #include "../../include/lom/lp64.h"
 int __cdecl g2a_pack_432ae0(int a, int b, int c, int d) __asm__("__Z23barter_pack_item_432ae0iiii");
 void G2aBarter::f435890(G2aVm *vm, int pid, unsigned tag, lom_svpay payload)

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 int G4CFnt::f47edc0(int x, int y, char *str)
 {
     if (s != 0 && str != 0) {

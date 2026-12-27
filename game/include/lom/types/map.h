@@ -18,6 +18,7 @@
 
 struct ArmyUnit;
 struct Entity;
+struct EntityBase;
 
 struct MapTable : EntityTable {
     void f4fd670() __asm__("__ZN5G10Lc15lst_each_4fd670Ev");
@@ -35,6 +36,11 @@ struct Map {
     int wrap;
     int *neighbours;
     MapTable table;
+    float f44;
+    char lom_gap_f44[4]; int f48;
+    char lom_gap_f48[4]; int f4c;
+    char lom_gap_f4c[4]; int f50;
+    char lom_gap_f50[4];
     Cell *cells;
     int cells_count;
     char lom_gap_1[4]; int cw;
@@ -56,10 +62,6 @@ struct Map {
     char pmap_tail_b[0x83c - 0xd8 - 40 - 1520 - 1];
 
     float &f0c() { return *(float *)((char *)this + 16); }
-    float &f44() { return *(float *)((char *)this + 120); }
-    int &f48() { return *(int *)((char *)this + 128); }
-    int &f4c() { return *(int *)((char *)this + 136); }
-    int &f50() { return *(int *)((char *)this + 144); }
     int loc_x(int l) { LOM_MAP_LOC_X return l % lw; }
     int loc_y(int l) { LOM_MAP_LOC_Y return l / lw; }
     int cell_index(int x, int y);
@@ -74,11 +76,11 @@ struct Map {
     void fn_4559a0();
     void clear_entities();
     int unlink(Entity *e, int loc);
-    int link_loc(Entity *e, int loc);
+    int link_loc(EntityBase *e, int loc) __asm__("__ZN3Map8link_locEP6Entityi");
     void update_vis(int old_loc, int new_loc, Entity *e) LOM_MAP_UPDATE_VIS_SYM;
     int move_entity(Entity *e, int old_loc, int new_loc);
     int find_id(int x, int y);
-    int insert_entity(Entity *e, int loc);
+    int insert_entity(EntityBase *e, int loc) __asm__("__ZN3Map13insert_entityEP6Entityi");
     int loc_find_id_of_class(int loc, int cls);
     Entity *loc_find_of_class(int loc, int cls);
     Entity *loc_first_army(int loc);

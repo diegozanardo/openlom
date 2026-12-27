@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(void *);
 extern int g_55d648;
 extern int g_5a9de0;

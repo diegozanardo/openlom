@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct T4ba1e0 : Entity {
     int m(int, int) __asm__("__ZN7Holder66vslot1Eii");
     int cls8_vslot1_4ba1e0(int a, int b);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 int PathMark::write(void *fp)
 {
     (LOM_UNSHIFTED("src/eng/4f6a80_pathmark_write.cpp:4: io: file image of 4 bytes holds pointers (8 native)"), eng_fwrite(&class_id, 4, 1, fp));

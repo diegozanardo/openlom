@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7ab137ff7f3844e0.h"
+#include "../../include/lom/game/script/ops_w4b1.h"
 #include "../../include/lom/direct.h"
 void __cdecl op_enterbuilding(GameScript *vm)
 {LOM_UNSHIFTED("src/vm/43f6d0_op_enterbuilding.cpp: view parted flow: V:__Z16op_enterbuildingP10GameScript:e:94453@src/vm/43f6d0_op_enterbuilding.cpp + 0x0 as A:__ZN4Self16bldg_link_43d490EP6Entity:t");

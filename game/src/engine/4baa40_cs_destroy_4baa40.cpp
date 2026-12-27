@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
 #include "../../include/lom/direct.h"
 void G8Cs::f4baa40()

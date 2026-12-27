@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern int g_5aa134, g_5aa138, g_5aa13c, g_5aa140;
 void __stdcall net_post_pkt4e_4b8e20(int a)
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1db504221628be5f.h"
+#include "../../include/lom/game/script/ops_w3a3.h"
 void __cdecl op_connecttostorm(GameScript *vm)
 {
     int r = ((B4b6200 *)g_5cd358)->f4b6200(0);

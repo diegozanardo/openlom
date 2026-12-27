@@ -1,0 +1,28 @@
+struct BldgC : Holder6 {
+    char p30[0x40 - 0x30];
+    char lom_gap_0[16]; int f40;
+    char lom_gap_1[4]; int f44;
+    Obj6 *o48;
+    int f4c;
+    char lom_gap_2[4]; char p50[0x54 - 0x50];
+    char lom_gap_3[4]; short s54;
+    short s56;
+    char lom_gap_4[4]; int f58;
+    char lom_gap_5[4]; int f5c;
+    char lom_gap_6[4]; char p60[0x64 - 0x60];
+    char lom_gap_7[4]; int f64;
+    char lom_gap_8[4]; char p68[0x78 - 0x68];
+    char lom_gap_9[16]; int f78;
+    char lom_gap_10[4]; int f7c;
+    char lom_gap_11[4]; int f80;
+    char lom_gap_12[4]; char p84[0x90 - 0x84];
+    char lom_gap_13[12]; int f90;
+    void m43bac0(int *p);
+    int read(void *fp);
+    void m43bdc0();
+    BldgC();
+    BldgC(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+    ~BldgC(); virtual void scalar_dtor_slot(unsigned);
+    BldgC &operator=(const BldgC &o);
+    void init();
+};

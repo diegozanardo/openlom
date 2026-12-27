@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 extern char g_51bc30[] __asm__("__Z7op_noopP10GameScript");
 void __stdcall vec_dtor(void *p, int size, int count, void *d);
 void G6Tab::f49a220()

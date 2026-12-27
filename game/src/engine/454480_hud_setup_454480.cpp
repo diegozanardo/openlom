@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/383ff041d824731f.h"
+#include "../../include/lom/game/interface/hud_time.h"
 extern int g_58364c;
 struct D3Any454480 {
     void f40b5e0() __asm__("__ZN8G1BListA7f40b5e0Ev");

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/de4ec8950f3e07db.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/army/pooled_records_k1.h"
 int G2dK1::f44b920(void *fpa)
 {
     void *fp = fpa;

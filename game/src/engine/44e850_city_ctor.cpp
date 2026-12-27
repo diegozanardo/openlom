@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5fec2bdccf14dfc5.h"
+#include "../../include/lom/game/battle/army_orders_classes.h"
 extern int g_5792b0;
 City::City()
 {

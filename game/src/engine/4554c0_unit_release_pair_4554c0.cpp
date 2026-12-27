@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2bb8cf62f10b8096.h"
+#include "../../include/lom/game/battle/unit_table.h"
 struct G3AUnit {
     void f523160() __asm__("__ZN4D2Ri8release5Ev");
     void f522b60() __asm__("__ZN4D2Rj8imp_syncEv");

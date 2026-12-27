@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 struct G1BVmW {
     int f4d5f20(unsigned a, int b, int *fp) __asm__("__lom_abi_e0bfe65689");
 };

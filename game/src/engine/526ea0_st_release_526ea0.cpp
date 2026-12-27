@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 #include "../../include/lom/lp64.h"
 void G12St::f526ea0()
 {LOM_UNSHIFTED("src/eng/4164e0_army_tu_4164e0.cpp: view unknown step: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as A:__ZN5G12St7f526ea0Ev:t");

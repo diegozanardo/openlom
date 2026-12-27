@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,160,172,176};
 static const int lom_cs0[] = {0,4,8,12,16};
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern const char g_55d370[];
 int G8N::f4b7940(int p)
 {

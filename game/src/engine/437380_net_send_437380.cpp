@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/b5df001a05084232.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/net/message_buffer.h"
 #include "../../include/lom/lp64.h"
 void G2BNet::f437380(lom_iptr e, int p2, int p3, int p4, int p5, int p6)
 {

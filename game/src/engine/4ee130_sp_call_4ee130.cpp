@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #ifdef __LP64__
 #ifndef PF
 #define PF(p, T, o) (*(T *)((char *)(p) + LOM_PFOFF(p, T, o)))

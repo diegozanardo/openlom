@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern unsigned g_5d2ca4;
 extern unsigned g_5843e0;
 unsigned __cdecl f53a110(void);

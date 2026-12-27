@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 struct D2Hs : G12Z7 {
     char pad[0x400 - 748];
     void f52c730(int on) __asm__("__ZN4D2Bz7bt_flagEi");

@@ -1,20 +1,20 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 void G5Win::f48ea90(int a)
 {
     int k = 0;
-    LOM_WOX(this) = a;
-    if (0 < LOM_WN(this)) {
+    (((lom_win *)(this))->f3c) = a;
+    if (0 < (((lom_win *)(this))->f50)) {
         int o = 0;
         do {
-            G5Win *w = (G5Win *)((G5ResY *)&g_res)->f5005f0(LOM_UR_ID(LOM_WKIDS(this) + o));
+            G5Win *w = (G5Win *)((G5ResY *)&g_res)->f5005f0(LOM_UR_ID((((lom_win *)(this))->f4c) + o));
             if (w != 0) {
-                w->f48ea90(LOM_UR_X(LOM_WKIDS(this) + o) + LOM_WOX(this));
-                w->f48eb00(LOM_UR_Y(LOM_WKIDS(this) + o) + LOM_WOY(this));
+                w->f48ea90(LOM_UR_X((((lom_win *)(this))->f4c) + o) + (((lom_win *)(this))->f3c));
+                w->f48eb00(LOM_UR_Y((((lom_win *)(this))->f4c) + o) + (((lom_win *)(this))->f40));
             }
             k++;
             o += LOM_URSZ;
-        } while (k < LOM_WN(this));
+        } while (k < (((lom_win *)(this))->f50));
     }
 }

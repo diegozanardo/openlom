@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct MapB5 : Map {
     int map_get_loc_flags_xy(unsigned *out, int x, int y);
 };

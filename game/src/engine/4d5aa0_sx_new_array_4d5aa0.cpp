@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/c5ea6bc44bb280c4.h"
+#include "../../include/lom/game/map/terrain_script.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 #include "../../include/lom/sx_view.h"

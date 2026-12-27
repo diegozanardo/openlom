@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern double g_54ded8;
 struct G10An : Holder6 {
     void ang_sub_4fbc30();

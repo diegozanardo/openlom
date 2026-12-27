@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 void __cdecl op_setcenteronmovement(GameScript *vm)
 {
     Rec400 *r = &g_5a8080[g_5a7d8c];

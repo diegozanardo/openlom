@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern int g_573428;
 struct G5GsT : GameState { int net_apply_turn_484360(int *p); };
 int G5GsT::net_apply_turn_484360(int *p)

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/army/turn_lists.h"
+#include "../../include/lom/game/items/artifacts.h"
 #include "../../include/lom/lp64.h"
 lom_iptr __cdecl art_type_def_427b80(int type)
 {

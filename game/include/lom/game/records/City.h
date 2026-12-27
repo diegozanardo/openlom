@@ -1,0 +1,20 @@
+struct City : Holder6 {
+    char p30[0x44 - 0x30];
+    char lom_gap_0[20]; Obj6 *o44;
+    char name[0x66 - 0x48];
+    char c66;
+    char p67;
+    int f68; int  f6c; int  f70; int  f74; int  f78; int  f7c; int  f80;
+    char p84[0xc4 - 0x84];
+    Slot44 slots[9];
+    char p328[0x340 - 0x328];
+    char lom_gap_1[16]; int f340; int  f344;
+    int f348;
+    City();
+    City(int a, int b);
+    int read(void *fp);
+    void m4515d0();
+    ~City(); virtual void scalar_dtor_slot(unsigned);
+    virtual void vslot11();
+    void init();
+};

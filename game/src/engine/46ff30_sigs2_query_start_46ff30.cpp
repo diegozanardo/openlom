@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/02f398e8120d2871.h"
+#include "../../include/lom/game/net/sigs_api.h"
 extern char g_46fd80[] __asm__("__Z14sigs_enum_portiPKci");
  
 int G4dsSigs2::w4(const char *s)

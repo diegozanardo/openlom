@@ -1,14 +1,14 @@
-#define LOM_VIEW_7f6918a98394cc00_777 p -> i
-#define LOM_VIEW_7f6918a98394cc00_782 p -> i
-#define LOM_VIEW_7f6918a98394cc00_819 p -> i
-#define LOM_VIEW_7f6918a98394cc00_869 v . i
-#define LOM_VIEW_7f6918a98394cc00_904 s [ n ] . tag = t
-#define LOM_VIEW_7f6918a98394cc00_905 s [ n ] . i = p
-#define LOM_VIEW_7f6918a98394cc00_940 p -> i
+#define LOM_VIEW_battle_combat_time_777 p -> i
+#define LOM_VIEW_battle_combat_time_782 p -> i
+#define LOM_VIEW_battle_combat_time_819 p -> i
+#define LOM_VIEW_battle_combat_time_869 v . i
+#define LOM_VIEW_battle_combat_time_904 s [ n ] . tag = t
+#define LOM_VIEW_battle_combat_time_905 s [ n ] . i = p
+#define LOM_VIEW_battle_combat_time_940 p -> i
 #include "../../include/lom/unit.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 #endif
 extern int g_578158, g_57815c, g_578160, g_578164, g_578168, g_57816c, g_578170, g_578174, g_578178, g_57817c, g_578180, g_578184;
 void tu_410bb0()

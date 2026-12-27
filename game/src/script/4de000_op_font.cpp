@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/026bfba38fc4574c.h"
+#include "../../include/lom/game/script/ops_w4c5.h"
 #ifdef __LP64__
 #include "../../include/lom/lp64.h"
 void __cdecl op_font(GameScript *vm)

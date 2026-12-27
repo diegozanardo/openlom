@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct B {
     void f(GameScript *, int) __asm__("__ZN4Self16bldg_chk2_43db60EP1Qi");
 };

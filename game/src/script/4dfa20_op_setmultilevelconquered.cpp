@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/af142e0764c98eea.h"
+#include "../../include/lom/game/script/ops_e.h"
 void __cdecl op_setmultilevelconquered(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 struct Fw {

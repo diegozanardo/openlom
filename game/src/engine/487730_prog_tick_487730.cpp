@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_G5Prog6.h"
 struct G5Prog7 : G5Prog6 { };
 unsigned __cdecl f53ac20(int *p);

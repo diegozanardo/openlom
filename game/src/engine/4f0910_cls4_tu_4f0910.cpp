@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e687aa293634eec2.h"
+#include "../../include/lom/game/battle/army_orders_script.h"
 #include "../../include/lom/direct.h"
 struct Table4 {
     Entity *find(int k) __asm__("__ZN1T12cls4_get_recEi");

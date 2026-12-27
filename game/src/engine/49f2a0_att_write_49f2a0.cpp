@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 int G7Att::f49f2a0(void *fp)
 {
     eng_fwrite(this, 0x28, 1, fp);

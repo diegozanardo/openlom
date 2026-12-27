@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern GameState g_5aa12c;
 struct Self : Entity {
     int bldg_act_4435c0(int a, int b, int c);

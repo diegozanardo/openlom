@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
-#define WID0I ((int)LOM_WTAG(this, 0))
-#define WID0U LOM_WTAG(this, 0)
+#define WID0I ((int)(((lom_win *)(this))->f0c[0].f0))
+#define WID0U (((lom_win *)(this))->f0c[0].f0)
 #else
 #define WID0I (*(int *)((char *)this + 0xc))
 #define WID0U (*(unsigned *)((char *)this + 0xc))

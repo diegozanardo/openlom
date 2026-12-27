@@ -17,7 +17,7 @@
 #define LOM_BIND_17 __asm__("__ZN7Holder67vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN4City7vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 extern "C" int __cdecl f5394a0(float);
 struct XfQ {
     void f469ae0(float *v) __asm__("__ZN8G3DLight16light_offset_posEPf");

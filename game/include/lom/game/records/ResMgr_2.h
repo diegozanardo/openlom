@@ -1,0 +1,20 @@
+struct ResMgr {
+    unsigned char pad00[152344];
+    G10Sl2 *c;
+    void f4fd740();
+    void f4fdc40();
+    void * get(int id);   
+    ArmyUnit *get_army(int id) __asm__("__ZN11EntityTable3getEi");
+    BldgUnit *get_bldg(int id) __asm__("__ZN11EntityTable3getEi");
+    void f5000f0(int a);
+    struct EngDialog * lookup(int id);   
+    int f500dd0(int a, int b, void * d, void * e);
+    static void __stdcall f5047d0(const char *msg);
+    char * f505110(int, int);
+    int f505a70();
+    int f505a90();
+    char * f505f10();
+    static char * __stdcall f505f30(void *out, int a, int b);
+    int f51b9b0();
+    void f52cef0(int a, int b);
+};

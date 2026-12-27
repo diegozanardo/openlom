@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 #include "../../include/lom/lp64.h"
 extern char g_584ca0[];
 void G4CUi::f472b10()

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 int G9Cy::f4ed190(int id, int v)
 {
     int *p = ((G9Cx *)&g_5aa12c)->f482ac0(id, 1);

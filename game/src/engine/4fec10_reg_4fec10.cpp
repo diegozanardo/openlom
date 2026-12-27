@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern "C" __declspec(dllimport) long __stdcall RegOpenKeyExA(unsigned long key, const char *sub, unsigned long opt, unsigned long sam, unsigned long *out);
 extern "C" __declspec(dllimport) long __stdcall RegQueryValueExA(unsigned long key, const char *name, unsigned long *res, unsigned long *type, unsigned char *data, unsigned long *cb);
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(unsigned long key);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 void G12Sl::f52b090(int i, int on)
 {LOM_UNSHIFTED("src/vm/52a710_op_getunittypeeffectivedata.cpp: view unknown step: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as A:__ZN5G12Sl7f52b090Eii:t");
     if (on != 0) {

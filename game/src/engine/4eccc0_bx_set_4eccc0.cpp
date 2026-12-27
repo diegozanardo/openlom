@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/lp64.h"
 void G9Bx::f4eccc0(lom_iptr p1, lom_iptr p2, int p3, lom_iptr p4, int p5, lom_iptr p6, int p7, lom_iptr p8)
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8dd0f4a884ff51f9.h"
+#include "../../include/lom/game/script/ops_w4b3.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_getquestdefinition(GameScript *vm)
 {

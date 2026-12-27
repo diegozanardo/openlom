@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 int G1CNodeC::f40eec0(Entity **out, int *idx)
 {
     if (f08 >= 0) {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int G8Bs::f4bf0a0(void *fp)
 {
     if (f539660(&cnt, 4, 1, fp) != 1)

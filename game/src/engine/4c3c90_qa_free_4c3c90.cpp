@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 extern char g_51bc30[] __asm__("__Z7op_noopP10GameScript");
 void __stdcall vec_dtor(void *p, int size, int count, void *d);
 void G8Ar::f4c3c90()

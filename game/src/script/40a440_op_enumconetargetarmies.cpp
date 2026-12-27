@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a1141f2a52632967.h"
-#include "../frozen/0c16a3e5a1a6fa59.h"
+#include "../../include/lom/game/script/ops_w3a2.h"
+#include "../../include/lom/game/script/ops_w4c1_b.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_enumconetargetarmies(GameScript *vm)
 {

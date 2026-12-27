@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
+#include "../../include/lom/game/script/ops_g.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 extern "C" lom_iptr lom_43c360(void *, int, int, int, int) __asm__("__ZN4Self14bldg_tu_43c360Eiiii");

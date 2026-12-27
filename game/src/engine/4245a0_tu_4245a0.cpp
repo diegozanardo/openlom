@@ -1,5 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
+#include "../../include/lom/types/army_unit.h"
+
 extern int g_5a7d8c;
 int G1CArmyC::f4245a0()
 {
@@ -11,7 +13,7 @@ int G1CArmyC::f4245a0()
         saved = lom_cld(8, &(id));
     else
         saved = -1;
-    int loc = f413180(g_state.map.neighbours[((PF(this, unsigned, 136) - 4) & 7) + location * 8]);
+    int loc = f413180(g_state.map.neighbours[((army().facing() - 4) & 7) + location * 8]);
     unsigned fl;
     if (a != 0) {
         lom_cst(8, &(a->owner),  (0));

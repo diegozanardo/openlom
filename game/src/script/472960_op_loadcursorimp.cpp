@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a1141f2a52632967.h"
+#include "../../include/lom/game/script/ops_w3a2.h"
 #ifdef __LP64__
 void __cdecl op_loadcursorimp(GameScript *vm)
 {

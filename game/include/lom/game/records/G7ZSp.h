@@ -1,0 +1,24 @@
+struct G7ZSp {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual int v3(G7Rect *r);
+    virtual void v4();
+    virtual void v5(int a, int b, int c);
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(G7Sc *c);
+    int f4; char lom_gap_0[4]; int  f8; char lom_gap_1[4]; int  fc; char lom_gap_2[4]; int  f10;
+    char lom_gap_3[4]; int f14;
+    char lom_gap_4[4]; char p18[0x34 - 0x18];
+    char lom_gap_5[28]; unsigned char fl34;
+};

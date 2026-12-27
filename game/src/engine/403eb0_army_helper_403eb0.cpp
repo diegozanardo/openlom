@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/c_R1k.h"
 struct Msg {
@@ -8,7 +8,7 @@ struct Msg {
 };
 extern int g_5a7d8c;
 extern R1k g_rec_5a7d90[];
-struct ArmyH : ArmyA {
+struct ArmyH : ArmyUnit {
     void army_helper_403eb0(Entity *a);
 };
 void ArmyH::army_helper_403eb0(Entity *a)
@@ -23,7 +23,7 @@ void ArmyH::army_helper_403eb0(Entity *a)
         s.a = lom_cld(8, &(a->id));
         s.a = lom_cld(8, &(a->id));
         s.a = lom_cld(8, &(a->id));
-        s.f = ( lom_cld ( 8 , & PF(this, int, 16 ) ));
+        s.f = ( lom_cld ( 8 , & f08 ));
         s.b = -1;
         s.h = -1;
         s.c = -1;

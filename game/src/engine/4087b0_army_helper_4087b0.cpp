@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Q {
     int a() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
     int b() __asm__("__ZN6ArmySl17army_slot0_420620Ev");

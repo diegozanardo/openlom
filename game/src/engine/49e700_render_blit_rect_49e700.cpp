@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #ifdef __LP64__
 extern void *lom_583730;
 #define g_583730 ((G7Blit *)lom_583730)

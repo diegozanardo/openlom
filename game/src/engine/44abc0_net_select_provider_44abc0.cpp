@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 #include "../../include/lom/direct.h"
 extern char g_54e640[];
 int G2cNet::m44abc0(int n)

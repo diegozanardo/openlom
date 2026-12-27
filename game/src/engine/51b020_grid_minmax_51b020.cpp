@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/757fe46cc5cd6cf0.h"
+#include "../../include/lom/game/video/events_video.h"
 #define D2CELL(i, j) (rows[i][(j) * 2 + 1] >> 16)
 void D2Gr::f51b020(int *mn, int *mx)
 {

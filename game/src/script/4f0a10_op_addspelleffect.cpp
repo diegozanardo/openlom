@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/d5989541aa498cc9.h"
+#include "../../include/lom/game/script/ops_h_c.h"
 void __cdecl op_addspelleffect(GameScript *vm)
 {
     OhcFx s = *(OhcFx *)g_584c1c;

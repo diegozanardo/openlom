@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #if 0
 extern char lom_pl_5836f8[];
 #define g_5836f8 (*(G6Pl *)lom_pl_5836f8)

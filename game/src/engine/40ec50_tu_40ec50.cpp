@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 extern GameScript *g_5a7b78;
 struct G1CVm40ec50 {
     int f4d5f20(int a, int b, int *fp) __asm__("__lom_abi_e0bfe65689");

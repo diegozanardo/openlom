@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/3103f5cfe3141d2f.h"
+#include "../../include/lom/game/script/ops_h_b.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_anythingowner(GameScript *vm)
 {

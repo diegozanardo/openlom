@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/lp64.h"
 void __stdcall f51bc30() __asm__("__Z7op_noopP10GameScript");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/9b3ba35c57782633.h"
+#include "../../include/lom/game/army/pooled_records.h"
 struct G2dRecV {
     ~G2dRecV() __asm__("__ZN6G2dRecD2Ev"); virtual void scalar_dtor_slot(unsigned);
     int kind; char lom_gap_0[4]; int  f8; char lom_gap_1[4]; int  fc; char lom_gap_2[4]; int  f10;

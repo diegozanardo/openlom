@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Self {
     Self *bldg_dtor_448590(unsigned flags);
     void a() __asm__("__ZN5BldgCD1Ev");

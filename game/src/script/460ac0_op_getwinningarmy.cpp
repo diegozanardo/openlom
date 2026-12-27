@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/game/script/ops_w2b.h"
 void __cdecl op_getwinningarmy(GameScript *vm)
 {
     int s = ((B50b9a0 *)g_5aa12c)->f50b9a0();

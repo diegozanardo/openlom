@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 extern "C" int feof(void *);
 #pragma pack(push, 1)
 int G7Sb::f4b3320(char *name)

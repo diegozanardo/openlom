@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5cd1f4;
 #ifdef __LP64__
 extern "C" int lom_tsprite_count(void *t);

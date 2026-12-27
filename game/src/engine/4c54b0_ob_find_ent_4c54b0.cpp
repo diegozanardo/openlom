@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 struct __attribute__((aligned(8))) Cv4c54b0 {
     char p00[0x68];
     char lom_gap_0[72]; int f68;

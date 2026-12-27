@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G2rW : GameState {
     void spell_ent_lookup_454ec0(int a, int b);
 };

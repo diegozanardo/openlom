@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #ifdef __LP64__
 extern "C" char *_ZN4G7T17f4b4b60Ei(G7T1 *t, int id) __asm__("__ZN5G7Sl27f4b4b60Ei");
 extern "C" char *_ZN4G7T17f4b4b90Ev(G7T1 *t);

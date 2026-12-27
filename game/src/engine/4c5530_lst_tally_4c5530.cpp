@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 void G9Lst::f4c5530()
 {
     G9Tm *tm = (G9Tm *)&g_5aef04;

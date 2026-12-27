@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 void EntityTable::clear_flag_bit()
 {
     for (int i = first_dynamic; i <= max_used; i++) {

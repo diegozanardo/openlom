@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 void __cdecl op_combatopponent(GameScript *vm)
 {
     if (g_combat_a == g_combat_none) {

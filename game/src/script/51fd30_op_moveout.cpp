@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d9495cb653590a3d.h"
+#include "../../include/lom/game/script/ops_h_d.h"
 #include "../../include/lom/types/army_unit.h"
 void __cdecl op_moveout(GameScript *vm)
 {

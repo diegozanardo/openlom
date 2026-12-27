@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/lp64.h"
 void __stdcall vm_unit_field_529a90(int idx, int val, int *out, unsigned *aux)
 {

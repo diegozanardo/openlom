@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1db504221628be5f.h"
+#include "../../include/lom/game/script/ops_w3a3.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_abracadabra(GameScript *vm)
 {

@@ -1,0 +1,51 @@
+#pragma once
+struct G8N {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual int v20(int a, int b);
+    virtual void v21();
+    virtual void v22();
+    virtual int v23(int);
+ 
+    void f4b7380(int p);
+    void f4b7870();
+    int *f4b7890(int i);
+    int f4b78c0();
+    char f4b7930();
+    void f51bc30() __asm__("__Z7op_noopP10GameScript");
+    void f4b69e0() __asm__("__Z9g7_4b69e0v");
+    int f4b7dd0();
+    int f4b7940(int p);
+    void f5047d0(const char *msg) __asm__("__ZN4G10N10nop_5047d0Ei");
+    void f4b7b90(int i);
+    char *f4b7bc0(int i);
+    int f4b7c20(const char *s);
+    int f4b7c80(const char *s);
+    void f4b7d40();
+    char *f4b7df0(int i);
+    char *f4b8060(int i);
+    int f4b80a0(const char *s, int f);
+    int f4b80f0(int v);
+    void f4b8b80();
+    void f4b8b90();
+    int f4b9550(int v);
+ 
+};

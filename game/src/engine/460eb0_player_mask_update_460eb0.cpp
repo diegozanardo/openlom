@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5834f8;
 struct __attribute__((aligned(8))) G3HEn {
     char p[0x34];

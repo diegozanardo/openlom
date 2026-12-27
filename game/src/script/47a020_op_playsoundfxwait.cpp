@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a1141f2a52632967.h"
+#include "../../include/lom/game/script/ops_w3a2.h"
 void __cdecl op_playsoundfxwait(GameScript *vm)
 {
     g_5867a0 = -1;
@@ -10,11 +10,11 @@ void __cdecl op_playsoundfxwait(GameScript *vm)
         return;
     }
     g_5867a8 = g_586774;
-    int idx = ((B478c00r *)g_585408)->f478c00(g_5867a4);
+    int idx = ((B478c00r *)&g_585408)->f478c00(g_5867a4);
     if (idx != -1) {
         unsigned fl;
         do {
-            W3a2SndObj *o = ((W3a2SndObj **)g_585408)[idx];
+            W3a2SndObj *o = ((W3a2SndObj **)&g_585408)[idx];
             o->vt->get_flags(o, &fl);
         } while (fl & 5);
     }

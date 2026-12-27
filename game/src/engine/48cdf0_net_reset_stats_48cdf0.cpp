@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern "C" __declspec(dllimport) unsigned __stdcall timeGetTime(void);
 #include "../../include/lom/direct.h"
 extern int g_58357c, g_58354c, g_583550, g_583568, g_58355c, g_583590, g_583554, g_583588, g_58358c;

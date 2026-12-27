@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5792fc;
 struct G2dGuard { unsigned char a : 1; };
 extern G2dGuard g_5792b8;

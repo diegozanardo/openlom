@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/70b49bb0680a4137.h"
+#include "../../include/lom/game/script/ops_w4c6.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_setleveldungeonconquer(GameScript *vm)
 {

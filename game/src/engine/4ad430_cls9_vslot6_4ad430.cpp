@@ -2,7 +2,9 @@
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
+#include "../../include/lom/types/army_unit.h"
+
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
 #include "../../include/lom/direct.h"
 #include "../../include/lom/uslot.h"
@@ -140,7 +142,7 @@ l2:
     }
     ((Vt4ad430 *)this)->s7();
     t = g_5ae974.get(f5c);
-    if (t != 0 && PF(t, int, 56) == f1c) {
+    if (t != 0 && t->location == f1c) {
         if (f58 >= 0) {
             c = g_state.find(f50, 0);
             if (c != 0) {
@@ -164,7 +166,7 @@ l2:
         } else {
             q = g_5aee6c.f4efe80(f84);
             if (q != 0)
-                ((Ms4ad430 *)q)->f4f1650(this, PF(t, int, 80));
+                ((Ms4ad430 *)q)->f4f1650(this, t->id);
         }
         if (f88 == 0) {
             g_state.map_remove_entity_483be0(this);

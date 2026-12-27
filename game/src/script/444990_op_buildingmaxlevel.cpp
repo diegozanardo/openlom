@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
+#include "../../include/lom/game/script/ops_g.h"
 #include "../../include/lom/nfield.h"
 void __cdecl op_buildingmaxlevel(GameScript *vm)
 {LOM_UNSHIFTED("src/vm/444990_op_buildingmaxlevel.cpp: view parted flow: V:__Z19op_buildingmaxlevelP10GameScript:c:57758@src/vm/444990_op_buildingmaxlevel.cpp + 0x0 as T:Bldg@src/eng/43de50_bldg_get_f80.cpp");

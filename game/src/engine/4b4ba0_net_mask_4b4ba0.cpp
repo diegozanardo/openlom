@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 void __fastcall net_mask_4b4ba0(G7Bb *b)
 {
     unsigned m = 0;

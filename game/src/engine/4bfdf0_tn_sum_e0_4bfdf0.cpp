@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 struct __attribute__((aligned(8))) Cv4bfdf0 {
     char p00[0xe0];
     char lom_gap_0[104]; int fe0;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 int GameScript::bind_array(unsigned tag, ScriptArray *a)
 {
     if ((tag & 0xff) != 6 || (tag & 0x100) != 0)

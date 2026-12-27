@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6217bd86591839f7.h"
+#include "../../include/lom/game/script/ops_w4a_p4_b.h"
 void __cdecl op_unittype(GameScript *vm)
 {
     W4a4Unt u;

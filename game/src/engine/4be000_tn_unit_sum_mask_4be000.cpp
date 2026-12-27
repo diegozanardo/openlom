@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 int __stdcall tn_unit_sum_mask_4be000(int k, unsigned m)
 {
     int all = 0;

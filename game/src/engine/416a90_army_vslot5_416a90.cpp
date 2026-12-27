@@ -21,7 +21,7 @@
  
  
  
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/c_g6imp.h"
 #include "../../include/lom/types/c_g8ent.h"
@@ -199,7 +199,7 @@ int ArmyC::vslot5(int x, int y, int z)
         return 0;
     }
     if (((ArmyUnit *)this)->f4c1cf0()) {
-        G8Ent *o = (G8Ent *)g_state.find(PF(this, int, 2368), 0);
+        G8Ent *o = (G8Ent *)g_state.find(army().f5b0, 0);
         if (o && o->f4c1d30())
             return 0;
     }
@@ -285,7 +285,7 @@ int ArmyC::vslot5(int x, int y, int z)
                 }
                 if ((flags & 0x20000000) && g_5787f8) {
                     int opp = owner == g_5aa7d4 ? g_5aadb0 : g_5aa7d4;
-                    if (owner == cur && !(PF(this, int, 2400) & (1 << opp))) {
+                    if (owner == cur && !(army().f5cc & (1 << opp))) {
                         int hw = g_5787f8->w / 2;
                         int hh = g_5787f8->h / 2 + 50;
                         b10b_blit(lk, g_5787f8, x - hw, y - hh);
@@ -310,7 +310,7 @@ int ArmyC::vslot5(int x, int y, int z)
                 int bit = 1 << cur;
                 int m = bit ^ 0xffff;
                 int vis = 0;
-                if ((owner == cur && (PF(this, int, 2400) & m) != m) || (owner != cur && !(PF(this, int, 2400) & bit)))
+                if ((owner == cur && (PF(this, int, 2400) & m) != m) || (owner != cur && !(army().f5cc & bit)))
                     vis = 1;
                 if (vis) {
                     int hw = g_5787f8->w / 2;

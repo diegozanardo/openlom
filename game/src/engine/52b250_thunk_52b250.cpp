@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d54c88bf76b2bdb8.h"
+#include "../../include/lom/game/interface/views.h"
 struct E4Th1 {
     void thunk_52b250();
     void f52b260() __asm__("__ZN5G12LC7f52b260Ev");

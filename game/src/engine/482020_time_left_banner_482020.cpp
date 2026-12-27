@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/68bfe9bd7899bd5c.h"
+#include "../../include/lom/game/files/save_load.h"
 #include "../../include/lom/types/c_g7lv.h"
 #include "../../include/lom/direct.h"
 extern int g_5d1f24;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern char g_574008[];
 struct Item522f20 {
     void f49ab90(int) __asm__("__ZN4G6Sn7f49ab90Ei");

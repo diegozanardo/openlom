@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e687aa293634eec2.h"
+#include "../../include/lom/game/battle/army_orders_script.h"
 #include "../../include/lom/direct.h"
 struct __attribute__((aligned(8))) GS50 {
     char p[0x482c];

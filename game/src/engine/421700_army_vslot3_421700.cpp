@@ -17,7 +17,7 @@
 #define LOM_BIND_17 __asm__("__ZN5ArmyC7vslot18EPi")
 #define LOM_BIND_18 __asm__("__ZN5ArmyC7vslot19Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 #include "../../include/lom/types/c_g6sw.h"
 struct G6SwI : G6Sw {
     int *sw_rect(int *, int, int) __asm__("__ZN4I5Sw7sw_rectEPiii");

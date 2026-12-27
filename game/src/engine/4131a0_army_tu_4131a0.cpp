@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct LoQ {
     int f4c6600(int) __asm__("__ZN1T17army_count_same_bEi");
     int f4c6630(int) __asm__("__ZN1T17army_count_same_cEi");

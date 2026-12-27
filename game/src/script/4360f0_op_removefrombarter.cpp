@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7603d275fd45e919.h"
+#include "../../include/lom/game/script/ops_w3a1.h"
 void __cdecl op_removefrombarter(GameScript *vm)
 {
     ScriptValue p = vm->pop_inline();

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 void G8Ent::f4c2370()
 {
     G8Ent *o = ((G8Gst *)&g_5aa12c)->f482ac0(G2C(int, 2376), 0);

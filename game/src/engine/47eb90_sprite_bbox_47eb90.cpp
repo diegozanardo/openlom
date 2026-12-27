@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/383ff041d824731f.h"
+#include "../../include/lom/game/interface/hud_time.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 struct D3Sf {

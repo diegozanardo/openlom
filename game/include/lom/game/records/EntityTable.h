@@ -1,0 +1,58 @@
+struct EntityTable {
+    unsigned char pad000[4];
+    char lom_gap_0[4]; int no_sort;   
+    Entity **slots;   
+    Entity **sorted;   
+    int cap;   
+    char lom_gap_1[4]; int sorted_count;   
+    char lom_gap_2[4]; int max_used;   
+    void *aux;   
+    int f20;
+    char lom_gap_3[4]; int first_dynamic;   
+    char lom_gap_4[4]; 
+
+    int f41fde0(int a1, int a2);
+    int f41ffb0(int a1, int a2);
+    int f451820(int a1, int a2);
+    int f4518d0(int a1, int a2);
+    int f452a50(int a1);
+    void clear();   
+    void * get(int a1);   
+    ArmyUnit *get_army(int id) __asm__("__ZN11EntityTable3getEi");
+    BldgUnit *get_bldg(int id) __asm__("__ZN11EntityTable3getEi");
+    int insert(Entity *a1);   
+    int build_sorted_a();   
+    int build_sorted_b();   
+    int find_by_xy(int a1, int a2);   
+    int find_at(int a1, int a2, int a3);   
+    void shift_all(int a1, int a2);   
+    Entity * find_transient(int a1, int a2);   
+    void drop_transients(int a1);   
+    void notify_all();   
+    int save(void *a1);   
+    void clear_flag_bit();   
+    void f4f7960();
+    void f4fbb10(int a1, int a2);
+    G11Ch * f4fbe60(G11Ch *a1, int a2);
+    void * f4fbed0(void *a1);
+    EntR * f4fbf80(int a1, EntR *a2);
+    void f5040d0(S12Tsp *a1);
+    void f504140(S12Tsp *a1);
+    void * iter(void *a1, int a2);
+    char * find(int a1);
+    int go(int a1, int a2);
+    Entity * a(int a1);
+    Entity * at(int a1);
+    int f(int a1, int a2);
+};
+struct TileDefs {
+    unsigned char pad000[24];
+    int *tab;   
+    char q[16];   
+    int n;   
+
+    int lookup(int a1);   
+    void * f509280(int a1, void * a2);
+    void * f509420(int a1);
+    int f509570(void *a1);
+};

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G3LGrid {
     void f456460(int) __asm__("__ZN7G3CMapT22loc_set_terrain_100000Ei");
     void touch_cells_456e70(int x, int y, int d);

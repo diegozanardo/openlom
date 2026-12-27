@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,160,172,176,884};
 static const int lom_cs0[] = {0,4,8,12,16,20};
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/direct.h"
 extern char g_55d2e0[];
 #define N(T, o) (*(T *)((char *)this + (o)))

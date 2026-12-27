@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 extern int g_5a7d8c;
 extern int g_5a8078[];
 struct Ub {
@@ -71,7 +71,7 @@ int Self::army_helper_527d00(int op, int *arg)
     return 0;
 }
 #else
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5a7d8c;
 extern int g_5a8078[];
 struct Ub {

@@ -1,0 +1,27 @@
+struct __attribute__((aligned(8))) CityQ {
+    unsigned char pad0[4];
+    char lom_gap_0[4]; int f4;
+    char lom_gap_1[4]; unsigned char pad8[20];
+    char lom_gap_2[20]; int loc1c;
+    char lom_gap_3[4]; unsigned char pad20[12];
+    char lom_gap_4[12]; void * spr;
+    unsigned char pad30[20];
+    char lom_gap_5[20]; void * o44;
+    char name[30];
+    char c66;
+    char p67;
+    int f68;
+    int f6c;
+    int f70;
+    int f74;
+    int f78;
+    int f7c;
+    int f80;
+    unsigned char pad84[64];
+    char lom_gap_6[4]; unsigned char slots[612];
+    char lom_gap_7[612]; unsigned char pad328[24];
+    char lom_gap_8[16]; int f340;
+    int f344;
+    int f348;
+    int f44ede0(void **out, int a, int c, int pl);
+};

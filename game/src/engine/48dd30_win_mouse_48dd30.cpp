@@ -1,34 +1,28 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ae3b19252f4e64ac.h"
+#include "../../include/lom/types/surf_rec.h"
+#include "../../include/lom/game/graphics/surfaces.h"
 #include "../../include/lom/lp64.h"
+#define D4OX(t) (((lom_win *)(t))->f3c)
+#define D4OY(t) (((lom_win *)(t))->f40)
+#define D4KIDS(t) (((lom_win *)(t))->f4c)
+#define D4N(t) (((lom_win *)(t))->f50)
+#define D4FL(t) (((lom_win *)(t))->f04)
+#define D4NEXT(t) ((D4Win *)(((lom_win *)(t))->f00))
 #ifdef __LP64__
-#define D4OX(t) LOM_WOX(t)
-#define D4OY(t) LOM_WOY(t)
-#define D4KIDS(t) LOM_WKIDS(t)
-#define D4N(t) LOM_WN(t)
-#define D4FL(t) LOM_WFL(t)
-#define D4NEXT(t) ((D4Win *)LOM_WPAR(t))
 #define D4ETAG(e) LOM_UR_TAG(e, 0)
 #define D4EPTR(e) ((int *)LOM_UR_VAL(e, 0))
 #define D4ECNT(e) (((ScriptArray *)LOM_UR_VAL(e, 0))->count)
 #else
-#define D4OX(t) ((t)->ox)
-#define D4OY(t) ((t)->oy)
-#define D4KIDS(t) ((t)->kids)
-#define D4N(t) ((t)->nkids)
-#define D4FL(t) ((t)->fl4)
-#define D4NEXT(t) ((t)->next)
 #define D4ETAG(e) ((e)->fl)
 #define D4EPTR(e) ((e)->ptr)
 #define D4ECNT(e) (D4EPTR(e)[1])
 #endif
-struct D4WSurf { char *data; int w4; char lom_gap_0[4]; int  w8; char lom_gap_1[4]; int  stride; char lom_gap_2[4]; int w10; char lom_gap_3[4]; unsigned char fl; };
+typedef SurfRec D4WSurf;
 struct D4WPix { D4WSurf *s; int x0, y0, w, h; };
 struct D4WEnt { int p[4]; unsigned fl; int *ptr; };
 struct D4WUn { void f4d09a0(unsigned a, int *b, int c) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi"); };
 struct __attribute__((aligned(8))) D4WImp { int p[12]; char lom_gap_0[8]; int f30; int  f34; void f473990() __asm__("__ZN5G4CUi7f473990Ev"); };
 struct D4Win {
-    D4Win *next; unsigned fl4; char p8[0x3c - 8]; int ox, oy; char p44[0x4c - 0x44]; char *kids; int nkids;
     void f48dc80(int a, unsigned b, int c) __asm__("__ZN5G5Win7f48dc80Eiji");
     unsigned f48e300(unsigned a, int b, int c, int d) __asm__("__ZN5G5Win7f48e300Ejiii");
     void f48e470(int a, unsigned b, int c) __asm__("__ZN5E2Win9win_eventEiji");
@@ -93,12 +87,12 @@ int D4Win::win_mouse_48dd30(int a, unsigned x, int y)
             int dx = x - D4OX(this);
             D4WSurf *s = pp->s;
             int v;
-            if (s->fl & 4) {
+            if (s->f14 & 4) {
                 if (dx < 0 || dy < 0 || dx >= pp->w || dy >= pp->h) v = -1;
-                else v = *(unsigned short *)(s->data + ((pp->y0 + dy) * (s->stride >> 1) + pp->x0 + dx) * 2);
+                else v = *(unsigned short *)(s->f00 + ((pp->y0 + dy) * (s->f0c >> 1) + pp->x0 + dx) * 2);
             } else {
                 if (dx < 0 || dy < 0 || dx >= pp->w || dy >= pp->h) v = -1;
-                else v = *(unsigned char *)(s->data + (pp->y0 + dy) * s->stride + pp->x0 + dx);
+                else v = *(unsigned char *)(s->f00 + (pp->y0 + dy) * s->f0c + pp->x0 + dx);
             }
             if (v > 0) return 1;
         }

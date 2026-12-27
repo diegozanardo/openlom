@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_t49cd50.h"
 struct Q {
     void a(int *, int *, int *, int *) __asm__("__ZN4Self18army_helper_5284c0EPiS0_S0_S0_");

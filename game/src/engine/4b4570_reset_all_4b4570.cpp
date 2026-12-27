@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 extern char g_5aa64c[];
 extern char g_5ae958[];
 void __fastcall reset_all_4b4570(G7Rt *t)

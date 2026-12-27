@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 #include "../../include/lom/types/c_T49dbe0.h"
 #include "../../include/lom/types/c_T4b0990.h"
 #include "../../include/lom/types/c_Self42dc60.h"

@@ -1,0 +1,23 @@
+struct __attribute__((aligned(8))) G7Mp {
+    char f0; char  p1[3];
+    char lom_gap_0[4]; int f4; int  f8; int  fc; int  f10; int  f14; char lom_gap_1[4]; int  f18;
+    G7Mm1 m1;
+    int f48; char lom_gap_2[4]; int  f4c; char lom_gap_3[4]; int  f50; char lom_gap_4[4]; int  f54; char lom_gap_5[4]; int  f58; char lom_gap_6[4]; int  f5c; char lom_gap_7[4]; int  f60; char lom_gap_8[4]; int  f64; char lom_gap_9[4]; int  f68; int  f6c; int  f70;
+    char lom_gap_10[4]; char p74[0xa8 - 0x74];
+    char lom_gap_11[4]; void *fa8; int *fac;
+    char pb0[0xb8 - 0xb0];
+    int fb8; int  fbc;
+    char pc0[0xd8 - 0xc0];
+    char lom_gap_14[8]; G7Mm2 m2;
+    G7UiM u1;
+    G7UiM u2;
+    int f274;
+    G7Mm3 m3;
+    int f2cc; char lom_gap_15[4]; int  f2d0; char lom_gap_16[4]; int  f2d4; char lom_gap_17[4]; int  f2d8; char lom_gap_18[4]; int  f2dc; char lom_gap_19[4]; int  f2e0; int  f2e4;
+    G7Mm4 m4;
+    G7Mp();
+    ~G7Mp();
+    void f4b13f0();
+    void f4b1460();
+    void f4a4b00(int a);
+};

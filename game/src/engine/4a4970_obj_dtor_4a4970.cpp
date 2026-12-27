@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 void __stdcall f46ba20() __asm__("__Z11pool_sub_10v");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());
 G7Mp::~G7Mp()

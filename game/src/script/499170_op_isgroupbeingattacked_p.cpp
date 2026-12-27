@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 extern char g_55c710[];
 void __cdecl isgroupbeingattacked(GameScript *vm)
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/687e86f73fb13075.h"
+#include "../../include/lom/game/interface/tips_text.h"
 #include "../../include/lom/types/res_mgr.h"
 struct E1Q {
     int x, y, w, h;

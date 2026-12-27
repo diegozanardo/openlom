@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 int G12Ob::f526d10(void *fp)
 {
     if (f539660(this, 4, 1, fp) != 1)

@@ -1,6 +1,11 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
+#ifdef __LP64__
+typedef unsigned char *G10Src;
+#else
+typedef lom_iptr G10Src;
+#endif
 #ifdef __LP64__
 struct G10Qh {
     void **cur;
@@ -18,7 +23,7 @@ struct G10Qe {
     char p[4];
     int k4;
 #endif
-    int f4f57d0(lom_iptr a, int b, int c) __asm__("__ZN5G10Ld15obj_load_4f57d0EliPv");
+    int f4f57d0(G10Src a, int b, int c) __asm__("__ZN5G10Ld15obj_load_4f57d0EliPv");
     void f4f5840() __asm__("__ZN6G10Bf210buf_4f5840Ev");
 };
 #ifdef __LP64__
@@ -27,9 +32,9 @@ struct G10Qm {
     char *base;
     G10Qh *q;
     void f4f5660(void **out) __asm__("__ZN6G10Stk14stk_pop_4f5660EPPv");
-    int next_4f55d0(lom_iptr a, int b, void **out, int c);
+    int next_4f55d0(G10Src a, int b, void **out, int c) __asm__("__ZN5G10Qm11next_4f55d0EliPPvi");
 };
-int G10Qm::next_4f55d0(lom_iptr a, int b, void **out, int c)
+int G10Qm::next_4f55d0(G10Src a, int b, void **out, int c)
 {
     void **cur = q->cur;
     void *e;

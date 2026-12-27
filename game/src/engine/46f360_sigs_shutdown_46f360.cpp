@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/02f398e8120d2871.h"
+#include "../../include/lom/game/net/sigs_api.h"
  
 void __fastcall g4ds_f4eb110(void *) __asm__("__ZN4G9Ni7f4eb110Ev");
 void __fastcall g4ds_f4eb080(void *) __asm__("__ZN4G9Ni7f4eb080Ev");

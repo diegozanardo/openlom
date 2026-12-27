@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 unsigned __cdecl fwrite_539660(const void *, int, int, int *);
 #ifdef __LP64__
 struct DefK {
@@ -93,7 +93,7 @@ unsigned Self::army_helper_524c20(int *f)
     return 0;
 }
 #else
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 unsigned __cdecl fwrite_539660(const void *, int, int, int *);
 struct N1 {
     char w(int *);

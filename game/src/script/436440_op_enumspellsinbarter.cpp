@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 #include "../../include/lom/lp64.h"
 struct B435a10 { void f435a10(GameScript *vm, int n, unsigned tag, lom_svpay p) __asm__("__ZN9G2aBarter7f435a10EP5G2aVmij9lom_svpay"); };
 void __cdecl op_enumspellsinbarter(GameScript *vm)

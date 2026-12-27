@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/687e86f73fb13075.h"
+#include "../../include/lom/game/interface/tips_text.h"
 void __stdcall tri_scale_46a150(E1Tri *tp)
 {
     volatile E1Tri *t = tp;

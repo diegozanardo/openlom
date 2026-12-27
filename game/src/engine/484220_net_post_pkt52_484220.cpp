@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5NetR { int f4b78c0() __asm__("__ZN3G8N7f4b78c0Ev"); };
 void f4b69b0(void) __asm__("__Z9g7_4b69b0v");
 struct G5GsR : GameState { int net_post_pkt52_484220(); };

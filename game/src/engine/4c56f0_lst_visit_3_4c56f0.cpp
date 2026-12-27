@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 void G9Lst::f4c56f0(G9Sc *sc, unsigned tag, int *p3, G9Vm *vm)
 {
     if (data != 0) {

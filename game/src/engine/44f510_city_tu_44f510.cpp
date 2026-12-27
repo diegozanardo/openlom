@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct T44f510 : GameState {
     void h(Entity *a, Entity *b, int c) __asm__("__lom_abi_26f332f4dd");
     void city_tu_44f510(int *p);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #ifdef __LP64__
 void *__stdcall g11_51b870(int x) __asm__("__Z11call_51b870i");
 struct D2QR {

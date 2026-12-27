@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 #include "../../include/lom/types/army_unit.h"
 struct G1BQ {
     int f4072f0(ArmyUnit *) __asm__("__ZN6G1AM7323army_nearest_loc_4072f0EP6Entity");

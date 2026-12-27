@@ -47,7 +47,7 @@ struct GameScript {
     int name_capacity;
     struct NameRec **names;
     struct AllocNode *alloc_list;
-    char unk_88[0x8c - 0x88];
+    int f88;
     int percent_comment;
     int error_code;
     ScriptValue cur_token;
@@ -74,9 +74,9 @@ struct GameScript {
     int string_bytes;
     int dict_bytes;
     int array_bytes;
-    char unk_a88[0xa90 - 0xa88];
+    int fa88; int fa8c;
     int name_bytes;
-    char unk_a94[0xa9c - 0xa94];
+    int fa94; int fa98;
     int alloc_bytes;
     char unk_aa0[4];
 
@@ -198,3 +198,13 @@ struct GameScript {
     int army_reset_41da00() __asm__("__ZN5ArmyR17army_reset_41da00Ev");
     void exec_value_pair(unsigned, lom_svpay) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
+#ifdef __LP64__
+static_assert(__builtin_offsetof(GameScript, f88) == 240, "");
+static_assert(__builtin_offsetof(GameScript, percent_comment) == 244, "");
+static_assert(__builtin_offsetof(GameScript, fa88) == 3664, "");
+static_assert(__builtin_offsetof(GameScript, fa8c) == 3668, "");
+static_assert(__builtin_offsetof(GameScript, name_bytes) == 3672, "");
+static_assert(__builtin_offsetof(GameScript, fa94) == 3676, "");
+static_assert(__builtin_offsetof(GameScript, fa98) == 3680, "");
+static_assert(__builtin_offsetof(GameScript, alloc_bytes) == 3684, "");
+#endif

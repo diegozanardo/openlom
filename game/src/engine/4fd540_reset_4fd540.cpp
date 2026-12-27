@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G10Ra { void f524230() __asm__("__Z23pool_each_523160_524230P7G12Pool"); };
 struct G10Rb { void f4af530() __asm__("__ZN7T4af53014cls9_tu_4af530Ev"); };
 struct G10Rc2 { void f4b0f10() __asm__("__ZN4G7Ar7f4b0f10Ev"); };

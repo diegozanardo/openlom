@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 inline ScriptDictEntry *find_in(GameScript *vm, ScriptDict *d, unsigned tag, int key)
 {
     int t = tag & 0xff;

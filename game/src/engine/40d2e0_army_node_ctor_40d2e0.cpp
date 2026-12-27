@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 extern int g_578148;
 struct __attribute__((aligned(8))) G1BT {
     char p00[0x40];

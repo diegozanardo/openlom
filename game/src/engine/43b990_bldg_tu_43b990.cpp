@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5fec2bdccf14dfc5.h"
+#include "../../include/lom/game/battle/army_orders_classes.h"
 extern int g_579080;
 struct Glob43c310 {
     int fn(int a, int b, int c, int d) __asm__("__ZN9Rec58bArr14bldg_tu_43c310Eiiii");

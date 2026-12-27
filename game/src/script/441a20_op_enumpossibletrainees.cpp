@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
+#include "../../include/lom/game/script/ops_g.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 extern "C" void lom_scan_441830(void *self, void *vm, int tag, lom_svpay pay);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ae3b19252f4e64ac.h"
+#include "../../include/lom/game/graphics/surfaces.h"
 struct D4Sf { unsigned char *base; int f4; char lom_gap_0[4]; int f8; char lom_gap_1[4]; int stride; };
 struct D4Mp {
     D4Sf *s;

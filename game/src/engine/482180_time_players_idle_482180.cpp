@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/types/c_G8Tn.h"
 struct G5PlB : G8Tn { };
 struct G5Gs10 : GameState { int time_players_idle_482180(); };

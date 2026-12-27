@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,12,16,20,24,28,32};
 static const int lom_cs0[] = {0,4,8,12,16,20,24};
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/uslot.h"
 struct G1AM68 : Map {

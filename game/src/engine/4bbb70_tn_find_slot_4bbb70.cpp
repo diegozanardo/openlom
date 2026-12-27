@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/68bfe9bd7899bd5c.h"
+#include "../../include/lom/game/files/save_load.h"
 extern char g_5ae974[];
 struct E2Gs4bbb70 : GameState {
     E2En *f485080(int id, int mask) __asm__("__ZN9GameState11lookup_armyEii");

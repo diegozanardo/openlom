@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/add_spell_rec.h"
 struct Elem172 : AddSpellRec {
     Elem172() __asm__("__ZN10S_5435c446C1Ev");

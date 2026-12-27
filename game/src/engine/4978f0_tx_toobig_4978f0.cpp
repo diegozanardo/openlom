@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/direct.h"
 struct RlFont47f420 { int f47f420(char *, int, int, int) __asm__("__ZN5G5Txt19ui_text_fits_47f420EPKciii"); };
 int G6Tx::f4978f0()

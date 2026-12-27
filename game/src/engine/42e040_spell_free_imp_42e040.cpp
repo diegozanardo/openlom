@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 void G1DSp::f42e040(int *pid, unsigned *pst)
 {
     G1DImpObj *o = g_5a7b50.f492850(*pid);

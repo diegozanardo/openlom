@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Self : ArmyA {
     int army_tu_41e170(int mask);
     void a(int, int) __asm__("__ZN5ArmyH14army_tu_4164e0Eii");

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/2b769eecb08d716e.h"
+#include "../../include/lom/game/net/turn_sync.h"
 #include "../../include/lom/lp64.h"
 void G8Bs::f4bf000(G8Vm *v, unsigned a, int *b)
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 #include "../../include/lom/lp64.h"
 extern int g_5d3858, g_574404, g_574408, g_57440c, g_574410;
 struct D2Z9c {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/70b49bb0680a4137.h"
+#include "../../include/lom/game/script/ops_w4c6.h"
 struct G12Rec {
     int f525190(int v);
     int f5251c0(int v);

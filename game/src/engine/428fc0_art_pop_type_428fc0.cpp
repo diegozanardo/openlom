@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/c9ccc415a056f247.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts.h"
 #include "../../include/lom/lp64.h"
 extern G1DArtReg g_5cd340;
 int __cdecl art_pop_type_428fc0(GameScript *vm, lom_iptr *out)

@@ -2,7 +2,7 @@
 static const int lom_cn0[] = {0,8,16,24,32,40,48,56,64,72,80,88,96,104,112};
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60};
-#include "../frozen/757fe46cc5cd6cf0.h"
+#include "../../include/lom/game/video/events_video.h"
 #include "../../include/lom/lp64.h"
 extern int g_5d2ed0;
 extern int g_5d2ed4;

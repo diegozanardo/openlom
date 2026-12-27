@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 int G9Ni::f4eaed0()
 {
     p2c = (G9F3)GetProcAddress(h24, "InitializeDLL");

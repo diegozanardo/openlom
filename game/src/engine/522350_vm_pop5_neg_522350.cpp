@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5c851aa734463fa6.h"
+#include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/lp64.h"
 extern GameScript *g_5a7b78;
 extern ScriptValue g_5d2f40;

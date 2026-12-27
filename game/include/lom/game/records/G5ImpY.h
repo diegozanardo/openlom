@@ -1,0 +1,2 @@
+#pragma once
+struct G5ImpY { void *f4927f0(int id) __asm__("__ZN8G6ImpArr7f4927f0Ei"); char *f492790(int id) __asm__("__ZN8G6ImpArr7f492790Ei"); char *f492820(int id) __asm__("__ZN8G6ImpArr7f492820Ei"); G5ImpP *f493360(int id) __asm__("__ZN8G6ImpArr7f493360Ei"); G5ImpQ *f491c20(int id) __asm__("__ZN8G6ImpArr7f491c20Ei"); int *f492760(int id) __asm__("__ZN8G6ImpArr7f492760Ei"); G5ImpO *f493330(int id) __asm__("__ZN8G6ImpArr7f493330Ei"); };

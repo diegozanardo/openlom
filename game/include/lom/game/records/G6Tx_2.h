@@ -1,0 +1,28 @@
+struct G6Tx {
+    int x;
+    int y;
+    char *text;
+    int len;
+    int n10;
+    Font_2 *font;
+    unsigned char pad18[4];
+    unsigned char fl;
+    unsigned char pad1d[3];
+    int cur;
+    int a24;
+    int a28;
+    int a2c;
+    int a30;
+    int a34;
+    void f497770(Surf *o, int a, int b);
+    int f4978f0();
+    int f497940();
+    void f497a00();
+    void f497a20();
+    void f497ac0(int on);
+    int f497d80(int v);
+    int f497dc0();
+    int f497dd0();
+    int f497e00();
+    int f498110();
+};

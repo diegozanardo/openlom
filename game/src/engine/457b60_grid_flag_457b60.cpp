@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct E1Tg {
     void f4551f0(int a, int b, int c) __asm__("__ZN5G2rSl22spell_set_bytes_4551f0Eccc");
     void f455890(int a, int b, int c, int d, int e) __asm__("__ZN9G3AArmy5s9army_set5Eiicii");

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,20,24,28,80};
 static const int lom_cs0[] = {0,4,8,12,16};
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 extern G1CListC g_5aeed0;
 struct G1CBody40f0b0 {
     int w[19];

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e98e3db1ba9b0f7c.h"
+#include "../../include/lom/game/script/ops_w3a4.h"
 void __cdecl op_placecombatarmies(GameScript *vm)
 {
     int xx;

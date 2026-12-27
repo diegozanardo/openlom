@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/cdfbbcd1edf492c3.h"
+#include "../../include/lom/game/battle/combat_script.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 #include "../../include/lom/direct.h"
 #include "../../include/lom/lp64.h"

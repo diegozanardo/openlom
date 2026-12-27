@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 G9Sc *G9Tm::f4c5ec0(int i)
 {
     if (i >= 0 && i < cnt)

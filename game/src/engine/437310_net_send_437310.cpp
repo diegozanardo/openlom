@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/b5df001a05084232.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/net/message_buffer.h"
 int G2BNet::f437310(int a, int id, int c, unsigned d)
 {
     void *p = g_5ae974.f4f6000(id);

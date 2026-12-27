@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/e3cfa1948867cff6.h"
+#include "../../include/lom/game/units/class_grid.h"
 #include <math.h>
 #pragma intrinsic(atan2, sqrt)
 extern double g_54db70;

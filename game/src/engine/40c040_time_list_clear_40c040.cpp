@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7f6918a98394cc00.h"
+#include "../../include/lom/game/battle/combat_time.h"
 struct __attribute__((aligned(8))) G1BTab {
     int f0; char lom_gap_0[4]; int  f4;
     void f4d61b0(int *p) __asm__("__ZN9PairTable4initEPK9PairEntry");

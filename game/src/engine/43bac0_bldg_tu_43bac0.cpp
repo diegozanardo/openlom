@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/bldg_unit.h"
 struct G {
     int a(int, int, int, int) __asm__("__ZN9Rec58bArr14bldg_tu_43c310Eiiii");

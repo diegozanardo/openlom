@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct Pj454200 {
     void f469ae0(float *v) __asm__("__ZN8G3DLight16light_offset_posEPf");
 };

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f84d96decfc9f3ff.h"
+#include "../../include/lom/game/map/map_engine_net.h"
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned);
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void *, const char *, const char *, unsigned);
 #include "../../include/lom/direct.h"

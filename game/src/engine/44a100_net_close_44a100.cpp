@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 int G2cNet::m44a100()
 {
     if (G2C(G2cDp3 *, 0x4a0) != 0) {

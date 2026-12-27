@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 int G12Sl::f529360(unsigned a, unsigned b, int c)
 {
     unsigned *r = ((G12C4 *)((char *)&g_5aa12c + (31288)))->f4efe80(c);

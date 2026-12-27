@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
-#include "../frozen/633a2d21cd1f046c.h"
+#include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/game/items/artifacts_spell.h"
 int G1DReg::f42e080(int n)
 {
     int r;

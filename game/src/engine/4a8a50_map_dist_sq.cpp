@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include <stdlib.h>
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 int Map::dist_sq(int a, int b)
 {
     int dx = a % lw - b % lw;

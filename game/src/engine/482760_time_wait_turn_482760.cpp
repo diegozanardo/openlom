@@ -1,8 +1,8 @@
 #include "../../include/lom/unit.h"
 #ifdef __LP64__
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #else
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #endif
 #include "../../include/lom/direct.h"
 #ifdef __LP64__

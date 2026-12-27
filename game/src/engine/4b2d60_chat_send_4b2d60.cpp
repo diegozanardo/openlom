@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/lp64.h"
 extern char g_55ce5c[];
 void __fastcall g7_4b2d60(G7Pk *p)

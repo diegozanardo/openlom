@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f8285f94b2feb32a.h"
+#include "../../include/lom/game/script/ops_w4c4.h"
 extern "C" __declspec(dllimport) void *__stdcall CreateFileA(const char *, unsigned long, unsigned long, void *, unsigned long, unsigned long, void *);
 extern "C" __declspec(dllimport) int __stdcall GetFileTime(void *, void *, void *, void *);
 extern "C" __declspec(dllimport) long __stdcall CompareFileTime(const void *, const void *);

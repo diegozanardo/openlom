@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/6b3ead00d8dc0cf4.h"
+#include "../../include/lom/game/graphics/sprite_import.h"
 #ifdef __LP64__
 static __attribute__((noinline)) unsigned char *g6cell(unsigned char *b, unsigned long i) { return (unsigned char *)&((G6Fr *)b)[i]; }
 #define G6CELLP(b, i) g6cell(b, i)

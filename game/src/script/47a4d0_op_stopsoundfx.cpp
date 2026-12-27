@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/game/script/ops_w2b.h"
 void __cdecl op_stopsoundfx(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
@@ -9,5 +9,5 @@ void __cdecl op_stopsoundfx(GameScript *vm)
         return;
     }
     g_5867a0 = id;
-    ((B478920 *)g_585408)->f478920();
+    ((B478920 *)&g_585408)->f478920();
 }

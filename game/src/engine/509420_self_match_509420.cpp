@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d54c88bf76b2bdb8.h"
+#include "../../include/lom/game/interface/views.h"
 #include "../../include/lom/direct.h"
 #include "../../include/lom/lp64.h"
 #pragma intrinsic(memset)

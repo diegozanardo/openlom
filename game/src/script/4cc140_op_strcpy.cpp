@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 extern "C" int __cdecl strlen(const char *);
 extern "C" char *__cdecl strncpy(char *, const char *, unsigned);
 #pragma intrinsic(strlen)

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 struct G5GsI : GameState { int net_player_stat_483c50(int pl); };
 int G5GsI::net_player_stat_483c50(int pl)
 {

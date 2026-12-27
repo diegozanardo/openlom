@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 extern float g_54de44, g_54de48, g_54de4c, g_54de50, g_54de54, g_54de58, g_54de5c, g_54de60;
 struct E3Ph {
     unsigned w0;

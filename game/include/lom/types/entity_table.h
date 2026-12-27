@@ -13,7 +13,7 @@ struct EntityTable {
     AuxBase *aux;                                
     char p20[4];
     char lom_gap_3[4]; int first_dynamic;                           
-    char lom_gap_4[4]; char p28[0x38 - 0x28];
+    char lom_gap_4[4];
 
     Entity *get(int id);                         
     ArmyUnit *get_army(int id) __asm__("__ZN11EntityTable3getEi");
@@ -30,7 +30,7 @@ struct EntityTable {
     void shift_all(int dx, int dy);              
     Entity *find_transient(int a, int b);        
     void drop_transients(int a);                 
-char lom_gap_5[16]; 
+
     void lst_each_4f7930() __asm__("__ZN5G10L515lst_each_4f7930Ev");
     void time_scan_481240() __asm__("__ZN6G5Scan16time_scan_481240Ev");
     void fn_4f7770() __asm__("__ZN7T4f77709fn_4f7770Ev");

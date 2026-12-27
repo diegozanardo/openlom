@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/9b3ba35c57782633.h"
+#include "../../include/lom/game/army/pooled_records.h"
 extern char g_579278[];
 int G2dRec::f44b660(void *fpa)
 {

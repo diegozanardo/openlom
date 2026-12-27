@@ -2,7 +2,7 @@
 extern "C" FILE *lom_crt_fopen(const char *, const char *);
 #define fopen lom_crt_fopen
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #include <stdio.h>
 void __fastcall script_trace_helper(GameScript *vm)
 {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a3d8ea1f26fb7be0.h"
+#include "../../include/lom/game/script/ops_w4a_p2.h"
 void __cdecl op_locationview(GameScript *vm)
 {
     int id = ((W4a2R *)&g_5a7d90[g_5a7d8c])->f52d140();

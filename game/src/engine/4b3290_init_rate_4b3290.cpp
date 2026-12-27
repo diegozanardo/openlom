@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 G7Z1 *__fastcall g7_4b3290(G7Z1 *p)
 {
     G7Sb *s = (G7Sb *)p;

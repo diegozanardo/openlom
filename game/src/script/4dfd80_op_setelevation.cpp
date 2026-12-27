@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/621234a747fa5d1e.h"
+#include "../../include/lom/game/script/ops_h.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_setelevation(GameScript *vm)
 {

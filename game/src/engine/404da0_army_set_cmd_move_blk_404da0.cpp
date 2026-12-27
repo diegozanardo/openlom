@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/c_g9sp.h"
 int __stdcall army_set_cmd_move_blk_404da0(unsigned id, int a)
 {

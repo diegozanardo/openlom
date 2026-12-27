@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
-#include "../frozen/97bf058c1511b5b2.h"
+#include "../../include/lom/game/script/ops_w2b.h"
+#include "../../include/lom/game/script/ops_w4c4_b.h"
 #include "../../include/lom/lp64.h"
 #define W4C4F(p, off) (*(int *)((char *)(p) + (off)))
 void W4c4Rp::repoBody()

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/026bfba38fc4574c.h"
+#include "../../include/lom/game/script/ops_w4c5.h"
 void __cdecl op_getaveunithealth(GameScript *vm)
 {
     float jf;

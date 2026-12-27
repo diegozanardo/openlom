@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern int g_583574;
 struct G5PkJ { unsigned *f48c2b0() __asm__("__ZN5G5PkF18pkt_payload_48c2b0Ev"); unsigned net_ready_48c960(); };
 unsigned G5PkJ::net_ready_48c960()

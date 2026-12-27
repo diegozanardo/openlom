@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/82f11111a06aa9f0.h"
+#include "../../include/lom/game/script/ops_w4b2.h"
 void __cdecl can_flank_attack_q(GameScript *vm)
 {
     int cnt, tot;

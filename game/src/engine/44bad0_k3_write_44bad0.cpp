@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68};
-#include "../frozen/9b3ba35c57782633.h"
+#include "../../include/lom/game/army/pooled_records.h"
 int G2dK3::f44bad0(void *fp)
 {
     f44b610(fp);

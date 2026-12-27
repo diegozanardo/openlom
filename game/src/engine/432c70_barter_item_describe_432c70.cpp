@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/81a8a4086fb77763.h"
+#include "../../include/lom/game/interface/barter.h"
 void G2aBItem::f432c70(int *ty, int *b, int *c, int *d)
 {
     *ty = t;

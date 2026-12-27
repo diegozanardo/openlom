@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/59626d7c3427855b.h"
+#include "../../include/lom/game/army/turn_lists.h"
 #include "../../include/lom/lp64.h"
 extern GameScript *g_5a7b78;
 extern int g_5a7cf4, g_5a7cf8;

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/d5989541aa498cc9.h"
+#include "../../include/lom/game/script/ops_h_c.h"
 void __cdecl op_enableallspells(GameScript *vm)
 {
     for (int i = 0; i < g_5aee70; i++) {

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a1141f2a52632967.h"
+#include "../../include/lom/game/script/ops_w3a2.h"
 void __cdecl op_playsoundfx(GameScript *vm)
 {
     g_5867a0 = -1;
@@ -10,5 +10,5 @@ void __cdecl op_playsoundfx(GameScript *vm)
         return;
     }
     g_5867a8 = g_586774;
-    ((B478c00 *)g_585408)->f478c00(g_5867a4);
+    ((B478c00 *)&g_585408)->f478c00(g_5867a4);
 }

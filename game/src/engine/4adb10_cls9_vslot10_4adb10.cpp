@@ -18,7 +18,7 @@
 #define LOM_BIND_18 __asm__("__ZN7Holder67vslot19Ev")
 #include "../../include/lom/unit.h"
 #include "../../include/lom/lp64.h"
-#include "../frozen/36e180bb0b6bfc5b.h"
+#include "../../include/lom/game/units/unit_classes.h"
 struct T4adb10 : Entity {
     void m(int);
 };

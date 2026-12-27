@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/a080a71934b7e9df.h"
+#include "../../include/lom/game/script/ops_w4a_p3.h"
 void __cdecl op_barterattack(GameScript *vm)
 {
     int id = ((volatile Rec400 *)g_5a7d90)[g_5a7d8c].f0;

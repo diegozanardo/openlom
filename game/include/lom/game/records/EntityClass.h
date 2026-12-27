@@ -1,0 +1,4 @@
+enum EntityClass {
+    CLS_ARMY = 0, CLS_TSPRITE = 1, CLS_BUILDING = 2, CLS_CITY = 3, CLS_SPELL = 4,
+    CLS_TRANSIENT = 7, CLS_PATHMARK = 8, CLS_MISSILE = 9
+};

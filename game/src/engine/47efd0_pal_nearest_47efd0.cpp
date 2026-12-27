@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct D1Px {
     int f511630(unsigned char *a, unsigned char *b) __asm__("__lom_abi_42de08f99b");
     int f474ee0(int r, int g, int b) __asm__("__ZN7G4CPix27f474ee0Eiii");

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 extern "C" int abs(int);
 #pragma intrinsic(abs)
 int G9Tm::f4c5f90(int p1, int p2, int p3, int p4)

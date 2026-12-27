@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
+#include "../../include/lom/game/script/ops_g.h"
 void __cdecl op_getcitydata(GameScript *vm)
 {LOM_UNSHIFTED("src/vm/450bb0_op_getcitydata.cpp: view parted flow: V:__Z14op_getcitydataP10GameScript:e~2:58003@src/vm/450bb0_op_getcitydata.cpp + 0x0 as A:__Z7f4505a0P6EntityiiP10GameScript:0");
     int v1, v2, v3;

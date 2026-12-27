@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/69a87054a361fd60.h"
+#include "../../include/lom/game/script/ops_w4a_p1.h"
 void __cdecl op_nextarmymps(GameScript *vm)
 {
     ((W4a1Rec *)&g_5a7d90[g_5a7d8c])->f52c9f0();

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8812f78e0e9e5d97.h"
+#include "../../include/lom/game/interface/ui_sound.h"
 struct D1Snd : G4CSndObj {
     int snd_alloc_c_478a70(int id);
     void f479050(int *dst, G4CSn **pp) __asm__("__ZN4G4CS7f479050EPiPP6G4CRel");

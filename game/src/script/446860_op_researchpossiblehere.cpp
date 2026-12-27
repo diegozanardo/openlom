@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/7ab137ff7f3844e0.h"
+#include "../../include/lom/game/script/ops_w4b1.h"
 #include "../../include/lom/engplayer.h"
 #include "../../include/lom/nfield.h"
 void __cdecl researchpossiblehere_q(GameScript *vm)

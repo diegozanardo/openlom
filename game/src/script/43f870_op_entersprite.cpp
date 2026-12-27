@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/db7689b86a6d51f6.h"
+#include "../../include/lom/game/script/ops_g.h"
 #include "../../include/lom/direct.h"
 void __cdecl op_entersprite(GameScript *vm)
 {LOM_UNSHIFTED("src/vm/43f870_op_entersprite.cpp: view parted flow: V:__Z14op_enterspriteP10GameScript:c:61684@src/vm/43f870_op_entersprite.cpp + 0x0 as A:__ZN4Self16bldg_link_43d490EP6Entity:t"); LOM_UNSHIFTED("src/vm/43f870_op_entersprite.cpp: view parted flow: V:__Z14op_enterspriteP10GameScript:d:61720@src/vm/43f870_op_entersprite.cpp + 0x0 as A:__ZN4Self16bldg_link_43d490EP6Entity:t"); LOM_UNSHIFTED("src/vm/43f870_op_entersprite.cpp: view parted flow: V:__Z14op_enterspriteP10GameScript:e:61756@src/vm/43f870_op_entersprite.cpp + 0x0 as A:__ZN4Self16bldg_link_43d490EP6Entity:t");

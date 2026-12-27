@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 extern "C" char *lom_sx_token_text(void *sx, unsigned a, long b, int c);

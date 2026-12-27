@@ -1,6 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
 struct G1APathQ {
     void f407480(const void *src, int n) __asm__("__ZN7G1APath20army_path_set_407480EPKvi");
     int f407500(int *out) __asm__("__ZN8G1APath724army_path_current_407500EPi");

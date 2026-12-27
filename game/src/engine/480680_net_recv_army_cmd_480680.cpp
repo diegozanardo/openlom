@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 int G5Gs::f480680(int *p)
 {
     G5ArmyM *e = (G5ArmyM *)lookup_army(p[0], 0x2f);

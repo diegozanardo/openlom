@@ -1,5 +1,7 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/be5cc56b301858bb.h"
+#include "../../include/lom/game/battle/army_orders.h"
+#include "../../include/lom/types/army_unit.h"
+
 struct G1AQ {
     void f4193e0(int) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
     void f41efa0(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
@@ -11,11 +13,11 @@ int __stdcall army_attack_gate_4019f0(Entity *a, Entity *b, int dir)
         return 0;
     }
     if ((b->flags & 0x10) != 0) {
-        if (PF(b, int, 2192) < PF(b, int, 2196)) {
-            int d = (PF(a, int, 136) - PF(b, int, 136)) & 7;
+        if (b->army().f53c < b->army().f540) {
+            int d = (PF(a, int, 136) - b->army().facing()) & 7;
             if (d > 4)
                 d = 8 - d;
-            if (d >= 2 && PF(b, int, 2192) + 1 < PF(b, int, 2196)) {
+            if (d >= 2 && b->army().f53c + 1 < b->army().f540) {
                 ((G1AQ *)a)->f41efa0(2);
                 return 0;
             }

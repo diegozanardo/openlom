@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 extern "C" void __stdcall e3_free(void *, const char *, int, int) __asm__("_lom_storm_SMemFree");
 extern int g_583648, g_583650;
 struct E3A4a2b80_4a2ba0z { char b[4]; E3A4a2b80_4a2ba0z() __asm__("__ZN4G7SlC1Ev"); ~E3A4a2b80_4a2ba0z() __asm__("__lom_thisret___ZN4G7Sl7f4a2ba0Ev"); };

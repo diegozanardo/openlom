@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern unsigned char g_5ae91e;
 extern int g_579438, g_57943c, g_579440, g_579444, g_579448, g_57944c;
 #define SET6(a, b, c, d, e, f) \

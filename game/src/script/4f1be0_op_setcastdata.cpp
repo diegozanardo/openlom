@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/bba6d348506b66a5.h"
+#include "../../include/lom/game/script/ops_w2c.h"
 #include "../../include/lom/lp64.h"
 struct B4f1b50 { void f4f1b50(GameScript *, int) __asm__("__ZN5G10Fz13cr_pop_4f1b50EPvi"); };
 void __cdecl op_setcastdata(GameScript *vm)

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 extern int g_5af150;
 extern unsigned g_583570;
 struct G5ResW { int f48a400() __asm__("__ZN6G5GsAW15net_role_48a400Ev"); };

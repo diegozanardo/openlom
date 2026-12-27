@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/5fec2bdccf14dfc5.h"
+#include "../../include/lom/game/battle/army_orders_classes.h"
 extern int g_5d2d60;
 extern "C" void lom_sdtor_Cls50(void *, unsigned) __asm__("__ZN7T51139019tsprite_dtor_511390Ej");
 void Cls50::scalar_dtor_slot(unsigned lom_fl) { lom_sdtor_Cls50(this, lom_fl); }

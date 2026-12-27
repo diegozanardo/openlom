@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)

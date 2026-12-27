@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 struct E3Ar { void f503040(int) __asm__("__ZN4D1Us8ui_stateEi"); };
 struct E3Pq {
     char p[0x50];

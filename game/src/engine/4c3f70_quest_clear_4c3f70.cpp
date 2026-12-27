@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/54b2335ab573336e.h"
+#include "../../include/lom/game/core/late_classes.h"
 void J2Ar::f4c3f70()
 {
     int i = 0;

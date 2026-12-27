@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/direct.h"
 extern char g_5cd358[];
 struct G5XferN { void f4b9610(char *s) __asm__("__ZN4D4Xf21net_xfer_chunk_4b9610El"); };

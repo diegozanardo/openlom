@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 int G7Zz::f4b1260(int *p, int x, int y)
 {
     G7AE *e = (G7AE *)((G7Cmb *)&g_state)->f485080(p[0], 0x2f);

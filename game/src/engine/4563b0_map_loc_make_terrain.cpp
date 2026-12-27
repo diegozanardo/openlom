@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 struct G3GSlots {
     int f455640(int) __asm__("__ZN9G3ASlots510slots5_getEi");
 };

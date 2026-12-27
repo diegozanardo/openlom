@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/502a4c0b4f73abd7.h"
+#include "../../include/lom/game/net/session.h"
 int G2cNet::m44a7f0()
 {
     (*(int *)((LOM_UNSHIFTED("src/eng/44a7f0_net_enum_providers_44a7f0.cpp:4: +: object of unknown layout"), (char *)this + (0x2c8)))) = 0;

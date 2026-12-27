@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 int __cdecl g11_509260(const void *a, const void *b) __asm__("__Z10cmp_509260P5G11CmS0_");
 struct G11Ix {

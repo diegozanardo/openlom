@@ -1,10 +1,18 @@
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,76,80};
 static const int lom_cs0[] = {0,4,8};
-#include "../frozen/8fd097f790eb3f26.h"
+#include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/types/sound_manager.h"
+#ifdef __LP64__
+extern int g_lom_bolt_xstep;
+extern int g_lom_bolt_ystep;
+#endif
 void G7El::f4a35c0()
 {
+#ifdef __LP64__
+    g_lom_bolt_xstep = 0;
+    g_lom_bolt_ystep = 0;
+#endif
     G7Ey *a = (G7Ey *)g_state.find(w4, 0);
     G7Ey *b = (G7Ey *)g_state.find(wc, 0);
     if (a == 0 || b == 0 || a->q2c == 0)

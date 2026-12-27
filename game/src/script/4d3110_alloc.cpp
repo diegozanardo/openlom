@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/ee6004b20e4d9362.h"
+#include "../../include/lom/game/script/machine.h"
 void *GameScript::alloc(int bytes)
 {
     AllocNode *n = (AllocNode *)script_dbg_alloc((int)sizeof(AllocNode), script_dbg_file, 0x3ef, 0);

@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/14ba969ad97f47b8.h"
+#include "../../include/lom/game/core/pools.h"
 int G12Sl::f527330(G12Army *a, int idx, int uid)
 {
     G12UD *ud;

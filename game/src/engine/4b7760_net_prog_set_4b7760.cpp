@@ -1,7 +1,7 @@
 #define LOM_BIND_19 __asm__("__ZN6G5ProgC1Ev")
 #include "../../include/lom/unit.h"
-#include "../frozen/68bfe9bd7899bd5c.h"
-#include "../frozen/d70cf940fc75ecbf.h"
+#include "../../include/lom/game/files/save_load.h"
+#include "../../include/lom/game/net/turn_sync_single.h"
 struct E2Gs4b7760 {
     char p0[8];
     E2Prog *prog;

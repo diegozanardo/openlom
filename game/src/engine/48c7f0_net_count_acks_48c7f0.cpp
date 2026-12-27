@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 #ifdef __LP64__
 extern char g_5cd2c4[];
 struct G5Q5 { int f5262b0() __asm__("__ZN6G12Set7f5262b0Ev"); int f4c4d00() __asm__("__ZN6G9Ring7f4c4d00Ev"); lom_iptr f4c4cb0(int *c) __asm__("__ZN6G9Ring7f4c4cb0EPi"); };

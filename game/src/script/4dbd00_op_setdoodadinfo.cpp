@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f8285f94b2feb32a.h"
+#include "../../include/lom/game/script/ops_w4c4.h"
 #include "../../include/lom/lp64.h"
 extern char g_5727ec[], g_5727d8[], g_572798[];
 void __cdecl op_setdoodadinfo(GameScript *vm)

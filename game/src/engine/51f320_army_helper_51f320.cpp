@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern int g_5d2ed0, g_5d2ed4, g_5d2ed8, g_5d2edc, g_5d2ee0, g_5d2ee4; extern long g_5a7b78;
 struct CS {
     int *a(int) __asm__("__ZN3Map14loc_first_armyEi");

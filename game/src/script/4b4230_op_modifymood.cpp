@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f15d1546d5a17f87.h"
+#include "../../include/lom/game/script/ops_w2b.h"
 void __cdecl op_modifymood(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
@@ -8,5 +8,5 @@ void __cdecl op_modifymood(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4b3cb0 *)g_585408)->f4b3cb0(id);
+    ((B4b3cb0 *)&g_585408)->f4b3cb0(id);
 }

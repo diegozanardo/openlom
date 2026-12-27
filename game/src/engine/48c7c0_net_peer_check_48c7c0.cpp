@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/dfa222b6b9e77691.h"
+#include "../../include/lom/game/net/net_ui.h"
 int __cdecl f48c250(int a) __asm__("__Z14is_peer_48c250i");
 #ifdef __LP64__
 int net_peer_check_48c7c0(void)

@@ -21,6 +21,7 @@ struct G1AM66 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -62,6 +63,7 @@ struct G1AM66E {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -103,6 +105,7 @@ struct G1AM68 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -144,6 +147,7 @@ struct G1AM6A {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -185,6 +189,7 @@ struct G1AM6B {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -226,6 +231,7 @@ struct G1AM6D {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -267,6 +273,7 @@ struct G1AM6E {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -308,6 +315,7 @@ struct G1AM6F {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -349,6 +357,7 @@ struct G1AM6G {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -390,6 +399,7 @@ struct G1AM6H {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -431,6 +441,7 @@ struct G1AM70 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -472,6 +483,7 @@ struct G1AM71 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -513,6 +525,7 @@ struct G1AM72 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   
@@ -554,6 +567,7 @@ struct G1AM74 {
     int wrap;   
     int *neighbours;   
     EntityTable table;   
+    char lom_table_tail[32];
     void *cells;   
     int cells_count;   
     char lom_gap_1[4]; int cw;   

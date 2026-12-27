@@ -1,0 +1,28 @@
+struct G6Sw {
+    ~G6Sw(); virtual void scalar_dtor_slot(unsigned);
+    int a4; char lom_gap_0[4]; int  a8; char lom_gap_1[4]; int  ac; char lom_gap_2[4]; int  a10;
+    char lom_gap_3[4]; int a14; char lom_gap_4[4]; int  a18;
+    G6Fr *a1c;
+    lom_iptr a20; lom_iptr a24; int a28;
+    char lom_gap_5[4]; unsigned char a2c;
+    char p2d[3];
+    G6Sk sk;
+    G6Sw();
+    G6Sw(G6Ho *h);
+    void f49c830();
+    int f49c9d0(G6Ho *h);
+    void f49ca00();
+    void f49cac0();
+    int f49da80(int v);
+    void f49cc80(int *o);
+    void f49cc10(int *o, int dx, int dy);
+    int f49cb20(int *ox, int *oy, int key, int idx);
+    int f49d980();
+    int f49dcf0(int a, int b);
+    int f49d8f0();
+    G6Dds *f49d360();
+    int f49d510(G6Pl *dst, int a, int b, int c, int d);
+    int f49d9a0();
+    int f49dc60(int x, int y);
+    int f49dcc0(int v);
+};

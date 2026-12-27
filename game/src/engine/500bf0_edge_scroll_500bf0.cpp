@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/f00cf1cb2ca80014.h"
+#include "../../include/lom/game/files/file_windows.h"
 extern int g_573404;
 struct E3Ap {
     void f472740(int) __asm__("__ZN5G4CUi7f472740Ej");

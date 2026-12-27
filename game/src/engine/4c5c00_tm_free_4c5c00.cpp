@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/a01f9f7cbc91b602.h"
+#include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/direct.h"
 void __stdcall f4c5210() __asm__("__ZN4G9Ob7f4c5210Ev");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());

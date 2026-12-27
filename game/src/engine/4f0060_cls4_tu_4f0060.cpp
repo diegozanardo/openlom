@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 extern char g_4efd60[] __asm__("__Z14cls4_count_decv");
 void __stdcall vec_dtor(void *p, int size, int count, void *d);
 void __stdcall dbg_free(void *p, const char *file, int line, int z) __asm__("_lom_storm_SMemFree");

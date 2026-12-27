@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/69a87054a361fd60.h"
+#include "../../include/lom/game/script/ops_w4a_p1.h"
 void __cdecl op_orthographic(GameScript *vm)
 {
     ((W4a1B5876 *)g_5876d0)->f469f70();

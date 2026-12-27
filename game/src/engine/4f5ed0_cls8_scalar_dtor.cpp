@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-#include "../frozen/1a35c0926dc00392.h"
+#include "../../include/lom/game/core/engine.h"
 void __stdcall f4ba1a0() __asm__("__ZN2C8D1Ev");
 void __stdcall vec4f5ed0(void *, int, int, void (__stdcall *)());
 struct T4f5ed0 {

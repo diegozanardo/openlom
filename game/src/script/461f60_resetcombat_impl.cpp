@@ -2,7 +2,7 @@ extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
 static const int lom_cv0[] = {0,12,16,20,24,28,32};
 static const int lom_cs0[] = {0,4,8,12,16,20,24};
-#include "../frozen/84b531e12fd6693d.h"
+#include "../../include/lom/game/script/ops_w4c2.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
 extern char g_5a7990[];
