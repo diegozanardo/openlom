@@ -6,7 +6,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 void G4CSndObj::f479640()
 {
     if (lom_cld(8, &(f13b4)) != 0 && f0fc0 != 0) {
-        for (int v = f1368; -2000 < v; v -= 0x14) {
+        for (int v = f1368; -2000 < v; v -= 0xa0) /* 0.3 s: the game stands still meanwhile */ {
             unsigned t = GetTickCount();
             unsigned e = t + 0x19;
             while (t < e)
