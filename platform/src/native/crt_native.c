@@ -392,6 +392,7 @@ void lom_crt_terminate(void) { abort(); }
 void lom_crt_exit(int code)
 {
     lom_core_shutdown();
+    fflush(stderr);
     _exit(code);
 }
 
@@ -406,7 +407,8 @@ FILE *lom_crt_fopen(const char *path, const char *mode)
     size_t k = 0;
     if (!mode) return NULL;
     for (; *mode && k + 1 < sizeof m; mode++)
-        if (*mode != 't' && *mode != 'c' && *mode != 'n') m[k++] = *mode;
+        /* scripts pass "abw": the first letter decides, and the Windows runtime refuses a second one */
+        if (*mode != 't' && *mode != 'c' && *mode != 'n' && !(k && strchr("rwa", *mode))) m[k++] = *mode;
     m[k] = 0;
     if (lom_name_invalid(path)) {
         errno = m[0] == 'r' && !strchr(m, '+') ? ENOENT : EINVAL;
