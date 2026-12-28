@@ -915,6 +915,7 @@ void lom_pump(void)
             pump_emit((lom_tape_input_ev){LOM_EV_FOCUS, 1, 0, 0, 0, 0});
             break;
         case SDL_EVENT_WINDOW_FOCUS_LOST:
+            if (SDL_getenv("LOM_DRIVE_FIFO")) break; /* the driven game goes on behind other windows */
             pump_emit((lom_tape_input_ev){LOM_EV_FOCUS, 0, 0, 0, 0, 0});
             break;
         case SDL_EVENT_WINDOW_EXPOSED:
