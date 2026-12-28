@@ -20,6 +20,8 @@ int G4CFnt::f47ee90(char *str, int lim)
                 do {
                     if (str[j] == ' ')
                         return j;
+                    if (str[j] == '-' && j + 1 < i)
+                        return j + 1;
                     j = j - 1;
                 } while (q <= j);
                 return r;
