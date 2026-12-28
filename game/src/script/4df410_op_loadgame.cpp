@@ -2,6 +2,7 @@
 #include "../../include/lom/game/script/ops_w3a2.h"
 #include "../../include/lom/lp64.h"
 #include "lom_enhanced_game.h"
+extern "C" int lom_save_whole(const char *path);
 void __cdecl op_loadgame(GameScript *vm)
 {
     lom_trade_offer_forget();
@@ -16,7 +17,7 @@ void __cdecl op_loadgame(GameScript *vm)
         s = 0;
     }
     if (s) {
-        if (((B483120 *)g_5aa12c)->f483120(s)) {
+        if (lom_save_whole(LOM_I2P(const char *, s)) && ((B483120 *)g_5aa12c)->f483120(s)) {
             VM_PUSH_LOCALVAL(vm, 1, -1);
         } else {
             VM_PUSH_LOCALVAL(vm, 1, 0);

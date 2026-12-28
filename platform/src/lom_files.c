@@ -799,6 +799,19 @@ static const char *find(const char *d, size_t n, const char *tag, size_t len)
     return NULL;
 }
 
+/* A file cut short crashes the loader half way: every section must be there before the game in progress is touched. */
+int lom_save_whole(const char *path)
+{
+    static const char *const tags[] = {"LS_VER_", "LS_MULT", "LS_PLR_", "LS_REGN", "LS_ALRM"};
+    char rp[PATH_MAX_LOM];
+    size_t n;
+    char *d = prepare(path, rp, sizeof rp) ? NULL : SDL_LoadFile(rp, &n);
+    const char *at = d;
+    for (size_t i = 0; at && i < SDL_arraysize(tags); i++) at = find(at, n - (size_t)(at - d), tags[i], 7);
+    SDL_free(d);
+    return at != NULL;
+}
+
 int lom_save_info(const char *path, int *leader, int *turn, char *date, size_t size)
 {
     enum { HEADER = 0xa4 + 4 };
