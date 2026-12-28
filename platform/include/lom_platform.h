@@ -426,6 +426,7 @@ void lom_file_close(lom_file *f);
 int lom_file_stat(const char *path, lom_fileinfo *out);
 int lom_file_mtime(const char *path, int64_t *unix_seconds);
 int lom_file_order(const char *a, const char *b, int *order);
+int lom_save_info(const char *path, int *leader, int *turn, char *date, size_t size);
 int lom_utf8_to_ansi(const char *utf8, char *out, size_t n);
 int lom_ansi_to_utf8(const char *ansi, char *out, size_t n);
 int lom_name_invalid(const char *path);

@@ -568,6 +568,36 @@ int lom_file_order(const char *a, const char *b, int *order)
     return LOM_OK;
 }
 
+static const char *find(const char *d, size_t n, const char *tag, size_t len)
+{
+    for (size_t i = 0; i + len <= n; i++)
+        if (d[i] == tag[0] && !SDL_memcmp(d + i, tag, len)) return d + i;
+    return NULL;
+}
+
+int lom_save_info(const char *path, int *leader, int *turn, char *date, size_t size)
+{
+    enum { HEADER = 0xa4 + 4 };
+    char rp[PATH_MAX_LOM];
+    SDL_PathInfo pi;
+    SDL_DateTime t;
+    size_t n;
+    int e = prepare(path, rp, sizeof rp);
+    if (e) return e;
+    char *d = stat_raw(rp, &pi) ? SDL_LoadFile(rp, &n) : NULL;
+    if (!d) return LOM_E_NOENT;
+    const char *m = find(d, n, "LS_MULT", 8), *g = find(d, n, "LS_GAME", 8);
+    e = LOM_E_NOENT;
+    if (m && g && m + 8 + HEADER + 4 <= d + n && g + 12 <= d + n && SDL_TimeToDateTime(pi.modify_time, &t, true)) {
+        SDL_memcpy(leader, m + 8 + HEADER, 4);
+        SDL_memcpy(turn, g + 8, 4);
+        SDL_snprintf(date, size, "%02d/%02d %02d:%02d", t.day, t.month, t.hour, t.minute);
+        e = LOM_OK;
+    }
+    SDL_free(d);
+    return e;
+}
+
 struct lom_file {
     SDL_IOStream *io;
     char path[PATH_MAX_LOM];

@@ -4883,6 +4883,7 @@ add_executable(lomse
   src/script/4d89d0_op_setmultichatcallbackproc.cpp
   src/script/4d8a40_op_setmultioptionscallbackproc.cpp
   src/script/4d8ab0_op_chronocmp.cpp
+  src/script/lom_op_saveinfo.cpp
   src/script/4d8d70_op_getmouseloc.cpp
   src/script/4d8e20_op_testarmyimp.cpp
   src/script/4d8fb0_op_linetest.cpp
@@ -10400,6 +10401,7 @@ set_source_files_properties(
   src/script/4d89d0_op_setmultichatcallbackproc.cpp
   src/script/4d8a40_op_setmultioptionscallbackproc.cpp
   src/script/4d8ab0_op_chronocmp.cpp
+  src/script/lom_op_saveinfo.cpp
   src/script/4d8d70_op_getmouseloc.cpp
   src/script/4d8e20_op_testarmyimp.cpp
   src/script/4d8fb0_op_linetest.cpp
