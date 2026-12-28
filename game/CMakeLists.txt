@@ -5530,6 +5530,7 @@ add_executable(lomse
   ../platform/src/lom_sdl3.c
   ../platform/src/lom_hud.c
   ../platform/src/lom_ui_scale.c
+  ../platform/src/lom_tr.c
   ../platform/src/lom_ui_panel.c
   ../platform/src/lom_fog.c
   ../platform/src/lom_text.c
@@ -11075,6 +11076,7 @@ set_source_files_properties(
   ../platform/src/lom_sdl3.c
   ../platform/src/lom_hud.c
   ../platform/src/lom_ui_scale.c
+  ../platform/src/lom_tr.c
   ../platform/src/lom_ui_panel.c
   ../platform/src/lom_fog.c
   ../platform/src/lom_text.c

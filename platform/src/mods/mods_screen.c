@@ -1,6 +1,7 @@
 #include "lom_enhanced.h"
 #include "lom_mods.h"
 #include "lom_storm.h"
+#include "lom_tr.h"
 #include "mods.h"
 #include "mods_shop.h"
 #include <SDL3/SDL.h>
@@ -71,6 +72,7 @@ static void say_cut(const char *s, size_t width, int more)
 {
     char t[1024];
     clean(t, sizeof t, s);
+    snprintf(t, sizeof t, "%s", lom_tr(t));
     if (width > LINE) width = LINE;
     if (strlen(t) > width || more) {
         size_t n = strlen(t);
@@ -96,6 +98,7 @@ static void say_line(const char *text, int second)
 {
     char t[1024], first[LINE + 1];
     clean(t, sizeof t, text);
+    snprintf(t, sizeof t, "%s", lom_tr(t));
     size_t end = line_end(t);
     snprintf(first, sizeof first, "%.*s", (int)end, t);
     if (!second) {

@@ -2,6 +2,7 @@
 #include "lom_enhanced_game.h"
 #include "lom_platform.h"
 #include "lom_storm.h"
+#include "lom_tr.h"
 #include "mods.h"
 #include "mods_sha256.h"
 #include <SDL3/SDL.h>
@@ -591,6 +592,14 @@ static int grow(lom_storm_layer *out, const char *p, size_t n)
     return 1;
 }
 
+static void grow_script(lom_storm_layer *out, const char *script, size_t len)
+{
+    size_t n = 0;
+    char *text = lom_tr_script(script, len, &n);
+    grow(out, text ? text : script, text ? n : len);
+    free(text);
+}
+
 static uint8_t *load_copy(const char *path, size_t *len)
 {
     void *data = SDL_LoadFile(path, len);
@@ -678,17 +687,25 @@ static void layer(const char *archive, const char *member, lom_storm_layer *out)
     }
     size_t fix_len = 0;
     const char *fix = lom_enhanced_append(archive, member, &fix_len);
-    if (fix) grow(out, fix, fix_len);
+    if (fix) grow_script(out, fix, fix_len);
 #ifdef LOM_TEST_HOOKS
     const char *at = getenv("LOM_MODS_PROBE_AT");
     if (at && g_probe_len && !strcmp(slash + 1, at) && grow(out, "\r\n", 2)) grow(out, g_probe, g_probe_len);
 #endif
-    if (g_menu && !strcmp(key, "gs.mpq/gs\\dlg\\sysdlg.gs")) out->closing = lom_mods_game_script(&out->closing_len);
+    if (g_menu && !strcmp(key, "gs.mpq/gs\\dlg\\sysdlg.gs")) {
+        static char *game;
+        size_t len = 0;
+        const char *script = lom_mods_game_script(&len);
+        free(game);
+        game = lom_tr_script(script, len, &out->closing_len);
+        out->closing = game ? game : script;
+        if (!game) out->closing_len = len;
+    }
     if (!is_menu_script(key)) return;
     if (g_menu) {
         size_t len = 0;
         const char *script = lom_mods_menu_script(&len);
-        grow(out, script, len);
+        grow_script(out, script, len);
     }
     if (g_probe_len && !getenv("LOM_MODS_PROBE_AT") && grow(out, "\r\n", 2)) grow(out, g_probe, g_probe_len);
 }
