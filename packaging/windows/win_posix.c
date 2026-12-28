@@ -1,3 +1,4 @@
+#include <SDL3/SDL_stdinc.h>
 #include <windows.h>
 #include <io.h>
 #include <stdio.h>
@@ -141,17 +142,20 @@ static void open_log(void)
     wcscat(dir, L"\\lomse");
     CreateDirectoryW(dir, 0);
     wcscat(dir, L"\\lomse.log");
-    if (_wfreopen(dir, L"w", stderr))
-        setvbuf(stderr, 0, _IONBF, 0);
-    if (_wfreopen(dir, L"a", stdout))
-        setvbuf(stdout, 0, _IONBF, 0);
+    _wfreopen(dir, L"w", stderr);
+    _wfreopen(dir, L"a", stdout);
 }
 
 __attribute__((constructor)) static void lom_install_crash_handler(void)
 {
     ULONG reserve = 1 << 16;
+    /* SDL3.dll links msvcrt and the game ucrt; blocks cross over (operator new freed by SDL_free), so both must share one heap */
+    SDL_SetMemoryFunctions(malloc, calloc, realloc, free);
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     open_log();
+    /* unbuffered, the runtime issues one WriteFile per character and stalls the game; exit and report() flush */
+    setvbuf(stderr, 0, _IOFBF, 1 << 16);
+    setvbuf(stdout, 0, _IOFBF, 1 << 16);
     SetThreadStackGuarantee(&reserve);
     SetUnhandledExceptionFilter(on_exception);
     signal(SIGABRT, on_abort);
