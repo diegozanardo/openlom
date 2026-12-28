@@ -11,10 +11,10 @@ enum { W = LOM_SCREEN_W, H = LOM_SCREEN_H, MAX_UI = LOM_UI_MAX, KEY = 0xf81d };
 
 static struct {
     SDL_SpinLock lock;
-    int n, full, panel;
+    int n, full, panel, label;
     lom_ui_rect src[MAX_UI];
     float dst[MAX_UI][4];
-} U = {.full = -1, .panel = -1};
+} U = {.full = -1, .panel = -1, .label = -1};
 
 static uint8_t mask[H][W], shown[H][W]; /* opacity of the dialogs, 0 to 255 */
 static uint16_t map[H][W], first[H][W], colour[H][W], keyed[H][W], big[H * 2][W * 2];
@@ -85,6 +85,10 @@ void lom_ui_edge(int *x, int *y)
     *y = M.y;
 }
 
+static lom_ui_rect tip = {0, 0, -1, -1};
+
+void lom_ui_tip(const lom_ui_rect *r) { tip = r ? clip(*r) : (lom_ui_rect){0, 0, -1, -1}; }
+
 void lom_ui_set(const lom_ui_rect *r, int n)
 {
     lom_ui_rect src[MAX_UI];
@@ -122,9 +126,23 @@ void lom_ui_set(const lom_ui_rect *r, int n)
         dst[k][3] = (float)(q.b - q.t + 1) * SCALE;
         k++;
     }
+    if (panel < 0 || panel + LOM_PANEL_PARTS > k) panel = -1;
+    /* The panel of a battle is low: a label stands above it, where the map is not shown. */
+    int label = -1;
+    if (panel >= 0 && k < MAX_UI && tip.t < src[panel].t && tip.b >= src[panel].t - 40 && tip.l <= tip.r) {
+        label = k;
+        src[k] = (lom_ui_rect){tip.l, tip.t, tip.r, SDL_min(tip.b, src[panel].t - 1)};
+        float shift = panel_shift(src + panel, (float)(tip.l + tip.r + 1) / 2, (float)src[panel].t);
+        dst[k][0] = W / 2.0f + ((float)tip.l - W / 2.0f) * SCALE + shift;
+        dst[k][1] = H + ((float)tip.t - H) * SCALE;
+        dst[k][2] = (float)(tip.r - tip.l + 1) * SCALE;
+        dst[k][3] = (float)(src[k].b - tip.t + 1) * SCALE;
+        k++;
+    }
     SDL_LockSpinlock(&U.lock);
     U.n = k;
-    U.panel = panel >= 0 && panel + LOM_PANEL_PARTS <= k ? panel : -1;
+    U.panel = panel;
+    U.label = label;
     SDL_memcpy(U.src, src, sizeof src[0] * (size_t)k);
     SDL_memcpy(U.dst, dst, sizeof dst[0] * (size_t)k);
     SDL_UnlockSpinlock(&U.lock);
@@ -272,6 +290,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
 {
     int n = out->n = get(out->src, out->dst, MAX_UI);
     out->panel = U.panel;
+    int label = U.label;
     out->panel_y0 = LOM_PANEL_H;
     out->panel_y1 = -1;
     const lom_ui_rect *src = out->src;
@@ -293,7 +312,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
                 uint8_t o = mask[y][x];
                 uint16_t p = o == 255 && frame[at] != map[y][x] ? frame[at] : o ? colour[y][x] : 0;
                 /* Above the stone of the panel there can be the label of a control. The map is never shown from here. */
-                if (!o && out->panel >= 0 && i >= out->panel && i < out->panel + LOM_PANEL_PARTS && frame[at] != map[y][x]) o = 255, p = frame[at];
+                if (!o && (i == label || (out->panel >= 0 && i >= out->panel && i < out->panel + LOM_PANEL_PARTS)) && frame[at] != map[y][x]) o = 255, p = frame[at];
                 changed |= p != keyed[y][x] || shown[y][x] != o;
                 keyed[y][x] = p;
                 shown[y][x] = o;
@@ -316,7 +335,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
             for (int x = src[i].l * 2; x < (src[i].r + 1) * 2; x++) {
                 uint32_t p = big[y][x], r = p >> 11, g = (p >> 5) & 63, b = p & 31;
                 uint32_t c = (r << 3 | r >> 2) << 16 | (g << 2 | g >> 4) << 8 | (b << 3 | b >> 2);
-                ui[(size_t)y * 2 * W + (size_t)x] = lom_text_over(lom_text_px[y][x], c, mask[y / 2][x / 2]);
+                ui[(size_t)y * 2 * W + (size_t)x] = lom_text_over(lom_text_px[y][x], c, shown[y / 2][x / 2]);
             }
     }
     if (out->panel >= 0) {

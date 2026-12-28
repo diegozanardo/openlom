@@ -8,6 +8,8 @@ extern "C" {
 typedef struct { int l, t, r, b; } lom_ui_rect; /* inclusive */
 /* Open dialogs in game pixels, bottom of the stack first. */
 void lom_ui_set(const lom_ui_rect *r, int n);
+/* The label of a control, or NULL. It is no dialog, the game draws it on the frame. Call it before set. */
+void lom_ui_tip(const lom_ui_rect *r);
 /* The dialogs are painted twice, over a key colour and, after again, over the map. The difference gives their opacity. */
 void lom_ui_begin(void *pixels, int pitch, const lom_ui_rect *dirty, int n);
 void lom_ui_again(void);
