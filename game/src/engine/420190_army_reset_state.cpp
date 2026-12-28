@@ -30,7 +30,7 @@ void ArmyH::army_reset_state()
     int a;
     int b;
     f5cc = 0;
-    PF(this, unsigned, 96) &= 0x99ffffd7;
+    this->flags &= 0x99ffffd7;
     f5d0 = 0;
     f5d4 = 0;
     f5d8 = -1;
@@ -40,9 +40,9 @@ void ArmyH::army_reset_state()
     lom_cst(8, &(sb[(2)]),  (-1));
     lom_cst(8, &(sb[(6)]),  (-1));
     ((char *)sb)[(32)] = 0;
-    fc0 = 0;
+    command = 0;
     ((Sub *)sb)->f4010d0(this);
-    if (0 < f4c) {
+    if (0 < unit_count) {
         char *s = (char *)this + (384);
         do {
             ((Sl *)s)->f428680(id, i);
@@ -60,7 +60,7 @@ void ArmyH::army_reset_state()
                 PF(this, unsigned, 448) &= 0xff7fffff;
             i++;
             s += (120);
-        } while (i < f4c);
+        } while (i < unit_count);
     }
     if (((GameState *)&g_5aa12c)->f47c9e0_u(owner) == 0 && owner == g_rec_5a7d90[g_5a7d8c].state) {
         char c8[4];

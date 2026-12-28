@@ -6,8 +6,6 @@ root=$(cd "$here/../.." && pwd)
 out=${1:-"$root/build/macos"}
 jobs=${LOM_JOBS:-$(sysctl -n hw.ncpu)}
 target=11.0
-sdl_version=3.4.16
-sdl_sha256=7322236cd12090c3eb40b9728be4d49c76f66ad17d04369584d4ecad5cf77c68
 
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
@@ -15,18 +13,7 @@ out=$(cd "$out" && pwd)
 sdl=${SDL3_PREFIX:-}
 if [ -z "$sdl" ]; then
   sdl="$out/sdl"
-  if [ ! -f "$sdl/lib/libSDL3.0.dylib" ]; then
-    tarball="$out/SDL3-$sdl_version.tar.gz"
-    [ -f "$tarball" ] || curl -fsSL -o "$tarball" \
-      "https://github.com/libsdl-org/SDL/releases/download/release-$sdl_version/SDL3-$sdl_version.tar.gz"
-    echo "$sdl_sha256  $tarball" | shasum -a 256 -c -
-    tar -xzf "$tarball" -C "$out"
-    cmake -S "$out/SDL3-$sdl_version" -B "$out/sdl-build" -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_OSX_DEPLOYMENT_TARGET=$target -DCMAKE_INSTALL_PREFIX="$sdl" -DCMAKE_INSTALL_LIBDIR=lib \
-      -DSDL_TESTS=OFF -DSDL_STATIC=OFF
-    cmake --build "$out/sdl-build" -j "$jobs"
-    cmake --install "$out/sdl-build"
-  fi
+  LOM_JOBS=$jobs sh "$here/build-sdl.sh" "$out"
 fi
 
 cmake -S "$root/game" -B "$out/game" -DLOM_FIND_INSTALL=ON -DCMAKE_OSX_DEPLOYMENT_TARGET=$target \
@@ -37,7 +24,15 @@ app="$out/Lords of Magic.app"
 rm -rf "$app" "$out/lom.iconset"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Frameworks" "$app/Contents/Resources" "$out/lom.iconset"
 cp "$here/Info.plist" "$app/Contents/Info.plist"
+number() { awk -v n="LOM_VERSION_$1" '$1 == "#define" && $2 == n { print $3 }' "$root/platform/include/lom_version.h"; }
+test=$(number TEST)
+plutil -replace CFBundleShortVersionString -string "$(number MAJOR).$(number MINOR).$(number PATCH)-test$test" "$app/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "$test" "$app/Contents/Info.plist"
 cp "$out/game/lomse" "$app/Contents/MacOS/lomse"
+mkdir "$app/Contents/Resources/licences"
+cp "$root/third_party/miniz-3.1.2/LICENSE" "$app/Contents/Resources/licences/miniz.txt"
+cp "$root/third_party/zstd-1.5.7/LICENSE" "$app/Contents/Resources/licences/zstd.txt"
+cp "$root/third_party/monocypher-4.0.2/LICENCE.md" "$app/Contents/Resources/licences/monocypher.txt"
 cp -L "$sdl/lib/libSDL3.0.dylib" "$app/Contents/Frameworks/libSDL3.0.dylib"
 
 python3 -B "$here/icon.py" "$out/lom.png"

@@ -7,7 +7,10 @@ them.
 |---|---|---|---|
 | libsmacker 1.2.0, (c) 2012-2021 Greg Kennedy | `third_party/libsmacker-76094fb` | yes, linked statically | LGPL 2.1, `licenses/LGPL-2.1.txt` |
 | zlib 1.0.7, (c) 1995-1998 Jean-loup Gailly and Mark Adler | `third_party/zlib-1.0.7` | yes, compiled into it | zlib, `licenses/zlib.txt` |
-| blast, (c) 2003-2013 Mark Adler | the `explode` decoder in `platform/src/lom_storm_sfile.c` | yes | zlib, `licenses/blast.txt` |
+| miniz 3.1.2, (c) Rich Geldreich, Tenacious Software, RAD Game Tools and Valve | `third_party/miniz-3.1.2` | yes, compiled into it | MIT, `licenses/miniz.txt` |
+| zstd 1.5.7, decompressor only, (c) Meta Platforms, Inc. and affiliates | `third_party/zstd-1.5.7` | yes, compiled into it | BSD 3-clause, `licenses/zstd.txt` |
+| Monocypher 4.0.2, (c) 2017-2023 Loup Vaillant and others | `third_party/monocypher-4.0.2` | yes, compiled into it | BSD 2-clause or CC0, `licenses/monocypher.txt` |
+| blast, (c) 2003-2013 Mark Adler | the `explode` decoder in `platform/src/lom_storm_sfile.c` and `tools/mpq_read.py` | yes | zlib, `licenses/blast.txt` |
 | SDL 3, (c) Sam Lantinga | not in this repository; you install it or the build script downloads it | yes, loaded as a shared library | zlib, `licenses/SDL3.txt` |
 | zlib from your system | not in this repository | macOS and Linux: loaded as a shared library | zlib |
 | zlib 1.3.1 | downloaded by the Windows build | Windows: compiled in | zlib, `licenses/zlib.txt` |

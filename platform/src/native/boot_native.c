@@ -3,6 +3,8 @@
 #include <string.h>
 #include <time.h>
 #include "lom_native.h"
+#include "lom_mods.h"
+#include "lom_platform.h"
 
 static int on(void)
 {
@@ -20,8 +22,15 @@ static unsigned ms(void)
 }
 
 void lom_heap_guard_check_all(const char *when);
+/* The message of the script error being reported: it is complete when it arrives here as a milestone. */
+extern const char *lom_script_error_text;
+
 void lom_boot_mark(const char *name)
 {
+    if (name == lom_script_error_text) {
+        lom_script_error_text = NULL;
+        lom_core_script_error(name);
+    }
     lom_heap_guard_check_all(name);
     static char seen[32][48];
     static int n;
@@ -31,6 +40,22 @@ void lom_boot_mark(const char *name)
     if (n < 32) snprintf(seen[n++], sizeof seen[0], "%s", name);
     fprintf(stderr, "milestone %6ums %s\n", ms(), name);
     fflush(stderr);
+}
+
+extern char g_584ae8[];
+extern int lom_top_dialog(void *) __asm__("__ZN5G10Fd11find_4ffdd0Ev");
+extern int lom_open_dialog(void *, unsigned) __asm__("__ZN5G10Kp10add_4ffcf0Ej");
+extern int (*lom_mods_key)(void);
+
+static int open_mods(void)
+{
+    int dialog = lom_mods_key_dialog(lom_top_dialog(g_584ae8));
+    return dialog != -1 && lom_open_dialog(g_584ae8, (unsigned)dialog);
+}
+
+void lom_boot_keys(void)
+{
+    lom_mods_key = open_mods;
 }
 
 void lom_boot_frame(void)

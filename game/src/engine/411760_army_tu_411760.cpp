@@ -13,7 +13,7 @@ struct ArmyH : ArmyA {
 };
 void ArmyH::army_tu_411760()
 {LOM_UNSHIFTED("src/eng/411760_army_tu_411760.cpp: view unknown step: A:__ZN5ArmyH14army_tu_411760Ev:t + 0x0 as A:__ZN5G12St7f526ea0Ev:t");
-    volatile int saved = PF(this, int, 152);
+    volatile int saved = this->unit_count;
     for (int i = 0; i < 15; i++)
         ((Q *)&PF(this, char, LOM_USLOTF(i, 0xc4)))->a();
     if (PF(this, AuxBase *, 88) != 0) {

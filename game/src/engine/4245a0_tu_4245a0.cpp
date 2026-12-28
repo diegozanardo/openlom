@@ -37,7 +37,7 @@ int G1CArmyC::f4245a0()
     vslot11();
     if (saved >= 0) {
         int x;
-        if (f4c < 1)
+        if (unit_count < 1)
             x = -1;
         else
             x = lom_cld(8, &(id));

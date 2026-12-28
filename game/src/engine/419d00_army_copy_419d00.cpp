@@ -8,7 +8,7 @@ struct ImpBlk {
 };
 struct ArmyCp {
     Blk44 base;
-    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  f4c; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
+    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  unit_count; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
     Blk58 blk68;
     int fc0;
     Blk4c slots[15];
@@ -31,7 +31,7 @@ ArmyCp *ArmyCp::army_copy_419d00(const ArmyCp *s)
     lom_cst(8, &(base.d[(22)]),  (0));
     lom_cst(8, &(f44),  (lom_cld(8, &(s->f44))));
     lom_cst(8, &(f48),  (lom_cld(8, &(s->f48))));
-    lom_cst(8, &(f4c),  (lom_cld(8, &(s->f4c))));
+    lom_cst(8, &(unit_count),  (lom_cld(8, &(s->unit_count))));
     lom_cst(8, &(f50),  (lom_cld(8, &(s->f50))));
     lom_cst(8, &(f54),  (lom_cld(8, &(s->f54))));
     lom_cst(8, &(f58),  (lom_cld(8, &(s->f58))));

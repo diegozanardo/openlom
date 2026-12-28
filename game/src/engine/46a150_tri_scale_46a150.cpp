@@ -16,11 +16,13 @@ void __stdcall tri_scale_46a150(E1Tri *tp)
     vD = 0;
     vB = t->x1 - x0;
     vC = t->x2 - x0;
-    vD = (t->y1 - y0) / vB;
+    double qD = ((double)t->y1 - y0) / vB;
+    vD = qD;
     vF = y2 - y0;
-    vG = vF / vC;
-    m = (y1 - b + a * vG - ((t->y1 - y0) / vB) * x1) / (vG - vD);
-    y = (y2 - b + a * vD - (vF / vC) * x2) / (vD - vG);
+    double qG = (double)vF / vC;
+    vG = qG;
+    m = ((double)y1 - b + (double)a * vG - qD * x1) / ((double)vG - vD);
+    y = ((double)y2 - b + (double)a * vD - qG * x2) / ((double)vD - vG);
     ac = y2 - (x2 - y) * vG;
     int r1 = (int)sqrt((m - x0) * (m - x0) + (y1 - (x1 - m) * vD - y0) * (y1 - (x1 - m) * vD - y0));
     int r2 = (int)sqrt((y - x0) * (y - x0) + (ac - y0) * (ac - y0));

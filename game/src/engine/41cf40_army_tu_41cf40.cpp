@@ -35,7 +35,7 @@ int Self::army_tu_41cf40(Msg *m)
     Q *s = (Q *)&slots[idx];
     void *r = s->a();
     s->b();
-    int v = PF(e, int, 48);
+    int v = e->f18;
     if (o) {
         if (h427b80(o->id)->f18 & 0x60000) {
             h427b80(o->id);

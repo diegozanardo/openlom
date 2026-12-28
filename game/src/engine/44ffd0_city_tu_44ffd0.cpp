@@ -75,7 +75,7 @@ int GsQ::f44ffd0(ReqF *q)
     Entity *army = find(m->loc_find_id_of_class(loc, 0), 0);
     if (army != 0) {
         ArmyC tmp;
-        tmp.f4c = 1;
+        tmp.unit_count = 1;
         ((SlotR *)&tmp.slots[0])->f529200(di, q->f8);
         tmp.f48 = LOM_LINKIDX(e->get_link());
         if (((ArmyG *)army)->f415610(&tmp) == 0)

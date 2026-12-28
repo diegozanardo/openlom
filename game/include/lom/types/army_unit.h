@@ -13,7 +13,7 @@ struct ArmySlots {
 
 struct ArmyUnit : Entity {
     char pad_94[0x98 - 0x94];
-    int f4c;
+    int unit_count;
     char pad_9c[0xa0 - 0x9c];
     int f50;
     char pad_a4[0xa8 - 0xa4];
@@ -36,9 +36,9 @@ struct ArmyUnit : Entity {
     char pad_e9[0xf0 - 0xe9];
     int f7c;
     char pad_f4[0x178 - 0xf4];
-    unsigned char fc0;
+    unsigned char command;
     unsigned char fc1;
-    short fc2;
+    short command_arg;
     char pad_17c[0x180 - 0x17c];
     union { ArmySlots sub; char fc4[0x888 - 0x180]; Slot4c slots[15]; };
     int f538;
@@ -109,7 +109,7 @@ struct ArmyUnit : Entity {
 #ifdef __LP64__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
-static_assert(__builtin_offsetof(ArmyUnit, f4c) == 152, "");
+static_assert(__builtin_offsetof(ArmyUnit, unit_count) == 152, "");
 static_assert(__builtin_offsetof(ArmyUnit, f54) == 168, "");
 static_assert(__builtin_offsetof(ArmyUnit, f58) == 176, "");
 static_assert(__builtin_offsetof(ArmyUnit, slots) == 384 && sizeof(Slot4c) == 120 && __builtin_offsetof(ArmyUnit, f538) - __builtin_offsetof(ArmyUnit, slots) == 15 * sizeof(Slot4c), "");
@@ -150,6 +150,6 @@ static_assert(__builtin_offsetof(ArmyUnit, f5cc) == 2400, "");
 static_assert(__builtin_offsetof(ArmyUnit, f5d0) == 2404, "");
 static_assert(__builtin_offsetof(ArmyUnit, f5d4) == 2408, "");
 static_assert(__builtin_offsetof(ArmyUnit, f5d8) == 2412, "");
-static_assert(__builtin_offsetof(ArmyUnit, fc0) == 376 && __builtin_offsetof(ArmyUnit, fc2) == 378, "");
+static_assert(__builtin_offsetof(ArmyUnit, command) == 376 && __builtin_offsetof(ArmyUnit, command_arg) == 378, "");
 #pragma clang diagnostic pop
 #endif

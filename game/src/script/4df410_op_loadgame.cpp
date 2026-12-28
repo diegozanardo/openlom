@@ -1,8 +1,10 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w3a2.h"
 #include "../../include/lom/lp64.h"
+#include "lom_enhanced_game.h"
 void __cdecl op_loadgame(GameScript *vm)
 {
+    lom_trade_offer_forget();
     ScriptValue v = vm->pop_inline();
     lom_iptr s;
     if (W2c1ClrErr(vm)) {

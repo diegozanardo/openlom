@@ -873,7 +873,7 @@ char lom_gap_15[8]; };
 
 struct __attribute__((aligned(8))) ArmyS {
     unsigned char base_Entity[76];
-    char lom_gap_0[76]; int f4c;
+    char lom_gap_0[76]; int unit_count;
     char lom_gap_1[4]; int cur;
     char lom_gap_2[4]; unsigned char pad54[112];
     char lom_gap_3[104]; unsigned char slots[1140];
@@ -884,7 +884,7 @@ char lom_gap_4[660]; };
 
 struct __attribute__((aligned(8))) ArmySl {
     unsigned char base_Entity[76];
-    char lom_gap_0[76]; int f4c;
+    char lom_gap_0[76]; int unit_count;
     char lom_gap_1[4]; int cur;
     char lom_gap_2[4]; unsigned char pad54[112];
     char lom_gap_3[104]; unsigned char slots[1140];
@@ -893,7 +893,7 @@ char lom_gap_4[660]; };
 
 struct ArmyT {
     unsigned char base_Entity[76];
-    int f4c;
+    int unit_count;
     int cur;
     unsigned char pad54[112];
     unsigned char slots[1140];
@@ -933,7 +933,7 @@ struct ArmyV {
     unsigned char pad34[16];
     int f44;
     int f48;
-    int f4c;
+    int unit_count;
     int cur;
     unsigned char pad54[112];
     unsigned char slots[1140];
@@ -2316,7 +2316,7 @@ struct __attribute__((aligned(8))) G2dVArmy {
     int f40;
     int f44;
     int f48;
-    int f4c;
+    int unit_count;
     int f50;
     int f54;
     char a58[672];
@@ -2328,7 +2328,7 @@ struct __attribute__((aligned(8))) G2dVArmyD {
     void * obj;
     unsigned char pad4[68];
     int f48;
-    int f4c;
+    int unit_count;
     int f50;
     int f54;
     char a58[672];
@@ -2343,7 +2343,7 @@ struct __attribute__((aligned(8))) G2dVArmyL {
     int f40;
     int f44;
     int f48;
-    int f4c;
+    int unit_count;
     int f50;
     int f54;
     char a58[672];

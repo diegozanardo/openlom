@@ -26,7 +26,7 @@ int G2aBItem::f432d40(char ty, int b, int c, int d)
         v = c;
         u = d;
         G2aObj *o = g_5aa12c.f485080(v, 0x2f);
-        if (o && u >= 0 && u < o->f4c)
+        if (o && u >= 0 && u < o->unit_count)
             w = G2A_SLOT_UID(o, u);
         break;
     }

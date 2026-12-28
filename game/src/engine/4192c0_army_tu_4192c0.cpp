@@ -12,10 +12,10 @@ int ArmyH::army_tu_4192c0()
 {
     int i, min = 1000000;
     int cnt = 0;
-    for (i = 0; i < f4c; i++)
+    for (i = 0; i < unit_count; i++)
         if (((Q *)&slots[i])->a())
             cnt++;
-    for (i = 0; i < f4c; i++)
+    for (i = 0; i < unit_count; i++)
         if (((Q *)&slots[i])->b() || ((Q *)&slots[i])->c() || !cnt)
             if (min >= slots[i].w[(5)])
                 min = slots[i].w[(5)];

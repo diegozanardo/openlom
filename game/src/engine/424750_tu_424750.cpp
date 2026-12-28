@@ -5,7 +5,7 @@ int G1CArmyC::f424750(unsigned m, int a)
     int id2 = a;
     if (id2 == location)
         return -1;
-    int n = PF(this, int, 152);
+    int n = this->unit_count;
     int cnt = 0;
     int i = 0;
     if (0 < n) {
@@ -28,5 +28,5 @@ int G1CArmyC::f424750(unsigned m, int a)
     Entity *e = ((G1CGS &)g_state).f44c0c0(w, (int *)&m);
     if (e == 0)
         return -1;
-    return PF(e, int, 80);
+    return e->id;
 }

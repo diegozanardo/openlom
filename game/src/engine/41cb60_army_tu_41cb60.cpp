@@ -19,16 +19,16 @@ extern Rec1k g_rec_5a8078[];
 static __inline void PUSH(char *vm, int x, int y)
 {
     int xx = x, yy = y;
-    if (PF(vm, int, 168)) {
-        int n_ = --PF(vm, int, 168);
-        int *st_ = PF(vm, int *, 160);
+    if (((GameScript *)vm)->sp) {
+        int n_ = --((GameScript *)vm)->sp;
+        int *st_ = ((int *)((GameScript *)vm)->stack);
         lom_cst(8, &(st_[(((lom_ix(n_ * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (xx));
         lom_cst(8, &(st_[(((lom_ix(n_ * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (yy));
     } else {
-        PF(vm, int, 248) = 3;
+        ((GameScript *)vm)->error_code = 3;
         ((GameScript *)vm)->report();
-        PF(vm, int, 248) = 0;
-        PF(vm, int, 288) = 0;
+        ((GameScript *)vm)->error_code = 0;
+        ((GameScript *)vm)->error_aux = 0;
     }
 }
 struct ArmyK : ArmyA {
@@ -39,7 +39,7 @@ void ArmyK::army_tu_41cb60(char *vm, unsigned mask)
     int cnt = 0;
     int found = 0;
     int sel;
-    int n = f4c;
+    int n = unit_count;
     if (n == 1) {
         cnt = n;
         sel = 0;
@@ -52,7 +52,7 @@ void ArmyK::army_tu_41cb60(char *vm, unsigned mask)
             }
     }
     if (cnt == 1) {
-        int own = PF(this, int, 144);
+        int own = this->owner;
         char *P = (own >= 0 && own < 16) ? (char *)&g_5af194 + ((lom_ix(own * 7556) - 0) / 7556 * 8384 + 0) : 0;
         if (P == 0) {
             PUSH(vm, 1, 0);

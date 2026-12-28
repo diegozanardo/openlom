@@ -18,21 +18,21 @@ int G3VGrid::screen_to_grid_45a410(int *px, int *py)
         float x = *px - g_54d6d8;
         float y = *py - g_54d6d8;
         float ang = (float)atan2(*py - g_54d6d8, *px - g_54d6d8);
-        float r = (float)sqrt(x * x + y * y);
+        float r = (float)sqrt((double)x * x + (double)y * y);
         float bb = (float)-(d * g_54d6d0);
-        double ca = cos(ang);
-        double sa = sin(ang);
-        double cb = cos(bb);
-        double sb = sin(bb);
-        double rw = (w * g_54d6e0) * r;
-        double rh = (h * g_54d6e0) * r;
+        double ca = cos((double)ang);
+        double sa = sin((double)ang);
+        double cb = cos(-(d * g_54d6d0));
+        double sb = sin((double)bb);
+        double rw = (w * (double)g_54d6e0) * r;
+        double rh = (h * (double)g_54d6e0) * r;
         int dx = (int)(ca * rw * cb - sa * rh * sb);
         int dy = (int)(sa * rh * cb + ca * rw * sb);
         int q = dx * dx + dy * dy;
         if (q > g_5af144 * g_5af144) {
             float k = (float)(g_5af144 / sqrt((double)q));
-            dx = (int)floor(dx * k);
-            dy = (int)floor(dy * k);
+            dx = (int)floor((double)dx * k);
+            dy = (int)floor((double)dy * k);
         }
         *px = w / 2 + dx;
         *py = h / 2 + dy;

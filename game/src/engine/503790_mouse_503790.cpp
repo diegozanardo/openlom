@@ -47,7 +47,7 @@ struct D5Ms {
     int f503250(int x, int y, int m) __asm__("__ZN4E3Sc12click_503250Eiii");
 };
 extern int g_573420;
-extern int g_5a79e4;
+extern char g_5a79e4;
 extern int g_5a7d7c, g_5a7d80;
 extern int g_5a7bf4, g_5a7bf8;
 extern int g_5a9e34;

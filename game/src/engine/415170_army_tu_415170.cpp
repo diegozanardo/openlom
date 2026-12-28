@@ -18,7 +18,7 @@ void ArmyU::army_tu_415170(ArmyU *d, unsigned mask)
     lom_cst(8, &(d->f2c),  (0));
     lom_cst(8, &(PF(d, int, 136)),  ((lom_cld(8, &PF(this, int, 136)))));
     lom_cst(8, &(d->owner),  ((lom_cld(8, &owner))));
-    lom_cst(8, &(d->f4c),  ((lom_cld(8, &f4c))));
+    lom_cst(8, &(d->unit_count),  ((lom_cld(8, &unit_count))));
     lom_cst(8, &(d->f50),  ((lom_cld(8, &f50))));
     lom_cst(8, &(d->f54),  ((lom_cld(8, &f54))));
     lom_cst(8, &(PF(d, int, 176)),  ((lom_cld(8, &PF(this, int, 176)))));
@@ -61,7 +61,7 @@ void ArmyU::army_tu_415170(ArmyU *d, unsigned mask)
     d->f5d0 = f5d0;
     d->f5d4 = f5d4;
     d->f5d8 = f5d8;
-    int cnt = f4c;
+    int cnt = unit_count;
     int i = 0;
     if (cnt > 0) {
         do {
@@ -72,22 +72,22 @@ void ArmyU::army_tu_415170(ArmyU *d, unsigned mask)
     }
     if (n == cnt)
         return;
-    lom_cst(8, &(d->f4c),  (0));
+    lom_cst(8, &(d->unit_count),  (0));
     if (n == 0) {
         lom_cst(8, &(d->f54),  (0));
         return;
     }
-    if (f4c > 0) {
+    if (unit_count > 0) {
         int k = 0;
         Slot4c *q = &slots[0];
         do {
             if (mask & (1 << k)) {
-                d->slots[d->f4c] = *q;
-                d->f4c++;
+                d->slots[d->unit_count] = *q;
+                d->unit_count++;
             }
             k++;
             q++;
-        } while (k < f4c);
+        } while (k < unit_count);
     }
     ((ArmyUnit *)d)->army_eval_strength();
 }

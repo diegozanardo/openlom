@@ -37,7 +37,7 @@ int Self::army_tu_41e250(Msg *m)
     a->b(m->f4);
     if (idx >= 0) {
         A *b = (A *)lookup_army(idx, 0x2f);
-        if (b && b->f4c > 0) {
+        if (b && b->unit_count > 0) {
 #ifdef __LP64__
             ((GameScript *)g_5a7b78)->exec_checked(g_5a7bf4, LOM_GPAY(g_5a7bf8), 0);
 #else

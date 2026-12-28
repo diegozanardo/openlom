@@ -7,7 +7,7 @@ struct Self : ArmyA {
 int Self::army_tu_41e170(int mask)
 {
     int i = 0, bit = 1, n;
-    for (n = lom_cld(8, &(f4c)); n > 0; n--, bit += bit) {
+    for (n = lom_cld(8, &(unit_count)); n > 0; n--, bit += bit) {
         if (mask & bit)
             a(i, 1);
         else

@@ -1360,7 +1360,7 @@ struct __attribute__((aligned(8))) W4b3Unit {
     char u0[0x28];
     char lom_gap_0[40]; int f28;
     char lom_gap_1[4]; char u2c[0x4c - 0x2c];
-    char lom_gap_2[32]; int f4c;
+    char lom_gap_2[32]; int unit_count;
     char lom_gap_3[4]; char u50[0xc4 - 0x50];
     char lom_gap_4[108]; W4b3Slot slots[1];
     int f4c1cf0() __asm__("__ZN5G8Ent7f4c1cf0Ev");

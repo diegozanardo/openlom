@@ -31,18 +31,18 @@ int ArmyR::army_tu_4122a0(void *fpa)
     void *fp = fpa;
     f4f6b00(fp);
     do { int t = PF(this, int, 136); eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 136)),  (t)); } while (0);
-    do { int t = PF(this, int, 144); eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 144)),  (t)); } while (0);
+    do { int t = this->owner; eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 144)),  (t)); } while (0);
     int *cnt = (int *)((char *)this + (152));
 #ifdef __LP64__
-    do { int t = PF(this, int, 152); eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 152)),  (t)); } while (0);
+    do { int t = this->unit_count; eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 152)),  (t)); } while (0);
 #else
     eng_fread(cnt, 4, 1, fp);
 #endif
-    do { int t = PF(this, int, 160); eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 160)),  (t)); } while (0);
+    do { int t = this->f50; eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 160)),  (t)); } while (0);
     int i = 0;
     char *p = (char *)cnt + (228);
 #ifdef __LP64__
-    for (i = 0; i < f4c && i < 15; i++)
+    for (i = 0; i < unit_count && i < 15; i++)
         ((Slot *)&slots[i])->f524d70(fp);
     (void)p;
 #else
@@ -55,11 +55,11 @@ int ArmyR::army_tu_4122a0(void *fpa)
         } while (i < PF(this, int, 0x4c));
     }
 #endif
-    do { int t = PF(this, int, 2192); eng_fread(&t, 4, 1, fp); PF(this, int, 2192) = t; } while (0);
-    do { int t = PF(this, int, 2196); eng_fread(&t, 4, 1, fp); PF(this, int, 2196) = t; } while (0);
-    do { int t = PF(this, int, 2200); eng_fread(&t, 4, 1, fp); PF(this, int, 2200) = t; } while (0);
-    do { int t = PF(this, int, 2204); eng_fread(&t, 4, 1, fp); PF(this, int, 2204) = t; } while (0);
-    ((Wk *)&g_5aeefc)->f427a40((char *)&PF(this, int, 2184), fp);
+    do { int t = this->f53c; eng_fread(&t, 4, 1, fp); this->f53c = t; } while (0);
+    do { int t = this->f540; eng_fread(&t, 4, 1, fp); this->f540 = t; } while (0);
+    do { int t = this->f544; eng_fread(&t, 4, 1, fp); this->f544 = t; } while (0);
+    do { int t = this->f548; eng_fread(&t, 4, 1, fp); this->f548 = t; } while (0);
+    ((Wk *)&g_5aeefc)->f427a40((char *)&this->f538, fp);
     if (g_5aa12c < 0x3f) {
         int t[3];
         eng_fread((int *)&fpa, 4, 1, fp);
@@ -67,9 +67,9 @@ int ArmyR::army_tu_4122a0(void *fpa)
         eng_fread(&t[1], 4, 1, fp);
         eng_fread(&t[2], 4, 1, fp);
     }
-    do { int t = PF(this, int, 168); eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 168)),  (t)); } while (0);
+    do { int t = this->f54; eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 168)),  (t)); } while (0);
     do { int t = PF(this, int, 176); eng_fread(&t, 4, 1, fp); lom_cst(8, &(PF(this, int, 176)),  (t)); } while (0);
-    do { int t = PF(this, int, 192); eng_fread(&t, 4, 1, fp); PF(this, int, 192) = t; } while (0);
+    do { int t = this->f64; eng_fread(&t, 4, 1, fp); this->f64 = t; } while (0);
 #ifdef __LP64__
     {
         int img[0x58 / 4];
@@ -86,8 +86,8 @@ int ArmyR::army_tu_4122a0(void *fpa)
 #else
     R(0x68, 0x58);
 #endif
-    char *a = (char *)&PF(this, int, 2208);
-    char *b = (char *)&PF(this, int, 2212);
+    char *a = (char *)&this->f54c;
+    char *b = (char *)&this->f550;
     *(int *)a = -1;
     *(int *)b = -1;
     if (g_5aa12c >= 0x33) {
@@ -98,9 +98,9 @@ int ArmyR::army_tu_4122a0(void *fpa)
             do { int t = f5b0; eng_fread(&t, 4, 1, fp); lom_cst(8, &(f5b0),  (t)); } while (0);
             do { int t = f5b4; eng_fread(&t, 4, 1, fp); f5b4 = t; } while (0);
             do { int t = f5b8; eng_fread(&t, 4, 1, fp); f5b8 = t; } while (0);
-            do { int t = PF(this, int, 2384); eng_fread(&t, 4, 1, fp); PF(this, int, 2384) = t; } while (0);
-            do { int t = PF(this, int, 2388); eng_fread(&t, 4, 1, fp); PF(this, int, 2388) = t; } while (0);
-            do { int t = PF(this, int, 2392); eng_fread(&t, 4, 1, fp); PF(this, int, 2392) = t; } while (0);
+            do { int t = this->f5bc; eng_fread(&t, 4, 1, fp); this->f5bc = t; } while (0);
+            do { int t = this->f5c0; eng_fread(&t, 4, 1, fp); this->f5c0 = t; } while (0);
+            do { int t = this->f5c4; eng_fread(&t, 4, 1, fp); this->f5c4 = t; } while (0);
         }
         if (g_5aa12c >= 0x42) {
             if (g_5aa12c >= 0x5d)

@@ -3,8 +3,10 @@
 #include <string.h>
 #include <time.h>
 #include "lom_platform.h"
+#include "lom_mods.h"
 #include "lom_native.h"
 #include "lom_storm.h"
+#include "lom_version.h"
 #include "../lom_install.h"
 
 extern int lom_winmain(void *hinst, void *hprev, char *cmd, int show) __asm__("__Z14winmain_4ff8b0PvS_Pci");
@@ -40,7 +42,9 @@ static char *join_args(int argc, char **argv)
 
 int main(int argc, char **argv)
 {
+    lom_mods_boot_args(&argc, argv);
     lom_config cfg;
+    fprintf(stderr, "openlom %s\n", LOM_VERSION_STRING);
     memset(&cfg, 0, sizeof cfg);
     cfg.ticks_origin = (uint32_t)(clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000000u);
     const char *slash = argc > 0 && argv[0] ? strrchr(argv[0], '/') : NULL;
@@ -62,16 +66,23 @@ int main(int argc, char **argv)
     if (lvl) lom_set_log_level(atoi(lvl));
     lom_window_prefer_headless(env_headless() != 0);
     lom_storm_set_path_resolver(lom_path_resolve);
+    lom_storm_set_resolve_only(lom_files_layered);
+    lom_install_mods(lom_mods_boot);
+    lom_crt_on_exit = lom_mods_boot_exit;
     if (!lom_install_boot(&argc, argv)) return DATA_FAILED;
+    lom_mods_boot_game(lom_install_game());
+    lom_mods_add_game(lom_install_game());
     lom_w32_iat_init();
     lom_boot_mark("main entered, running static initialisers");
     lom_native_run_xcu();
     lom_boot_mark("static initialisers done");
     char *cmd = join_args(argc, argv);
     if (!cmd) return 1;
+    lom_boot_keys();
     lom_boot_mark("WinMain entered");
     int code = lom_winmain(NULL, NULL, cmd, SW_SHOWDEFAULT);
     free(cmd);
     lom_core_shutdown();
+    lom_mods_boot_exit(code);
     return code;
 }

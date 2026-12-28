@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "lom_platform.h"
 #include "lom_native.h"
+#include "../mods/mods_key.h"
 
 extern uint32_t lom_stub_last_error;
 const char *lom_core_exe_name(void);
@@ -398,6 +399,15 @@ static void to_msg(w32_msg *o, const lom_msg *m)
     o->y = m->y;
 }
 
+/* Set by the game: opens the Mods screen if the bare main menu is up. */
+int (*lom_mods_key)(void);
+
+static void mods_key(lom_msg *m)
+{
+    static int held;
+    if (lom_mods_take_key(m->message, m->wparam, g_mod[1], g_mod[2], lom_mods_key, &held)) m->message = 0;
+}
+
 int PeekMessageA(w32_msg *out, void *h, unsigned lo, unsigned hi, unsigned rm)
 {
     uint32_t id;
@@ -413,7 +423,10 @@ int PeekMessageA(w32_msg *out, void *h, unsigned lo, unsigned hi, unsigned rm)
         if ((rm & PM_REMOVE) && pthread_main_np()) usleep(1000);
         return 0;
     }
-    if (rm & PM_REMOVE) track(&m);
+    if (rm & PM_REMOVE) {
+        track(&m);
+        mods_key(&m);
+    }
     to_msg(out, &m);
     return 1;
 }
@@ -430,6 +443,7 @@ int GetMessageA(w32_msg *out, void *h, unsigned lo, unsigned hi)
     lom_msg m;
     int r = lom_msg_get(&m, id, lo, hi) ? 1 : 0;
     track(&m);
+    mods_key(&m);
     to_msg(out, &m);
     return r;
 }

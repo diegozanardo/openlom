@@ -11,7 +11,7 @@ void G1DImp::f42d750(int id, int a, int t)
         f42d4f0();
         return;
     }
-    unsigned v = PF((G1DSp *)d, unsigned, 64);
+    unsigned v = ((G1DSp *)d)->w8;
     lom_cst(8, &(w0),  (a));
     lom_cst(8, &(w4),  (v));
     f42d570(&o10, d->f42dcf0());

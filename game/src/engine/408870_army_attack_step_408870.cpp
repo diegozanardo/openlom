@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/army_order.h"
 struct Fx {
     int f532820(int, int, int, int, int) __asm__("__lom_abi_cc8a00dc36");
 };
@@ -27,7 +28,7 @@ void ArmyH::army_attack_step_408870(Entity *a)
         range = ((Qe *)a)->f420600();
     else
         range = 1;
-    Entity *t = g_state.find(f0c, 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->f0c, 0);
     if (t != 0) {
         if (((Qe *)t)->f407d50() == 0 && t->owner != a->owner &&
             (((Qe *)t)->f420620() == 0 || ((Qe *)t)->f458170() == 0) && ((Qe *)a)->f506110(t) != 0 &&

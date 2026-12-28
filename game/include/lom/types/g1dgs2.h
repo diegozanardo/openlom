@@ -134,7 +134,7 @@ struct __attribute__((aligned(8))) G2dVArmy {
     int f40;
     int f44;
     int f48;
-    int f4c;
+    int unit_count;
     int f50;
     int f54;
     char a58[672];
@@ -146,7 +146,7 @@ struct __attribute__((aligned(8))) G2dVArmyD {
     void * obj;
     unsigned char pad4[68];
     int f48;
-    int f4c;
+    int unit_count;
     int f50;
     int f54;
     char a58[672];
@@ -161,7 +161,7 @@ struct __attribute__((aligned(8))) G2dVArmyL {
     int f40;
     int f44;
     int f48;
-    int f4c;
+    int unit_count;
     int f50;
     int f54;
     char a58[672];

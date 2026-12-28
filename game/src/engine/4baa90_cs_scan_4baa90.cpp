@@ -59,7 +59,7 @@ void D4Cs::cs_scan_4baa90()
                         f30[f34 * 4] = lom_cld(8, &(ar->id));
                         f30[f34 * 4 + 1] = lom_cld(8, &(ar->location));
                         f30[f34 * 4 + 2] = 0x7ffffffe;
-                        if (ar->f4c > 0) {
+                        if (ar->unit_count > 0) {
                             int *pv = &ar->slots[0].w[4];
                             do {
                                 int own = ar->id;
@@ -87,7 +87,7 @@ void D4Cs::cs_scan_4baa90()
                                 pv += (30);
                                 sum += v;
                                 i++;
-                            } while (i < ar->f4c);
+                            } while (i < ar->unit_count);
                         }
                         f30[f34 * 4 + 3] = sum;
                         f34++;

@@ -13,7 +13,7 @@ int __stdcall unit_group_status6_449160(G2rGrp *g)
         a = 0;
         c = 0;
         G2rM *m = g->fc4;
-        for (int i = 0; i < g->f4c; ) {
+        for (int i = 0; i < g->unit_count; ) {
             int id = m->f0;
             lom_iptr e;
             if (id < 0 || id >= g_5cd2ec.n || g_5cd2ec.d == 0)
@@ -33,7 +33,7 @@ int __stdcall unit_group_status6_449160(G2rGrp *g)
             m++;
         }
         if (c != 0) {
-            if (a < g->f4c)
+            if (a < g->unit_count)
                 return 3;
             if (c > 0)
                 return 0;

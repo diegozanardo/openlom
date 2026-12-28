@@ -432,10 +432,23 @@ int lom_ansi_to_utf8(const char *ansi, char *out, size_t n);
 int lom_name_invalid(const char *path);
 int lom_dir_create(const char *path);
 int lom_path_remove(const char *path);
+int lom_path_rename(const char *from, const char *to);
 int lom_path_resolve(const char *path, char *out, size_t out_size);
 void lom_path_force_fold(bool on);
 int lom_files_set_layers(const char *base, const char *user);
 int lom_files_layered(void);
+/* fn runs when the game looks for openlom/ready.gs: the script's way to say the menu is up. */
+void lom_files_on_openlom(const char *(*fn)(const char *name));
+#ifdef _WIN32
+void lom_on_session_end(void (*fn)(void));
+#endif
+int lom_files_add_layer(const char *dir);
+/* Nonzero if `path`, with links resolved, lies in `root`. */
+int lom_path_inside(const char *path, const char *root);
+/* Nonzero for a symbolic link or junction; zero for a path that is missing. */
+int lom_path_is_link(const char *path);
+void lom_files_confine_reset(void);
+int lom_files_confine_add(const char *root, int writable);
 int lom_path_chdir(const char *path);
 int lom_path_getcwd(char *out, size_t n);
 int lom_path_resolve_mode(const char *path, const char *mode, char *out, size_t out_size);
@@ -563,6 +576,11 @@ enum { LOM_TAPE_AUDIO_OPEN = 0xffffffffu };
 uint32_t lom_tape_audio(uint32_t voice, uint32_t status);
 void lom_tape_stats_get(lom_tape_stats *out);
 uint64_t lom_frame_count(void);
+/* fn runs on the drawing thread after each frame; NULL stops it. */
+void lom_core_on_frame(void (*fn)(void));
+/* fn is told each error a game script raises; NULL stops it. */
+void lom_core_on_script_error(void (*fn)(const char *text));
+void lom_core_script_error(const char *text);
 
 #ifdef __cplusplus
 }

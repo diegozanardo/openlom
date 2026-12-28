@@ -42,8 +42,8 @@ void City::vslot7()
             v[1] = (float)(y - (f4c6fc0()->ch >> 1));
             v[2] = f4c6fc0()->f4a5210_call(x, y);
             g_5876d0.f469ae0(v);
-            lom_cst(8, &(f0c),  ((int)v[3]));
-            lom_cst(8, &(f10),  ((int)v[4]));
+            lom_cst(8, &(pos_x),  ((int)v[3]));
+            lom_cst(8, &(pos_y),  ((int)v[4]));
             *(float *)&f08 = v[5];
         }
     }

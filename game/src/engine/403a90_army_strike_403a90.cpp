@@ -1,5 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/types/army_order.h"
 struct Q {
     int is_ranged() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
     int reach() __asm__("__ZN6ArmySl16army_slot_420600Ev");
@@ -35,7 +36,7 @@ int ArmyH::army_strike_403a90(Entity *a)
         if (((Q *)t)->p420620() && ((Q *)t)->p458170())
             return 0;
         if (((Q *)t)->friendly(a->owner)) {
-            lom_cst(8, &(PF(this, int, 24)),  (lom_cld(8, &(t->id))));
+            lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(t->id))));
             int d = g_state.map.chebyshev(a->location, t->location);
             int dir = g_state.map.direction(a->location, t->location);
             if (dir != 8 && d <= range) {

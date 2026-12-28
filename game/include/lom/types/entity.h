@@ -31,7 +31,7 @@ struct EntityBase {
     virtual int vslot19() LOM_BIND_18;
     void vslot1_direct(int a, int b) __asm__("__ZN7Holder66vslot1Eii");
     int class_id;                                
-    char lom_gap_0[4]; int f08; char lom_gap_1[4]; int  f0c; char lom_gap_2[4]; int  f10;                           
+    char lom_gap_0[4]; int f08; char lom_gap_1[4]; int  pos_x; char lom_gap_2[4]; int  pos_y;                           
     char lom_gap_3[4]; union { char p14[4]; int f14; }; char lom_gap_3b[4];
     int f18; char lom_gap_4[4]; int location;                                
     char lom_gap_5[4]; int f20; char lom_gap_6[4]; int  f24;                                

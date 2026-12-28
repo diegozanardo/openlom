@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/army_order.h"
 struct Q {
     int is_ranged() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
     int reach() __asm__("__ZN6ArmySl16army_slot_420600Ev");
@@ -25,7 +26,7 @@ void ArmyH::army_approach_402740(Entity *a)
 {
     Q *qt = (Q *)this;
     int lim = g_55514c;
-    Entity *t = g_state.find(class_id, 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->target, 0);
     if (t == 0 || ((Q *)t)->dead() || t->owner == a->owner || !((Q *)t)->friendly(a->owner) || (((Q *)t)->p420620() && ((Q *)t)->p458170())) {
         qt->init(a);
     } else {
@@ -59,11 +60,11 @@ void ArmyH::army_approach_402740(Entity *a)
                     return;
                 }
             }
-            Entity *s = qt->seek(a, f08, lim);
+            Entity *s = qt->seek(a, ((ArmyOrder *)this)->dest, lim);
             if (s == 0)
                 return;
-            lom_cst(8, &(class_id),  (lom_cld(8, &(s->id))));
-            lom_cst(8, &(f0c),  (lom_cld(8, &(s->id))));
+            lom_cst(8, &(((ArmyOrder *)this)->target),  (lom_cld(8, &(s->id))));
+            lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(s->id))));
             return;
         }
     }

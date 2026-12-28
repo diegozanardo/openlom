@@ -40,7 +40,7 @@ int ArmyH::army_tu_414d00(char *o)
         }
         unsigned m = PF(o, unsigned, 8);
         int i = 0;
-        if (f4c > 0) {
+        if (unit_count > 0) {
             char *p = (char *)this + (384);
             do {
                 if ((m & (1 << i)) != 0 && ((ArmySlots *)p)->f415470() == 0) {
@@ -52,7 +52,7 @@ int ArmyH::army_tu_414d00(char *o)
                 }
                 i++;
                 p += (120);
-            } while (i < f4c);
+            } while (i < unit_count);
         }
     }
     if ((fl & 0x40000) == 0)

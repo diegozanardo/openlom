@@ -14,7 +14,7 @@ int G1CArmyS::f427440(int def)
     if (d == 0 || d->f164 != 0x24 || d->f1c != 1)
         return 0;
     int best = -1, top = 0;
-    for (int i = 0; i < f4c; i++) {
+    for (int i = 0; i < unit_count; i++) {
         G1CSlotS *s = (G1CSlotS *)&slots[i];
         G1CDefT *e = g1c_def(s->w[0]);
         if (e != 0 && e->f164 == 3 && e->f1c == 1) {
@@ -27,7 +27,7 @@ int G1CArmyS::f427440(int def)
             }
         }
     }
-    if (best < 0 || best >= f4c)
+    if (best < 0 || best >= unit_count)
         return 0;
     G1CSlotS *s = (G1CSlotS *)&slots[best];
     if (!s->f527820(def))

@@ -696,6 +696,9 @@ static int ui_pick(void *ud, const char *message, char *out, size_t n)
 }
 
 static const char *g_explicit;
+static char g_game[PATH_N];
+
+const char *lom_install_game(void) { return g_game; }
 
 static int user_dir(char *out, size_t n)
 {
@@ -764,6 +767,102 @@ static int flag(const char *name)
     return v && *v && *v != '0';
 }
 
+static const lom_mod_plan *(*g_mods)(const char *player_mods);
+
+void lom_install_mods(const lom_mod_plan *(*load)(const char *player_mods)) { g_mods = load; }
+
+static int copy_if_file(const char *from, const char *to)
+{
+    char real[PATH_N];
+    SDL_PathInfo pi;
+    if (lom_path_resolve(from, real, sizeof real) != LOM_OK || !SDL_GetPathInfo(real, &pi) || pi.type != SDL_PATHTYPE_FILE)
+        return 1;
+    return SDL_CopyFile(real, to);
+}
+
+typedef struct {
+    const char *from, *to;
+    int ok;
+} copying;
+
+static SDL_EnumerationResult SDLCALL copy_leader(void *ud, const char *dir, const char *name)
+{
+    copying *c = ud;
+    char from[PATH_N], to[PATH_N];
+    (void)dir;
+    SDL_snprintf(from, sizeof from, "%s/%s", c->from, name);
+    SDL_snprintf(to, sizeof to, "%s/%s", c->to, name);
+    c->ok = copy_if_file(from, to);
+    return c->ok ? SDL_ENUM_CONTINUE : SDL_ENUM_FAILURE;
+}
+
+/* A new setup starts with the player's settings and leaders and no saved games. The list of hidden names is written
+   last, so a setup that was not finished is made again. */
+static int seed_setup(const char *normal, const char *layer)
+{
+    char dead[PATH_N], from[PATH_N], to[PATH_N], real[PATH_N], list[8192] = "savegame\nmultisav\n";
+    SDL_PathInfo pi;
+    SDL_snprintf(dead, sizeof dead, "%s.deleted", layer);
+    if (SDL_GetPathInfo(dead, &pi)) return 1;
+    static const char *const folders[] = {"savegame", "Multisav", "custldr"};
+    for (size_t i = 0; i < SDL_arraysize(folders); i++) {
+        SDL_snprintf(to, sizeof to, "%s/%s", layer, folders[i]);
+        if (!SDL_CreateDirectory(to)) return 0;
+    }
+    SDL_snprintf(from, sizeof from, "%s/lom.cfg", normal);
+    SDL_snprintf(to, sizeof to, "%s/lom.cfg", layer);
+    if (!copy_if_file(from, to)) return 0;
+    SDL_snprintf(from, sizeof from, "%s/custldr", normal);
+    SDL_snprintf(to, sizeof to, "%s/custldr", layer);
+    if (lom_path_resolve(from, real, sizeof real) == LOM_OK && SDL_GetPathInfo(real, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY) {
+        copying c = {real, to, 1};
+        if (!SDL_EnumerateDirectory(real, copy_leader, &c) || !c.ok) return 0;
+    }
+    SDL_snprintf(from, sizeof from, "%s.deleted", normal);
+    char *gone = SDL_LoadFile(from, NULL);
+    for (char *line = gone, *next; line && *line; line = next) {
+        next = SDL_strchr(line, '\n');
+        if (next) *next++ = 0;
+        if (!SDL_strncasecmp(line, "custldr/", 8) || !SDL_strcasecmp(line, "lom.cfg")) {
+            SDL_strlcat(list, line, sizeof list);
+            SDL_strlcat(list, "\n", sizeof list);
+        }
+    }
+    SDL_free(gone);
+    return SDL_SaveFile(dead, list, SDL_strlen(list));
+}
+
+/* The game folder is only ever read. Saves and settings go to the player folder: one for each save setup. */
+int lom_install_enter(const char *game, const lom_mod_plan *plan)
+{
+    char user[PATH_N], normal[PATH_N], layer[PATH_N], why[PATH_N * 2];
+    if (!user_dir(user, sizeof user)) {
+        ui_tell(NULL, "The folder for saves and settings could not be created.");
+        return 0;
+    }
+    SDL_snprintf(normal, sizeof normal, "%s/game", user);
+    int own = plan && plan->setup[0];
+    if (own) SDL_snprintf(layer, sizeof layer, "%s/setups/%s/game", user, plan->setup);
+    else SDL_strlcpy(layer, normal, sizeof layer);
+    lom_files_confine_reset();
+    int ok = (!own || (SDL_CreateDirectory(layer) && seed_setup(normal, layer))) && lom_files_set_layers(game, layer) == LOM_OK;
+    if (ok && plan && plan->on) {
+        char registry[PATH_N];
+        const char *app = SDL_GetBasePath();
+        SDL_snprintf(registry, sizeof registry, "%slom_registry.ini", app ? app : "");
+        for (int i = 0; i < plan->layers && ok; i++) ok = lom_files_add_layer(plan->layer[i]) == LOM_OK;
+        ok = ok && lom_files_confine_add(layer, 1) == LOM_OK && lom_files_confine_add(game, 0) == LOM_OK &&
+             lom_files_confine_add(plan->root, 0) == LOM_OK && lom_files_confine_add(registry, 0) == LOM_OK;
+    }
+    if (!ok || !change_dir(layer)) {
+        SDL_snprintf(why, sizeof why, "Cannot write saves and settings to %s.", layer);
+        ui_tell(NULL, why);
+        return 0;
+    }
+    SDL_Log("game files: %s\nsaves and settings: %s", game, layer);
+    return 1;
+}
+
 int lom_install_boot(int *argc, char **argv)
 {
     if (!take_args(argc, argv)) {
@@ -772,27 +871,32 @@ int lom_install_boot(int *argc, char **argv)
     }
     const char *named = g_explicit ? g_explicit : SDL_getenv("LOM_GAME_DIR");
     int find = (named && *named) || (!flag("LOM_RUN_HERE") && (LOM_FIND_INSTALL || flag("LOM_FIND_INSTALL")));
-    char err[512], dir[PATH_N], user[PATH_N], layer[PATH_N], why[PATH_N * 2];
+    char err[512], dir[PATH_N], user[PATH_N];
     if (!find) {
         char found[PATH_N];
         const char *exe = SDL_getenv("LOM_EXE");
         if (!exe) exe = lom_path_resolve("lomse.exe", found, sizeof found) == LOM_OK ? found : "lomse.exe";
         err[0] = 0;
-        if (lom_data_load(exe, err, sizeof err)) return 1;
-        ui_tell(NULL, err);
-        return 0;
+        if (!lom_data_load(exe, err, sizeof err)) {
+            ui_tell(NULL, err);
+            return 0;
+        }
+        const lom_mod_plan *plan = g_mods ? g_mods(NULL) : NULL;
+        if (!plan || !plan->on) return 1;
+        char *here = SDL_GetCurrentDirectory();
+        int entered = here && lom_install_enter(here, plan);
+        SDL_free(here);
+        return entered;
     }
     if (!lom_install_find(dir, sizeof dir)) return 0;
-    if (!user_dir(user, sizeof user)) {
-        ui_tell(NULL, "The folder for saves and settings could not be created.");
-        return 0;
+    const lom_mod_plan *plan = NULL;
+    if (g_mods) {
+        char mods[PATH_N];
+        int have = user_dir(user, sizeof user);
+        if (have) SDL_snprintf(mods, sizeof mods, "%s/mods", user);
+        plan = g_mods(have ? mods : NULL);
     }
-    SDL_snprintf(layer, sizeof layer, "%s/game", user);
-    if (lom_files_set_layers(dir, layer) != LOM_OK || !change_dir(layer)) {
-        SDL_snprintf(why, sizeof why, "Cannot write saves and settings to %s.", layer);
-        ui_tell(NULL, why);
-        return 0;
-    }
-    SDL_Log("game files: %s\nsaves and settings: %s", dir, layer);
+    if (!lom_install_enter(dir, plan)) return 0;
+    SDL_strlcpy(g_game, dir, sizeof g_game);
     return 1;
 }

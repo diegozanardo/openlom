@@ -26,26 +26,26 @@ int ArmyH::army_tu_415940(ArmyH *o)
         return 0;
     g_state.map.table.drop_transients(id);
     int i = 0;
-    if (f4c > 0) {
+    if (unit_count > 0) {
         char *p = (char *)this + (432);
         do {
-            ((It *)(USLOT(o, o->f4c)))[0] = *(It *)(p - ( 48 ));
+            ((It *)(USLOT(o, o->unit_count)))[0] = *(It *)(p - ( 48 ));
             *(long *)(p - (8)) = 0;
             lom_cst(8, &(*(int *)p),  (0));
             *(long *)(p - (16)) = 0;
-            o->f4c++;
+            o->unit_count++;
             i++;
             p += (120);
-        } while (i < f4c);
+        } while (i < unit_count);
     }
-    lom_cst(8, &(f4c),  (0));
+    lom_cst(8, &(unit_count),  (0));
     ((ArmyUnit *)o)->army_tu_415a60();
     ((ArmyUnit *)o)->army_tu_415c20(0, -1);
-    PF(o, unsigned, 96) &= 0x9fffffff;
+    o->flags &= 0x9fffffff;
     o->f5cc = 0;
     g_state.fn_483be0(this);
     f526300(o);
-    if ((PF(o, unsigned, 96) & 0x80000) != 0 && o->f550 >= 0) {
+    if ((o->flags & 0x80000) != 0 && o->f550 >= 0) {
         int own = o->owner;
         Pl *pl;
         if (own >= 0 && own < 16)

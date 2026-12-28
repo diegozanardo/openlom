@@ -24,7 +24,7 @@ G10Fe *G10Ls::lst_find_4fbed0(G10Fe *from)
         if (from == 0)
             i = lom_cld(8, &(lo));
         else
-            i = PF((Entity *)from, int, 80) + 1;
+            i = ((Entity *)from)->id + 1;
         while (i <= hi) {
             G10Fe *e = g_5aa12c.f485080(i, 0x2f);
             if (e != 0) {

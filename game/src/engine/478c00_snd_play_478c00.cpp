@@ -35,7 +35,7 @@ struct E1Sn16 {
 };
 int SoundManager::f478c00(int id)
 {
-    if (PF(this, void *, 5512) == 0 || id < 0 || id > PF(this, int, 4440) - 1 || PF(this, int, 5484) <= -0x9c4)
+    if (this->f13b4 == 0 || id < 0 || id > PF(this, int, 4440) - 1 || this->f13a0 <= -0x9c4)
         return -1;
     unsigned st;
     int idx;

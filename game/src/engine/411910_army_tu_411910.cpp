@@ -5,7 +5,7 @@ extern "C" void lom_sdtor_ArmyC(void *, unsigned) __asm__("__ZN4Self16army_dtor_
 void ArmyC::scalar_dtor_slot(unsigned lom_fl) { lom_sdtor_ArmyC(this, lom_fl); }
 ArmyC::~ArmyC()
 {
-    volatile int n = f4c;
+    volatile int n = unit_count;
     lom_delete(p58c);
     lom_delete(p598);
     g_5787c0 -= 0x5dc;

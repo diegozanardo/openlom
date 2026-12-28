@@ -80,16 +80,16 @@ int BX::bldg_tu_43eff0(int a0, int a1, int a2, int a3, int a4)
         if (*(char *)&g_5aa180) {
             Ui *u = g_5a7b78;
             int w = PF(t, int, 80);
-            if (PF(u, int, 168)) {
-                int n = --PF(u, int, 168);
-                int *st = PF(u, int *, 160);
+            if (((GameScript *)u)->sp) {
+                int n = --((GameScript *)u)->sp;
+                int *st = ((int *)((GameScript *)u)->stack);
                 lom_cst(8, &(st[(((lom_ix(n * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (1));
                 lom_cst(8, &(st[(((lom_ix(n * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (w));
             } else {
-                PF(u, int, 248) = 3;
+                ((GameScript *)u)->error_code = 3;
                 u->a();
-                PF(u, int, 248) = 0;
-                PF(u, int, 288) = 0;
+                ((GameScript *)u)->error_code = 0;
+                ((GameScript *)u)->error_aux = 0;
             }
             g_5a7b78->f4d05e0(PF(&g_5aa180, int, 0), LOM_GPAY(g_5aa184));
         }

@@ -8,8 +8,8 @@ int __stdcall combat_set_cmd_3_407cf0(int a, int b)
         return 0;
     if (g_state.find_unit(b, 0) == 0)
         return 0;
-    o->fc2 = (short)b;
-    o->fc0 = 3;
+    o->command_arg = (short)b;
+    o->command = 3;
     o->fc1 = 0;
     return 1;
 }

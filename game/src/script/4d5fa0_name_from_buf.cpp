@@ -1,5 +1,8 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/machine.h"
+#ifdef __LP64__
+extern "C" void lom_names_full(int capacity);
+#endif
 int __fastcall script_name_from_buf(GameScript *vm, int edx_unused, ScriptValue *out, void *fp)
 {
     char buf[0xc8];
@@ -17,6 +20,9 @@ int __fastcall script_name_from_buf(GameScript *vm, int edx_unused, ScriptValue 
     int id;
     for (;;) {
         if (!n) {
+#ifdef __LP64__
+            if (vm->name_next >= vm->name_capacity) lom_names_full(vm->name_capacity);
+#endif
             n = (NameRec *)script_dbg_alloc((int)sizeof(NameRec), script_dbg_file, 0x3ef, 0);
             if (!n) { id = vm->name_capacity; break; }
             int l = strlen(buf);

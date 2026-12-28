@@ -27,11 +27,11 @@ int Cls9::vslot3(int *q)
 {LOM_UNSHIFTED("src/eng/4ad2b0_rect_hit_4ad2b0.cpp: view parted base: T:Self@src/eng/4ad2b0_rect_hit_4ad2b0.cpp + 0x0 as T:Entity@src/eng/4ad2b0_rect_hit_4ad2b0.cpp");
     Rect4 a, b;
     if (PF(this, Spr *, 88) != 0 && ((Entity *)this)->id >= 0) {
-        PF(this, Spr *, 88)->sw_rect(&a, ((Entity *)this)->f0c, ((Entity *)this)->f10);
+        PF(this, Spr *, 88)->sw_rect(&a, ((Entity *)this)->pos_x, ((Entity *)this)->pos_y);
         if (a.c >= q[0] && a.d >= (LOM_UNSHIFTED("src/eng/4ad2b0_rect_hit_4ad2b0.cpp:18: []: object of unknown layout"), q[1]) && a.a <= (LOM_UNSHIFTED("src/eng/4ad2b0_rect_hit_4ad2b0.cpp:18: []: object of unknown layout"), q[2]) && a.b <= (LOM_UNSHIFTED("src/eng/4ad2b0_rect_hit_4ad2b0.cpp:18: []: object of unknown layout"), q[3]))
             return 1;
         if (PF(this, Spr *, 296) != 0) {
-            a = *PF(this, Spr *, 296)->sw_rect(&b, ((Entity *)this)->f0c, PF(this, int, 288) + ((Entity *)this)->f10);
+            a = *PF(this, Spr *, 296)->sw_rect(&b, ((Entity *)this)->pos_x, PF(this, int, 288) + ((Entity *)this)->pos_y);
             if (a.c >= q[0] && a.d >= (LOM_UNSHIFTED("src/eng/4ad2b0_rect_hit_4ad2b0.cpp:22: []: object of unknown layout"), q[1]) && a.a <= (LOM_UNSHIFTED("src/eng/4ad2b0_rect_hit_4ad2b0.cpp:22: []: object of unknown layout"), q[2]) && a.b <= (LOM_UNSHIFTED("src/eng/4ad2b0_rect_hit_4ad2b0.cpp:22: []: object of unknown layout"), q[3]))
                 return 1;
         }

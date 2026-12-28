@@ -10,7 +10,11 @@ void __cdecl op_getvirtualspellknowledge(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
+#ifdef __LP64__
+    if (k < 0xa8 && k >= 0) {
+#else
     if (k <= 0xa8 && k >= 0) {
+#endif
         ScriptValue r;
         r.tag = 1;
         r.i = g_586a4c[((lom_cm(lom_cv0, lom_cs0, 16146, 5794380 + lom_ix(k) * 4) - 5827892) / 4)] ? -1 : 0;

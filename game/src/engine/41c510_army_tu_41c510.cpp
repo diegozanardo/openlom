@@ -19,16 +19,16 @@ int __stdcall army_tu_41c510(Msg *m)
         return 0;
     int x = m->f8, y = m->fc;
     char *gs = g_5a7b78;
-    if (PF(gs, int, 168)) {
-        int n = --PF(gs, int, 168);
-        int *st = PF(gs, int *, 160);
+    if (((GameScript *)gs)->sp) {
+        int n = --((GameScript *)gs)->sp;
+        int *st = ((int *)((GameScript *)gs)->stack);
         lom_cst(8, &(st[(((lom_ix(n * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (x));
         lom_cst(8, &(st[(((lom_ix(n * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (y));
     } else {
-        PF(gs, int, 248) = 3;
+        ((GameScript *)gs)->error_code = 3;
         ((GameScript *)gs)->report();
-        PF(gs, int, 248) = 0;
-        PF(gs, int, 288) = 0;
+        ((GameScript *)gs)->error_code = 0;
+        ((GameScript *)gs)->error_aux = 0;
     }
     h41d5f0(e, m->f4, g_5a7b78);
     return 1;

@@ -33,7 +33,7 @@ void Self::city_tu_44ea50(int p)
     char *self = (char *)this;
     for (int i = g_5ae998, hi = g_5ae98c; i <= hi; i++) {
         Entity *e = g_5ae974.get(i);
-        if (e == 0 || PF(e, int, 8) != 2 || PF(e, int, 152) == p || PF(e, int, 256) != PF(self, int, 80))
+        if (e == 0 || e->class_id != 2 || PF(e, int, 152) == p || PF(e, int, 256) != PF(self, int, 80))
             continue;
         if (PF(e, int, 176) == 0xd) {
             Ot *x = ((Bd *)e)->a();

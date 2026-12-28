@@ -11,12 +11,12 @@ sound, scripts and trademarks belong to their owners.
 | System | State |
 |---|---|
 | macOS on Apple silicon | The tested version. It has been played. It is the reference for the scenarios below. |
-| Linux x86-64 | Early test build. In automated runs it drew the same pictures and followed the same timeline as the Mac build in every scenario compared. In six trade-screen scenarios, leftover memory in the trade window's internal lists differs, which players do not see. Tested in a container and with automated scenarios without a screen. A real desktop, sound, window and the folder picker have not been tried. Needs glibc 2.38 or newer (Ubuntu 24.04, Debian 13). |
-| Windows x64 | Early test build. Under Wine, in automated runs without a screen, the download started new games, fought a battle from a saved game, and saved and loaded. Tested under Wine only, never on a real Windows PC. |
+| Linux x86-64 | Early test build. The full comparison with the Mac build was last made for the second test build: in every scenario compared it drew the same pictures and followed the same timeline, apart from leftover memory in the trade window that players do not see. It has not been repeated since. Tested in containers and with automated runs without a screen. A real desktop, sound, window and the folder picker have not been tried. Needs glibc 2.38 or newer (Ubuntu 24.04, Debian 13). |
+| Windows x64 | Early test build. Tested with automated runs under Wine without a screen. Our tests of it run under Wine; we have not tested it on a real Windows PC. |
 
-The 71 scenarios are automated runs: new games, saving and loading, battles and sieges, spells, temples and faith,
-quests, trade, prisoners and spies, city and army screens, a game won from start to finish and a game lost. They compare
-this project's builds with each other, not with the original game.
+The automated runs are new games, saving and loading, battles and sieges, spells, temples and faith, quests, trade,
+prisoners and spies, city and army screens, a game won and a game lost. They compare this project's builds with each
+other, not with the original game.
 No arm64 download or build steps are offered yet.
 
 ## Get the game
@@ -70,6 +70,28 @@ To choose again, delete `install.txt` from the folder listed under Saved games.
 It opens as a borderless full screen window. Set `LOM_WINDOW_MODE=windowed` or `LOM_WINDOW_MODE=fullscreen` to change
 that.
 
+## Classic and Enhanced
+
+There are two ways to play. **Classic** plays as the original does. **Enhanced** adds fixes, most of them small
+conveniences, among them an autosave at every turn. One balance change is offered and is off unless you choose it.
+
+A new player starts in Enhanced. So does anyone coming from an earlier test build who never chose a mode. Classic is one
+click away: choose **Mods** on the main menu, then **Switch**. **Fixes** on the same screen turns single fixes on or off.
+
+## Mods
+
+**Mods** on the main menu (or Ctrl+M there, for a mod whose own menu has no button) lists your mods. **Add mod** adds one
+from your computer, **Get mods** downloads one from the list on [lordsofmagic.net](https://lordsofmagic.net), and
+**Apply** starts the game again with your choice. If the mod has its own main menu, as GS5R3 does,
+a note about Ctrl+M appears first; choose **Apply** once more. A newly installed mod starts switched off. Your game folder is never
+changed. Only add mods from people you trust.
+
+GS5R3, the large mod by Mantera, is offered through Get mods, from
+[openlom-mods](https://github.com/jake-bliss/openlom-mods). It is Mantera's work; see
+[Mantera's site](http://mantera.xorgate.com/website.html). It is not part of this repository or its downloads.
+
+How mods work, how saved games are kept apart, and how to make one are in [docs/mods.md](docs/mods.md).
+
 ## Saved games
 
 When the program has found or been told your game folder, it does not write into it. Saves and settings go to the `game`
@@ -99,14 +121,26 @@ The script downloads SDL 3, builds it, and builds the app `build/macos/Lords of 
 
 ## Build on Linux (early test build)
 
-Tested on Debian trixie. On Debian trixie or Ubuntu 25.04 and later:
+Tested on Debian trixie. You need SDL 3.4.22 or later, and the build stops with a message if yours is older. Install
+the tools:
 
-    sudo apt install clang lld llvm cmake ninja-build python3 pkg-config zlib1g-dev libsdl3-dev
-    cmake -S game -B build-linux -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_ASM_COMPILER=clang -DLOM_FIND_INSTALL=ON
+    sudo apt install clang lld llvm cmake ninja-build python3 pkg-config zlib1g-dev curl ca-certificates
+
+SDL 3 in Debian trixie and in older releases is older than 3.4.22. If your system has 3.4.22 or later, install its
+development package (`libsdl3-dev`) and skip the next step. Otherwise build SDL 3 yourself. These are the libraries it
+needs for windows and sound:
+
+    sudo apt install make libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
+        libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libwayland-bin libdecor-0-dev libdrm-dev \
+        libgbm-dev libegl1-mesa-dev libgl1-mesa-dev libgles2-mesa-dev libasound2-dev libpulse-dev libpipewire-0.3-dev \
+        libdbus-1-dev libudev-dev libibus-1.0-dev
+    sh packaging/linux/build-sdl.sh "$HOME/sdl3"
+
+Then, in this folder:
+    cmake -S game -B build-linux -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_ASM_COMPILER=clang -DCMAKE_PREFIX_PATH="$HOME/sdl3" -DLOM_FIND_INSTALL=ON
     ninja -C build-linux
 
-The program is `build-linux/lomse`. All three compiler settings are needed. Older Ubuntu releases have no SDL 3 package;
-building SDL 3 yourself there has not been tested.
+The program is `build-linux/lomse`. All three compiler settings are needed.
 
 ## Build for Windows (early test build)
 
@@ -125,6 +159,9 @@ the PC and keep the files together.
 - Videos are played by libsmacker, so they may look or sound slightly different.
 - Settings the original kept in the Windows registry are kept in a file called `lom_registry.ini`.
 - It is not finished. Expect bugs and crashes, and save often.
+
+Several Enhanced fixes follow ideas from the 3.02 Unofficial Patch by Ascension64. The Enhanced fixes repeat a few
+short lines of the game's own scripts where they have to replace them or work the same way. The rest is our own work.
 
 ## Report a bug
 
@@ -146,5 +183,5 @@ This project's own contributions are offered under the GNU General Public Licens
 The game, its art, sound, scripts and trademarks belong to their owners. The source here was rebuilt from the game's
 program, and the licence gives no rights to that program or to anything else of theirs.
 
-libsmacker, zlib, the blast decoder and SDL 3 keep their own licences. They are listed in
+libsmacker, zlib, miniz, zstd, Monocypher, the blast decoder and SDL 3 keep their own licences. They are listed in
 [THIRD_PARTY.md](THIRD_PARTY.md), with the full texts in `licenses/`.

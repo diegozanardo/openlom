@@ -39,6 +39,9 @@ struct __attribute__((aligned(8))) E3Army {
     void f4ffa80() __asm__("__ZN4D5Ui14ui_pump_4ffa80Ev");
 };
 #define E3ARMY ((E3Army *)&g_584ae8)
+#ifdef __LP64__
+extern "C" void lom_autosave_tick(void);
+#endif
 int __stdcall winmain_4ff8b0(void *hInst, void *hPrev, char *cmd, int show)
 {
     char *p = cmd;
@@ -81,8 +84,13 @@ int __stdcall winmain_4ff8b0(void *hInst, void *hPrev, char *cmd, int show)
                 } else {
                     UpdateWindow(wnd);
                     OutputDebugStringA("Before WinMain message loop\r\n");
-                    while (g_5d2ca0 == 0)
+                    while (g_5d2ca0 == 0) {
                         E3ARMY->f4ffa80();
+#ifdef __LP64__
+                        if (g_5d2ca0 == 0)
+                            lom_autosave_tick();
+#endif
+                    }
                     f5338f4(1);
                 }
             } __except (f4ff890()) {

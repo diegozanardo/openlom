@@ -52,7 +52,7 @@ int GS4::army_tu_418f70(ArmyX *e, int loc)
                 return 1;
             }
             if (flag)
-                PF(e, unsigned, 96) |= 0x40000;
+                e->flags |= 0x40000;
             return 1;
         case 3:
             return 1;
@@ -67,7 +67,7 @@ int GS4::army_tu_418f70(ArmyX *e, int loc)
             case 5:
             case 6:
                 if (flag)
-                    PF(e, unsigned, 96) |= m;
+                    e->flags |= m;
                 break;
             case 3:
                 if (PF(f1, unsigned char, 96) & 0x40) {
@@ -76,7 +76,7 @@ int GS4::army_tu_418f70(ArmyX *e, int loc)
                         if (cur < 0 || cur == f1->id) {
                             PF(this, int, 29352) = ( lom_cld ( 8 , & f1->id ));
                             e->f4176d0(0);
-                            PF(e, unsigned, 96) |= 0x4000000;
+                            e->flags |= 0x4000000;
                             g_5af174 = 0;
                             Entity *x = ((EntityTable *)&map.table)->get(e->id);
                             if (x)
@@ -101,7 +101,7 @@ int GS4::army_tu_418f70(ArmyX *e, int loc)
         if (st > 4 && st <= 6) {
             if (!flag)
                 return 1;
-            PF(e, unsigned, 96) |= m;
+            e->flags |= m;
             return 1;
         }
     }
@@ -110,7 +110,7 @@ int GS4::army_tu_418f70(ArmyX *e, int loc)
         if (st == 2 || (st > 4 && st <= 6)) {
         setf:
             if (flag)
-                PF(e, unsigned, 96) |= m;
+                e->flags |= m;
             return 1;
         }
     }

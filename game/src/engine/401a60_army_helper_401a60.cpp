@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/army_order.h"
 struct ArmyH : ArmyUnit {
     void army_helper_401a60(Entity *a);
 };
@@ -52,19 +53,19 @@ void ArmyH::army_helper_401a60(Entity *a0)
         r = g_555148;
     }
     int rng = ((Q *)a)->f401020(r);
-    lom_cst(8, &(f08),  (lom_cld(8, &(a->location))));
-    t = g_state.find(f0c, 0);
+    lom_cst(8, &(((ArmyOrder *)this)->dest),  (lom_cld(8, &(a->location))));
+    t = g_state.find(((ArmyOrder *)this)->f0c, 0);
     if (t != 0) {
-        if (((Q *)t)->f407d50() || t->owner == a->owner || (((Q *)t)->f420620() && ((Q *)t)->f458170()) || !((Q *)t)->f5071c0(a->owner) || g_state.map.chebyshev(f08, t->location) > rng)
+        if (((Q *)t)->f407d50() || t->owner == a->owner || (((Q *)t)->f420620() && ((Q *)t)->f458170()) || !((Q *)t)->f5071c0(a->owner) || g_state.map.chebyshev(((ArmyOrder *)this)->dest, t->location) > rng)
             t = 0;
     }
     if (t == 0) {
-        t = qt->f401760(a, f08, rng);
+        t = qt->f401760(a, ((ArmyOrder *)this)->dest, rng);
         if (t == 0)
             goto fail;
     }
     if ((!((Q *)t)->f420620() || !((Q *)t)->f458170()) && ((Q *)t)->f5071c0(a->owner)) {
-        lom_cst(8, &(f0c),  (lom_cld(8, &(t->id))));
+        lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(t->id))));
         int d = g_state.map.chebyshev(a->location, t->location);
         int dir = g_state.map.direction(a->location, t->location);
         if (dir != 8) {
@@ -92,7 +93,7 @@ void ArmyH::army_helper_401a60(Entity *a0)
                         }
                     } else {
                         if (qt->f409bc0(a, d)) {
-                            lom_cst(8, &(PF(this, int, 0)),  (0x30));
+                            lom_cst(8, &(((ArmyOrder *)this)->kind),  (0x30));
                             return;
                         }
 #ifdef __LP64__

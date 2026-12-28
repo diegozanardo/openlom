@@ -10,7 +10,7 @@ void J1VirtUnits::f44c8f0()
         f539660(a58, 0x2a0, 1, fp);
         obj->wr(fp);
         f539660(&f54, 4, 1, fp);
-        f539660(&f4c, 4, 1, fp);
+        f539660(&unit_count, 4, 1, fp);
         f539660(&f50, 4, 1, fp);
         f539660(&f48, 4, 1, fp);
         fclose(fp);

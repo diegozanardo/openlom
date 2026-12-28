@@ -28,7 +28,7 @@ void D3Pn47c040::army_place_47c040(int *p)
             { extern void lom_job_run(const void *, int *) __asm__("_lom_job_run"); lom_job_run(p, 0); }
         } else {
             e->f415170(&loc, p[2]);
-            if (loc.f4c > 0) {
+            if (loc.unit_count > 0) {
                 if ((p[0x3b] & 0x20U) != 0)
                     lom_cst(8, &(e->f54),  (0x40000));
                 else if ((p[0x3b] & 0x40U) != 0)
@@ -58,7 +58,7 @@ void D3Pn47c040::army_place_47c040(int *p)
         }
         e->f415170(&loc, p[2]);
         iv4 = 0;
-        if (loc.f4c < 1) {
+        if (loc.unit_count < 1) {
             iv5 = 0;
         } else {
             iv5 = f4c6fc0()->f4b1490(&loc, p);

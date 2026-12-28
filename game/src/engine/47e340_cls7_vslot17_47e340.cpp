@@ -39,21 +39,21 @@ struct Cls7 : Self {
 };
 void Cls7::vslot17(Dc *dc)
 {
-    if ((f34 & 2) != 0 || f14 != f0c || f18 != f10) {
+    if ((f34 & 2) != 0 || f14 != pos_x || f18 != pos_y) {
         m4fd4d0(dc);
         if (fb8 != 0) {
             Rect4 tmp;
-            int yy = f10;
+            int yy = pos_y;
             yy += fbc;
-            Rect4 *p = fb8->sw_rect(&tmp, f0c, yy);
+            Rect4 *p = fb8->sw_rect(&tmp, pos_x, yy);
             dc->f476010(*p);
         }
         int x = 0;
         int y = 0;
         if (f98 != 0 && PF(this, Spr *, 88) != 0)
             PF(this, Spr *, 88)->f49cb20(&x, &y, f98, -1);
-        ((Part *)((char *)this + ( 240 )))->c(dc, x + f0c, y + f10);
-        ((Part2 *)((char *)this + ( 216 )))->c(dc, f0c, f10);
+        ((Part *)((char *)this + ( 240 )))->c(dc, x + pos_x, y + pos_y);
+        ((Part2 *)((char *)this + ( 216 )))->c(dc, pos_x, pos_y);
     }
 }
 

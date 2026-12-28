@@ -91,7 +91,7 @@ void __cdecl city_tu_450800(City *city, int plr, int sel, GameScript *vm)
             vm->raise_error(0xe);
             return;
         }
-        g_5aa12c.map.move_entity((Entity *)city, PF(city, int, 56), a);
+        g_5aa12c.map.move_entity((Entity *)city, city->loc1c, a);
         return;
     }
     case 11:

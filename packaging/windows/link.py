@@ -23,6 +23,29 @@ def symbols(nm, paths):
             out.setdefault(path, []).append((name, kind))
     return out
 
+def plain(name):
+    for p in ('__imp_', 'lom_emu_', 'lom_fmt_', '__mingw_'):
+        if name.startswith(p):
+            name = name[len(p):]
+    return name
+
+def platform_crt(syms, system):
+    for p, s in syms.items():
+        defined = {n for n, k in s if k not in 'Uw'}
+        if 'lom_crt_vsprintf' in defined:
+            return p, {plain(n): n for n in defined if plain(n) in system}
+    return None, {}
+
+def misbound(objs, syms, tables, ours):
+    bad = []
+    for p in objs:
+        for n, k in syms.get(p, ()):
+            to = tables.get(p, {}).get(n, n)
+            want = ours.get(plain(to))
+            if k == 'U' and want and to not in (want, '__imp_' + want):
+                bad.append('%s: %s binds to %s, not the platform %s' % (p, n, to, want))
+    return bad
+
 def expand(args):
     for a in args:
         if a.startswith('@') and os.path.isfile(a[1:]):
@@ -51,12 +74,16 @@ def main():
     clash = sorted((ours & system) - KEEP)
     renames = {n: 'lom_emu_' + n for n in clash}
     formats = {n: 'lom_fmt_' + n[len('__mingw_'):] for n in FORMATTED}
-    stage = os.path.abspath('lom_stage')
+    stage = os.path.abspath('lom_stage_' + os.path.basename(cmd[cmd.index('-o') + 1]))
     shutil.rmtree(stage, ignore_errors=True)
     os.makedirs(stage)
-    moved = {}
+    moved, tables = {}, {}
     here = os.path.dirname(os.path.abspath(__file__))
-    calls, thunks = structcalls.redirects(os.path.dirname(os.getcwd()), syms)
+    build = os.getcwd() if os.path.isfile('compile_commands.json') else os.path.dirname(os.getcwd())
+    calls, thunks = structcalls.redirects(build, syms)
+    provider, ours_crt = platform_crt(syms, system)
+    ours_crt = {b: renames.get(n, n) for b, n in ours_crt.items()}
+    clients = [p for p in objs if keep_obj not in p and p != provider]
     for i, p in enumerate(objs):
         if keep_obj in p:
             continue
@@ -65,12 +92,19 @@ def main():
         if '/platform/' not in p or '/platform/src/native/' in p:
             table.update({n: '__imp_' + renames[n[6:]] for n, _ in syms.get(p, ()) if n.startswith('__imp_') and n[6:] in renames})
         table.update(calls.get(p, {}))
+        if p != provider:
+            table.update({n: ('__imp_' if n.startswith('__imp_') else '') + ours_crt[plain(n)]
+                          for n, k in syms.get(p, ()) if k == 'U' and plain(n) in ours_crt})
+        tables[p] = table
         if not table:
             continue
         lst, out = os.path.join(stage, '%d.syms' % i), os.path.join(stage, '%d%s' % (i, os.path.splitext(p)[1]))
         open(lst, 'w').write(''.join('%s %s\n' % x for x in sorted(table.items())))
         run([objcopy, '--redefine-syms=' + lst, p, out])
         moved[p] = out
+    bad = misbound(clients, syms, tables, ours_crt)
+    if bad:
+        sys.exit('link.py: CRT names the platform provides are bound elsewhere\n' + '\n'.join(bad))
     open('lom_renamed.txt', 'w').write('\n'.join(clash) + '\n')
     args = [moved.get(a, a) for a in args]
     glue = os.path.join(stage, 'structcalls.obj')

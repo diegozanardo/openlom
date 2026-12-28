@@ -15,7 +15,7 @@ char lom_gap_0[44]; };
 struct G1CArmyCp : Holder6 {
     char p30[0x48 - 0x30];
     char lom_gap_0[24]; int f48;
-    char lom_gap_1[4]; int f4c;
+    char lom_gap_1[4]; int unit_count;
     char lom_gap_2[4]; char p50[0xc0 - 0x50];
     char lom_gap_3[104]; char c0;
     char pc1[3];
@@ -37,7 +37,7 @@ struct G1CArmyCp : Holder6 {
  virtual void scalar_dtor_slot(unsigned lom_fl) override { this->~G1CArmyCp(); if (lom_fl & 1) lom_free_this(this); } char lom_gap_4[16]; };
 int G1CArmyCp::army_move_into_group_423320(int a, int b)
 {
-    if (a < 0 || a >= f4c || b < 0 || b >= f4c)
+    if (a < 0 || a >= unit_count || b < 0 || b >= unit_count)
         return 0;
     if (slots[a].f525fc0() >= 0 || slots[b].f525fc0() < 0)
         return 0;
@@ -47,9 +47,9 @@ int G1CArmyCp::army_move_into_group_423320(int a, int b)
             break;
     if (i == b)
         return 1;
-    int j = f4c - 1;
+    int j = unit_count - 1;
     if (b != j) {
-        for (j = b + 1; j < f4c; j++)
+        for (j = b + 1; j < unit_count; j++)
             if (slots[j].f525fc0() >= 0)
                 break;
         j--;

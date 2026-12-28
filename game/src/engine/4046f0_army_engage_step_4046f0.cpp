@@ -2,6 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/c_G9Ct.h"
+#include "../../include/lom/types/army_order.h"
 extern int g_555148;
 struct Qm : G9Ct {
 };
@@ -10,7 +11,7 @@ struct ArmyH : ArmyUnit {
 };
 void ArmyH::army_engage_step_4046f0(Entity *a)
 {
-    Entity *t = g_state.find(class_id, 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->target, 0);
     if (t == 0 || ((ArmyUnit *)t)->f407d50() != 0 || ((ArmyUnit *)a)->army_flag29_clear_506110(t) == 0) {
         ((ArmyUnit *)this)->army_helper_403c30(a);
         return;
@@ -36,7 +37,7 @@ void ArmyH::army_engage_step_4046f0(Entity *a)
     {
         int dir = g_state.map.direction(a->location, t->location);
         d = g_state.map.chebyshev(a->location, t->location);
-        if (((Qm *)&g_state.map)->f4edc30(f08, PF(a, int, 168)) != 0 || d >= 2) {
+        if (((Qm *)&g_state.map)->f4edc30(((ArmyOrder *)this)->dest, PF(a, int, 168)) != 0 || d >= 2) {
             ((ArmyUnit *)this)->army_step_407fd0_2(a, t, d, dir, range, t->location);
             return;
         }

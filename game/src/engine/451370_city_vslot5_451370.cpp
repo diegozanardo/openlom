@@ -38,7 +38,7 @@ int City::vslot5(int a, int b, int c)
     S12Sub2 *w = PF(this, S12Sub2 *, 88);
     if (w == 0)
         return 0;
-    int idx = f4c6fc0()->f54[PF(this, int, 56)].b;
+    int idx = f4c6fc0()->f54[this->location].b;
     if (idx > f4c6fc0()->f4c) {
         r = 0;
         lom_cst(8, &(PF(this, int, 40)),  (1000));
@@ -46,7 +46,7 @@ int City::vslot5(int a, int b, int c)
         r = (idx <= 0) + 1;
     }
     if (r == 0) {
-        Entity *e = PF(this, Entity *, 136);
+        Entity *e = this->city_army;
         if (e && (e->flags & 0x200))
             ((S12City *)e)->f4166d0(a, b);
         return 1;
@@ -55,7 +55,7 @@ int City::vslot5(int a, int b, int c)
     lom_cst(8, &(PF(this, int, 40)),  (a));
     lom_cst(8, &(PF(this, int, 48)),  (b));
     if (g_rec_5a8078[g_5a7d8c].state == 6 && (PF(this, unsigned char, 96) & 2) == 0) {
-        Entity *e = PF(this, Entity *, 136);
+        Entity *e = this->city_army;
         if (e == 0 || (e->flags & 0x20) == 0)
             return 1;
     }
@@ -68,7 +68,7 @@ int City::vslot5(int a, int b, int c)
         if (p && PF(p, S12Sub2 *, 80)) {
             int n = PF(p, S12Sub2 *, 80)->f49d8f0();
             if (n > 0) {
-                int t = (PF(this, int, 80) + g_5af134) % n;
+                int t = (this->id + g_5af134) % n;
                 PF(p, S12Sub2 *, 80)->f49da80((PF(this, unsigned char, 96) & 2) ? 0 : 1);
                 lom_cst(8, &((*(S12Sub2 * *)((char *)(p) + (80)))->f0c),  (t - 1));
                 PF(p, S12Sub2 *, 80)->f49d9a0();

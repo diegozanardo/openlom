@@ -19,14 +19,14 @@ struct ArmyZ : ArmyA {
 void ArmyZ::army_tu_41ae90()
 {
     int i;
-    for (i = 0; i < f4c; i++)
+    for (i = 0; i < unit_count; i++)
         if (((G11Id *)&slots[i])->f521e30())
             break;
-    if (i == f4c)
+    if (i == unit_count)
         return;
-    int l1 = PF(this, int, 56);
+    int l1 = this->location;
     int x = l1 % map()->lw;
-    int l2 = PF(this, int, 56);
+    int l2 = this->location;
     int y = l2 / map()->lw;
     struct __attribute__((aligned(8))) Fr {
         float hi; float  h;
@@ -56,7 +56,7 @@ void ArmyZ::army_tu_41ae90()
     int dir = ((Ca *)&g_5aeefc)->f427880(&f.k, 0);
     float S = f.h + f.out[2];
     f.n = 1;
-    int e = g_5ae970[dir + PF(this, int, 56) * 8];
+    int e = g_5ae970[dir + this->location * 8];
     f5a4 = -0.5f;
     f.hi = S;
     f.lo = S;

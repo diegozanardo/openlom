@@ -389,9 +389,12 @@ void lom_crt_purecall(void)
 
 void lom_crt_terminate(void) { abort(); }
 
+void (*lom_crt_on_exit)(int code);
+
 void lom_crt_exit(int code)
 {
     lom_core_shutdown();
+    if (lom_crt_on_exit) lom_crt_on_exit(code);
     _exit(code);
 }
 
@@ -405,9 +408,20 @@ FILE *lom_crt_fopen(const char *path, const char *mode)
     char rp[1024], m[16];
     size_t k = 0;
     if (!mode) return NULL;
-    for (; *mode && k + 1 < sizeof m; mode++)
-        if (*mode != 't' && *mode != 'c' && *mode != 'n') m[k++] = *mode;
+    /* As the original's _openfile: the letter r, w or a, then flags up to the first it does not know, the rest ignored ("abw" is "ab"). */
+    if (*mode == 'r' || *mode == 'w' || *mode == 'a') {
+        int plus = 0, kind = 0;
+        for (m[k++] = *mode++; *mode && strchr("+btcnSRTD", *mode); mode++) {
+            if (*mode == '+' && plus++) break;
+            if ((*mode == 'b' || *mode == 't') && kind++) break;
+            if (*mode == '+' || *mode == 'b') m[k++] = *mode;
+        }
+    }
     m[k] = 0;
+    if (!k) {
+        errno = EINVAL;
+        return NULL;
+    }
     if (lom_name_invalid(path)) {
         errno = m[0] == 'r' && !strchr(m, '+') ? ENOENT : EINVAL;
         return NULL;

@@ -93,28 +93,28 @@ void __cdecl army_tu_41de50(Entity *e, int slot, int kind, char *vm)
         ((Entity *)e)->vslot11();
     if (res > 0 && PF(c, int, 136) > res) {
         GameScript *u = g_5a7b78;
-        if (PF(u, int, 168)) {
-            int n = --PF(u, int, 168);
+        if (u->sp) {
+            int n = --u->sp;
             int *st = PF(u, int *, 160);
             lom_cst(8, &(st[(((lom_ix(n * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (1));
             lom_cst ( 8 , & ( st[( ( ( lom_ix ( n * 2 + 1) * 4 - 4 ) / 8 * 16 + 8 ) / 4 ) ] ) , ( ( lom_cld ( 8 , & e->id ) ) ));
         } else {
-            PF(u, int, 248) = 3;
+            u->error_code = 3;
             u->report();
-            PF(u, int, 248) = 0;
-            PF(u, int, 288) = 0;
+            u->error_code = 0;
+            u->error_aux = 0;
         }
         u = g_5a7b78;
-        if (PF(u, int, 168)) {
-            int n = --PF(u, int, 168);
+        if (u->sp) {
+            int n = --u->sp;
             int *st = PF(u, int *, 160);
             lom_cst(8, &(st[(((lom_ix(n * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (1));
             lom_cst(8, &(st[(((lom_ix(n * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (slot));
         } else {
-            PF(u, int, 248) = 3;
+            u->error_code = 3;
             u->report();
-            PF(u, int, 248) = 0;
-            PF(u, int, 288) = 0;
+            u->error_code = 0;
+            u->error_aux = 0;
         }
         g_5a7b78->exec_checked(g_5a7cf4, LOM_GPAY(g_5a7cf8), -2);
     }

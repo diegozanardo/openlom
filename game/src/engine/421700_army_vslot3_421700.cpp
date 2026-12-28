@@ -32,13 +32,13 @@ int ArmyC::vslot3(int *r)
 {
     if (((ArmyUnit *)this)->vslot3_call(r) != 0)
         return 1;
-    if (((ArmyUnit *)((char *)this + ( 2224 )))->cls7_helper_4b0860(r, PF(this, int, 24), PF(this, int, 32)) != 0)
+    if (((ArmyUnit *)((char *)this + ( 2224 )))->cls7_helper_4b0860(r, this->pos_x, this->pos_y) != 0)
         return 1;
-    if (((ArmyUnit *)((char *)this + ( 2248 )))->army_helper_42da60(r, PF(this, int, 24), PF(this, int, 32)) != 0)
+    if (((ArmyUnit *)((char *)this + ( 2248 )))->army_helper_42da60(r, this->pos_x, this->pos_y) != 0)
         return 1;
     if (PF(this, G6SwI *, 2320) != 0) {
         int b[4];
-        PF(this, G6SwI *, 2320)->sw_rect(b, PF(this, int, 24), PF(this, int, 2328) + PF(this, int, 32));
+        PF(this, G6SwI *, 2320)->sw_rect(b, this->pos_x, PF(this, int, 2328) + this->pos_y);
         if (b[2] >= r[0] && b[3] >= (LOM_UNSHIFTED("src/eng/421700_army_vslot3_421700.cpp:39: []: object of unknown layout"), r[1]) && b[0] <= (LOM_UNSHIFTED("src/eng/421700_army_vslot3_421700.cpp:39: []: object of unknown layout"), r[2]) && b[1] <= (LOM_UNSHIFTED("src/eng/421700_army_vslot3_421700.cpp:39: []: object of unknown layout"), r[3]))
             return 1;
     }

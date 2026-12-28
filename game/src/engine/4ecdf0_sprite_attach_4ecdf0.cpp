@@ -108,7 +108,7 @@ int __stdcall sprite_attach_4ecdf0(int id, int p2, int p3, int p4, int *out)
         }
     }
     if (spr->army_tu_415e90(p2) == 0) {
-        if (spr->f4c != 0)
+        if (spr->unit_count != 0)
             { r = 0; goto out; }
         if (spr != 0)
             lom_delete(spr);
@@ -142,7 +142,7 @@ int __stdcall sprite_attach_4ecdf0(int id, int p2, int p3, int p4, int *out)
     spr->army_tu_415c20(0, -1);
     *out = -1;
     int i = 0;
-    if (spr->f4c > 0) {
+    if (spr->unit_count > 0) {
         int *k = &spr->slots[0].w[14];
         do {
             if (*k == q.key) {
@@ -151,7 +151,7 @@ int __stdcall sprite_attach_4ecdf0(int id, int p2, int p3, int p4, int *out)
             }
             i++;
             k += (30);
-        } while (i < spr->f4c);
+        } while (i < spr->unit_count);
     }    }
 out:
     return r;

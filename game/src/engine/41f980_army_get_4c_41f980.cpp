@@ -5,5 +5,5 @@ struct ArmyGL : ArmyA {
 };
 int ArmyGL::army_get_4c_41f980(int)
 {
-    return f4c;
+    return unit_count;
 }

@@ -31,7 +31,7 @@ void D4Army::army_reorder_slot_4e74d0(int from, int to)
     nf:;
     }
     ArmyC tmp;
-    int n = f4c;
+    int n = unit_count;
     if (n > 0)
 #ifdef __LP64__
         for (int i = 0; i < n; i++)
@@ -43,19 +43,19 @@ void D4Army::army_reorder_slot_4e74d0(int from, int to)
     int di;
     SlotM6 *dst;
     if (L.tgt == -1) {
-        for (int i = dest; i < f4c - 1; i++)
+        for (int i = dest; i < unit_count - 1; i++)
 #ifdef __LP64__
             lom_urow_copy(&slots[i], &slots[i + 1], 1);
 #else
             slots[i] = slots[i + 1];
 #endif
         src = &tmp.slots[dest];
-        di = f4c * 0x4c + 0x78;
-        dst = &slots[f4c - 1];
+        di = unit_count * 0x4c + 0x78;
+        dst = &slots[unit_count - 1];
     } else {
         if (dest < L.tgt) {
             int i = dest;
-            if (i < f4c) {
+            if (i < unit_count) {
                 do {
                     L.nx = i + 1;
                     if (L.nx == L.tgt)
@@ -66,7 +66,7 @@ void D4Army::army_reorder_slot_4e74d0(int from, int to)
                     slots[i] = slots[i + 1];
 #endif
                     i = L.nx;
-                } while (i < f4c);
+                } while (i < unit_count);
             }
             src = &tmp.slots[dest];
             L.tgt = i;
@@ -94,7 +94,7 @@ void D4Army::army_reorder_slot_4e74d0(int from, int to)
 #else
     *(SlotM6 *)((char *)this + di) = *src;
 #endif
-    for (int i = 0; i < f4c; i++) {
+    for (int i = 0; i < unit_count; i++) {
 #ifdef __LP64__
         long *w = (long *)((char *)&tmp.slots[i] + (56));
         w[0] = 0;
@@ -111,7 +111,7 @@ void D4Army::army_reorder_slot_4e74d0(int from, int to)
         w[7] = 0;
 #endif
     }
-    tmp.f4c = 0;
+    tmp.unit_count = 0;
     vslot11();
     if (f48 == g_5a7d90[g_5a7d8c].f0 && (((unsigned char *)this)[(96)] & 0x20) != 0)
         g_5a7b78->f4d05e0(g_5a7bf4, LOM_GPAY(g_5a7bf8));

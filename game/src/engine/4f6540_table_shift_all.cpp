@@ -6,8 +6,8 @@ void EntityTable::shift_all(int dx, int dy)
         return;
     for (int i = 0; i <= max_used; i++) {
         if (slots[i] != 0) {
-            slots[i]->f0c += dx;
-            slots[i]->f10 += dy;
+            slots[i]->pos_x += dx;
+            slots[i]->pos_y += dy;
         }
     }
 }

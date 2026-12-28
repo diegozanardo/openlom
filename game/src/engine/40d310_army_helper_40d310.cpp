@@ -17,17 +17,17 @@ void ArmyH::army_helper_40d310(Q *vm)
     g_578138 = 0;
     for (int i = PF(this, int, 120) - 1; i >= 0; i--) {
         int v = (*(int *)((char *)(this) + (lom_cm(lom_cv0, lom_cs0, 19, 0 + lom_ix((0x14 + i * 4))) - 0)));
-        int sp = PF(vm, int, 168);
+        int sp = ((GameScript *)vm)->sp;
         if (sp != 0) {
-            int *s = PF(vm, int *, 160);
-            PF(vm, int, 168) = --sp;
+            int *s = ((int *)((GameScript *)vm)->stack);
+            ((GameScript *)vm)->sp = --sp;
             lom_cst(8, &(s[(((lom_ix(sp * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (1));
             lom_cst(8, &(s[(((lom_ix(sp * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (v));
         } else {
-            PF(vm, int, 248) = 3;
+            ((GameScript *)vm)->error_code = 3;
             vm->e();
-            PF(vm, int, 248) = 0;
-            PF(vm, int, 288) = 0;
+            ((GameScript *)vm)->error_code = 0;
+            ((GameScript *)vm)->error_aux = 0;
         }
     }
     vm->x(PF(this, int, 24), PF(this, int, 32), -PF(this, int, 120));

@@ -57,7 +57,7 @@ char lom_gap_0[36]; };
 struct ArmyC : Holder6 {
     char p30[0x48 - 0x30];
     char lom_gap_0[24]; int f48;
-    char lom_gap_1[4]; int f4c;
+    char lom_gap_1[4]; int unit_count;
     char lom_gap_2[4]; char p50[0xc0 - 0x50];
     char lom_gap_3[104]; char c0;
     char pc1[3];

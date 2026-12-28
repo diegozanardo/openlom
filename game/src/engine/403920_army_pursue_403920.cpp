@@ -1,5 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
+#include "../../include/lom/types/army_order.h"
 struct Q {
     int is_ranged() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
     int reach() __asm__("__ZN6ArmySl16army_slot_420600Ev");
@@ -22,9 +23,9 @@ void ArmyH::army_pursue_403920(Entity *a)
         range = ((Q *)a)->reach();
     else
         range = 1;
-    Entity *t = g_state.find(PF(this, int, 24), 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->f0c, 0);
     if (t != 0 && ((~t->flags & 0x100) == 0 || t->owner == a->owner)) {
-        lom_cst(8, &(PF(this, int, 24)),  (-1));
+        lom_cst(8, &(((ArmyOrder *)this)->f0c),  (-1));
         return;
     }
     int d = g_state.map.chebyshev(a->location, t->location);

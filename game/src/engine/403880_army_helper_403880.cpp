@@ -1,12 +1,13 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/army_order.h"
 struct ArmyH : ArmyA {
     int army_helper_403880(Entity *a);
 };
 int ArmyH::army_helper_403880(Entity *a)
 {
-    Entity *e = g_state.find(PF(this, int, 8), 0);
+    Entity *e = g_state.find(((ArmyOrder *)this)->target, 0);
     if (e == 0)
         return 0;
     if (a->location == e->location)

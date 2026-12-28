@@ -14,8 +14,8 @@ int G1BT::combat_set_cmd_17_407860(int a)
     if (o != 0 && !o->f407d50()) {
         int r = ((G1BQ *)((char *)this + (29616)))->f4072f0(o);
         if (r != -1) {
-            o->fc2 = (short)r;
-            o->fc0 = 0x11;
+            o->command_arg = (short)r;
+            o->command = 0x11;
             o->fc1 = 0;
             return 1;
         }

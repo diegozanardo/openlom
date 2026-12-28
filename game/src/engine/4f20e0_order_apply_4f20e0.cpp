@@ -16,6 +16,12 @@ extern char g_5ae974[];
 extern char g_5aee6c[];
 extern char g_5ccff4[];
 extern char g_5ccffc[];
+#ifdef __LP64__
+#include "../../include/lom/types/script.h"
+#include "../../include/lom/types/script_containers.h"
+#include "../../include/lom/types/name_rec.h"
+#include "lom_enhanced.h"
+#endif
 struct E3Pk {
     int id, cnt, amt;
 };
@@ -108,6 +114,41 @@ struct __attribute__((aligned(8))) E3Ord {
 extern "C" E3It *__cdecl f427b80(int) __asm__("__Z19art_type_def_427b80i");
 extern E3Vm *g_5a7b78;
 extern int g_5a7d74, g_5a7d78, g_5577c8, g_5aa7d4, g_5aadb0, g_584ca0;
+#ifdef __LP64__
+void lom_battle_panel_redraw(GameScript *vm);
+
+static int lom_vm_name(GameScript *vm, const char *s)
+{
+    for (int i = 0; i < vm->name_next; i++)
+        if (vm->names[i] && !__builtin_strcmp(vm->names[i]->name, s))
+            return i;
+    return -1;
+}
+
+static ScriptDictEntry *lom_vm_entry(ScriptDict *d, int name)
+{
+    for (int i = 0; d && i < d->count; i++)
+        if ((d->entries[i].key.tag & 0xff) == 5 && d->entries[i].key.i == name)
+            return &d->entries[i];
+    return 0;
+}
+
+static void lom_rocks_forget_y(GameScript *vm)
+{
+    int table = lom_vm_name(vm, "terrainsprites"), y = lom_vm_name(vm, "y");
+    for (int i = vm->dict_top; table >= 0 && y >= 0 && i >= 0; i--) {
+        ScriptDictEntry *t = lom_vm_entry(vm->dict_stack[i], table);
+        if (t == 0 || (t->value.tag & 0xff) != 7)
+            continue;
+        ScriptDictEntry *e = lom_vm_entry((ScriptDict *)t->value.p, y);
+        if (e) {
+            e->key.tag = 0;
+            e->value.tag = 0;
+        }
+        return;
+    }
+}
+#endif
 int E3Ord::order_apply_4f20e0()
 {LOM_UNSHIFTED("src/eng/4f20e0_order_apply_4f20e0.cpp: view unknown step: V:__ZN5E3Ord18order_apply_4f20e0Ev:t:54550@src/eng/4f20e0_order_apply_4f20e0.cpp + 0x0 as A:__ZN5G12Sl7f529140Ev:t");
     E3Ct *ct = ((E3Ce *)&g_5aee6c)->f4efe80(id);
@@ -115,6 +156,10 @@ int E3Ord::order_apply_4f20e0()
     E3En *en = ((E3Cmb *)&g_5aa12c)->f485080(f24, 0x2f);
     if (en == 0 || ct == 0)
         return 0;
+#ifdef __LP64__
+    if (lom_fix(FIX_CREATE_ROCKS) && ((int *)ct)[6] == 0)
+        lom_rocks_forget_y((GameScript *)g_5a7b78);
+#endif
     int *t = (int *)(ArmyA *)en;
     int i = f28;
     if (i < 0)
@@ -228,5 +273,8 @@ int E3Ord::order_apply_4f20e0()
         g_584ae8.ui_state(1);
         g_584ae8.ui_state(0);
     }
+#ifdef __LP64__
+    lom_battle_panel_redraw((GameScript *)g_5a7b78);
+#endif
     return 1;
 }

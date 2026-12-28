@@ -25,7 +25,7 @@ int ArmyH::army_tu_4154e0(int kind, int apply)
         break;
     }
     int i = 0;
-    if (PF(this, int, 152) > 0) {
+    if (this->unit_count > 0) {
         char *p = (char *)this + (408);
         do {
             int k = ((G12Sl *)LOM_UBACK(p, 0x10, (p - 0x10)))->f525fc0();
@@ -41,7 +41,7 @@ int ArmyH::army_tu_4154e0(int kind, int apply)
             }
             i++;
             p += (120);
-        } while (i < PF(this, int, 152));
+        } while (i < this->unit_count);
     }
     if (apply != 0 && want >= 0) {
         if (idxA > 0)

@@ -49,24 +49,24 @@ void B10bDep::army_tu_413b30()
     if (P != 0 && (PF(P, char, 5920) & 2)) {
         f415c20(0, -1);
         ArmyA *ga = (ArmyA *)&g_5aa78c;
-        if (owner == LOM_LINKIDX(ga->get_link()) && f4c > 0) {
+        if (owner == LOM_LINKIDX(ga->get_link()) && unit_count > 0) {
             int i = 0;
             do {
                 ga->slots[i] = slots[i];
                 i++;
-            } while (i < f4c);
+            } while (i < unit_count);
         }
         ArmyA *gb = (ArmyA *)&g_5aad68;
-        if (owner == LOM_LINKIDX(gb->get_link()) && f4c > 0) {
+        if (owner == LOM_LINKIDX(gb->get_link()) && unit_count > 0) {
             int j = 0;
             do {
                 gb->slots[j] = slots[j];
                 j++;
-            } while (j < f4c);
+            } while (j < unit_count);
         }
     }
     int m;
-    for (m = 0; m < f4c; m++) {
+    for (m = 0; m < unit_count; m++) {
         char *s = ((B10bSQ *)&slots[m])->f5291e0();
         int k = 1;
         if (s)
@@ -90,7 +90,7 @@ void B10bDep::army_tu_413b30()
     g_579458.army_zero64();
     ((ArmyUnit *)this)->f4e7300();
     int si;
-    for (si = 0; si < f4c; si++) {
+    for (si = 0; si < unit_count; si++) {
         Slot4c *sl = &slots[si];
         ((B10bSQ *)sl)->f521e00();
         char *s = ((B10bSQ *)sl)->f5291e0();
@@ -105,7 +105,7 @@ void B10bDep::army_tu_413b30()
                 lom_cst(8, &(e->f2c),  (0));
                 lom_cst(8, &(PF(e, int, 136)),  ((lom_cld(8, &PF(this, int, 136)))));
                 lom_cst(8, &(e->owner),  ((lom_cld(8, &owner))));
-                lom_cst(8, &(e->f4c),  ((lom_cld(8, &f4c))));
+                lom_cst(8, &(e->unit_count),  ((lom_cld(8, &unit_count))));
                 lom_cst(8, &(e->f50),  ((lom_cld(8, &f50))));
                 lom_cst(8, &(e->f54),  ((lom_cld(8, &f54))));
                 lom_cst(8, &(PF(e, int, 176)),  ((lom_cld(8, &PF(this, int, 176)))));
@@ -151,10 +151,10 @@ void B10bDep::army_tu_413b30()
                 e->f5ac = (char)si;
                 lom_cst(8, &(e->id),  (-1));
                 lom_cst(8, &(PF(e, int, 120)),  (0));
-                lom_cst(8, &(e->f4c),  (1));
+                lom_cst(8, &(e->unit_count),  (1));
                 e->slots[0] = *sl;
                 int b;
-                for (b = 1; b < f4c; b++) {
+                for (b = 1; b < unit_count; b++) {
 #ifdef __LP64__
                     *lom_uref(lom_urow(e, b), 0x18) = 0;
                     *lom_uref(lom_urow(e, b), 0x1c) = 0;
@@ -175,8 +175,8 @@ void B10bDep::army_tu_413b30()
                         lom_cst(8, &(PF(e, int, 432)),  (0));
                 }
                 lom_cst(8, &(e->f50),  (0));
-                int *px = &f0c;
-                int *py = &f10;
+                int *px = &pos_x;
+                int *py = &pos_y;
                 lom_cst(8, &(*px),  (ox));
                 lom_cst(8, &(*py),  (oy));
                 int u, v;
@@ -199,7 +199,7 @@ void B10bDep::army_tu_413b30()
                 }
                 created++;
                 if (marks && ((B10bSQ *)&e->slots[0])->f521e50())
-                    PF(e, unsigned, 96) |= 0x10000000;
+                    e->flags |= 0x10000000;
             }
         }
     }

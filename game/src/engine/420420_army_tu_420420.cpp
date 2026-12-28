@@ -25,7 +25,7 @@ struct ArmyC : ArmyA {
 int ArmyC::vslot14()
 {
     int i, max = 1;
-    for (i = 0; i < f4c; i++)
+    for (i = 0; i < unit_count; i++)
         if (max < ((G12Sl *)&slots[i])->f525fe0())
             max = ((G12Sl *)&slots[i])->f525fe0();
     return max;

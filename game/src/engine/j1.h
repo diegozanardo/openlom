@@ -68,7 +68,7 @@ struct J1VirtUnits {
     J1ArmyObj *obj;
     int slot[12];
     char p34[0x48 - 0x34];
-    int f48, f4c, f50, f54;
+    int f48, unit_count, f50, f54;
     char a58[0x2a0];
     void f44c8f0();
     void f44d560();

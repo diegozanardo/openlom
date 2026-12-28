@@ -129,7 +129,7 @@ void ArmyX::army_tu_411ba0(int st)
             PF(this, float, 2356) = v;
     }
     on_place();
-    if ((flags & 0x1c00000) && f4c > 1)
+    if ((flags & 0x1c00000) && unit_count > 1)
         return;
     Entity *arr[15] = {0};
     int c0 = 0;
@@ -144,7 +144,7 @@ void ArmyX::army_tu_411ba0(int st)
             p++;
         }
     }
-    for (int i2 = 0; i2 < f4c; i2++) {
+    for (int i2 = 0; i2 < unit_count; i2++) {
         SlotQL *sq = (SlotQL *)&slots[i2];
         if (sq->f415470() != 0) {
             c0++;
@@ -156,7 +156,7 @@ void ArmyX::army_tu_411ba0(int st)
     if (c1 > 0)
         t = c0 - 1;
     else
-        t = f4c - 1;
+        t = unit_count - 1;
     if (t < 0)
         t = 0;
     if (f420620() != 0)
@@ -222,14 +222,14 @@ void ArmyX::army_tu_411ba0(int st)
         g_5ae8e8.f455290(1, e->id);
         return;
     }
-    if (f4c > 0) {
+    if (unit_count > 0) {
         Entity **ap = arr;
         int k = 1;
-        for (int i3 = 0; i3 < f4c; i3++) {
+        for (int i3 = 0; i3 < unit_count; i3++) {
             if (i3 != cur) {
                 SlotQL *sq = (SlotQL *)&slots[i3];
                 if (c1 <= 0 || sq->f521e50() == 0) {
-                    float *pp = g_5787b8.f41faf0(f4c, k);
+                    float *pp = g_5787b8.f41faf0(unit_count, k);
                     Entity *e = *ap;
                     if (e == 0) {
                         g_54d0f8(g_555874);

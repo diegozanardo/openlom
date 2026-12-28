@@ -19,7 +19,7 @@ void ArmyH::army_tu_415b10(ArmyH *other, int flag)
     if (other != 0) {
         int first = 0;
         int k;
-        for (k = 0; k < PF(other, int, 152); k++) {
+        for (k = 0; k < other->unit_count; k++) {
             if (((G12Sl *)(USLOT(other, k)))->f525fc0() >= 0) {
                 first = k;
                 break;
@@ -27,7 +27,7 @@ void ArmyH::army_tu_415b10(ArmyH *other, int flag)
         }
         int idx = 0;
         int out;
-        if (PF(this, int, 152) > 0) {
+        if (this->unit_count > 0) {
             char *pp = (char *)this + (432);
             do {
                 Nd *n = *(Nd **)pp;
@@ -35,7 +35,7 @@ void ArmyH::army_tu_415b10(ArmyH *other, int flag)
                     char *r = f427b80(n->a);
                     if ((r[(32)] & 0x10) == 0) {
                         int c = n->c;
-                        if (PF(this, int, 80) < 0)
+                        if (this->id < 0)
                             n->d &= 0xffffffe0;
                         g_state.army_transfer_art_slot_4291a0_2(this, idx, other, first, n->c);
                         if (flag != 0) {
@@ -50,7 +50,7 @@ void ArmyH::army_tu_415b10(ArmyH *other, int flag)
                 }
                 idx++;
                 pp = lom_slot4c_nextp(pp);
-            } while (idx < PF(this, int, 152));
+            } while (idx < this->unit_count);
         }
     }
 }

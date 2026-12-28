@@ -29,7 +29,7 @@ char lom_gap_0[912]; };
 struct G2dVArmyL {
     G2dBig *obj;
     char p04[0x38 - 4];
-    int f38, f3c, f40, f44, f48, f4c, f50, f54;
+    int f38, f3c, f40, f44, f48, unit_count, f50, f54;
     char a58[0x2a0];
     char p2f8[0x78];
     int army_load_virtual_44c630(const char *name);
@@ -50,7 +50,7 @@ int G2dVArmyL::army_load_virtual_44c630(const char *name)
         obj->rd(fp);
         if (g_55b1b0 >= 0x67) {
             f5397f0(&f54, 4, 1, fp);
-            f5397f0(&f4c, 4, 1, fp);
+            f5397f0(&unit_count, 4, 1, fp);
             f5397f0(&f50, 4, 1, fp);
             f5397f0(&f48, 4, 1, fp);
         }

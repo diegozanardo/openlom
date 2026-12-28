@@ -40,7 +40,7 @@ int ArmyH::army_tu_415e90(int idx)
                 return 0;
         } else {
             if (isf) {
-                int c = PF(this, int, 56);
+                int c = this->location;
                 ((Qp *)this)->f4c6fc0();
                 Map *q = ((Qp *)this)->f4c6fc0();
                 if ((q->loc_flags(c) & 0x80000) == 0)
@@ -48,7 +48,7 @@ int ArmyH::army_tu_415e90(int idx)
                 if (f4154a0() >= 3)
                     return 0;
             }
-            int n = PF(this, int, 152) - f415430();
+            int n = this->unit_count - f415430();
             n -= f4154a0();
             if (n >= 9)
                 return 0;

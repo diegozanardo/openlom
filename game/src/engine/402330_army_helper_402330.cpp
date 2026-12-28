@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/army_order.h"
 struct Q {
     int f4205e0() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
     int f420600() __asm__("__ZN6ArmySl16army_slot_420600Ev");
@@ -33,7 +34,7 @@ void ArmyH::army_helper_402330(Entity *a)
         lim = 1;
         rng = g_55514c;
     }
-    Entity *t = g_state.find(class_id, 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->target, 0);
     if (t != 0) {
         if (((~t->flags & 0x100) == 0) && g_state.f47c9e0_call(a->owner) == 0 && ((Q *)a)->f4205e0() == 0) {
             if (((ArmyUnit *)this)->army_pick_ally_409ca0(a, t) != 0)
@@ -42,10 +43,10 @@ void ArmyH::army_helper_402330(Entity *a)
             int la = a->location;
             int le = t->location;
             if (!same_region(PF(a, unsigned, 168), la, le) && g_state.f47c9e0_call(a->owner) != 0 && ((Q *)a)->f4205e0() == 0) {
-                Entity *b = f401810(a, f08, 100);
+                Entity *b = f401810(a, ((ArmyOrder *)this)->dest, 100);
                 if (b != 0) {
-                    lom_cst(8, &(class_id),  (lom_cld(8, &(b->id))));
-                    lom_cst(8, &(f0c),  (lom_cld(8, &(b->id))));
+                    lom_cst(8, &(((ArmyOrder *)this)->target),  (lom_cld(8, &(b->id))));
+                    lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(b->id))));
                     return;
                 }
             }
@@ -56,11 +57,11 @@ void ArmyH::army_helper_402330(Entity *a)
             if (d > lim) {
                 if (((ArmyUnit *)this)->army_step_407fd0(a, t, d, dir, lim, t->location) != 0)
                     return;
-                Entity *n = f401760(a, f08, rng);
+                Entity *n = f401760(a, ((ArmyOrder *)this)->dest, rng);
                 if (n == 0)
                     return;
-                lom_cst(8, &(class_id),  (lom_cld(8, &(n->id))));
-                lom_cst(8, &(f0c),  (lom_cld(8, &(n->id))));
+                lom_cst(8, &(((ArmyOrder *)this)->target),  (lom_cld(8, &(n->id))));
+                lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(n->id))));
                 return;
             }
             if (((Q *)a)->f4205e0() == 0) {
@@ -74,7 +75,7 @@ void ArmyH::army_helper_402330(Entity *a)
                 if (d >= 2) {
                     if (g_state.f47c9e0_call(a->owner) != 0) {
                         if (f409bc0(a, d) != 0) {
-                            lom_cst(8, &(PF(this, int, 0)),  (0x30));
+                            lom_cst(8, &(((ArmyOrder *)this)->kind),  (0x30));
                             return;
                         }
                         if (((ArmyUnit *)this)->army_try_shoot_408a60(a, t) == 0)

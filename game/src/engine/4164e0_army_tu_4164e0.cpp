@@ -32,24 +32,24 @@ struct ArmyH : ArmyA {
 };
 int ArmyH::army_tu_4164e0(int idx, int flag)
 {
-    if (idx >= 0 && idx < PF(this, int, 152)) {
+    if (idx >= 0 && idx < this->unit_count) {
         if (flag != 0) {
             Slot *s = (Slot *)(USLOT(this, idx));
             if (s->f525f10() != 0)
                 flag = idx + 1;
             s->f526ea0();
         }
-        PF(this, int, 152)--;
+        this->unit_count--;
         It *items = (It *)((char *)this + (384));
-        for (int j = idx; j < PF(this, int, 152); j++)
+        for (int j = idx; j < this->unit_count; j++)
             items[j] = items[j + 1];
-        It *e = &items[PF(this, int, 152)];
+        It *e = &items[this->unit_count];
         lom_cst(8, &(e->d[(10)]),  (0));
         lom_cst(8, &(e->d[(12)]),  (0));
         lom_cst(8, &(e->d[(8)]),  (0));
         if (flag != 0) {
-            if (PF(this, int, 152) < 1) {
-                if ((PF(this, unsigned, 96) & 0x1c00000) != 0)
+            if (this->unit_count < 1) {
+                if ((this->flags & 0x1c00000) != 0)
                     f4245a0();
                 f4176d0(0);
                 g_state.fn_483be0(this);

@@ -3,6 +3,7 @@
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/script_push.h"
 #include "../../include/lom/lp64.h"
+#include "../../include/lom/types/army_order.h"
 extern GameScript *g_5a7b78;
 extern int g_5a7d84, g_5a7d88, g_555148;
 struct ArmyH : ArmyA {
@@ -18,7 +19,7 @@ void ArmyH::army_helper_402da0(Entity *a)
         lim = ((ArmyUnit *)a)->f420600();
     else
         lim = g_555148;
-    Entity *t = g_state.find(PF(this, int, 8), 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->target, 0);
     if (t != 0 && ((ArmyUnit *)t)->f407d50() == 0 && t->owner != a->owner && ((ArmyUnit *)t)->army_flag_clear_for_5071c0(a->owner) != 0 && (((ArmyUnit *)t)->f420620() == 0 || ((ArmyUnit *)t)->gate_state_not_7_of() == 0)) {
         int d = (int)g_state.map.euclid(a->location, t->location);
         int dir = g_state.map.direction(a->location, t->location);
@@ -38,7 +39,7 @@ void ArmyH::army_helper_402da0(Entity *a)
         }
         PF(a, unsigned, 448) &= 0xffbfffff;
         a->flags |= 0x2000000;
-        int *p = &PF(this, int, 56);
+        int *p = (int *)((ArmyOrder *)this)->path;
         lom_cst(8, &(p[0]),  (-1));
         lom_cst(8, &(p[(2)]),  (-1));
         lom_cst(8, &(p[(4)]),  (-1));
@@ -79,13 +80,13 @@ void ArmyH::army_helper_402da0(Entity *a)
         {
             if (((ArmyUnit *)this)->army_step_407fd0(a, t, d, dir, 6, t->location) != 0)
                 return;
-            Entity *n = f401760(a, PF(this, int, 16), lim);
+            Entity *n = f401760(a, ((ArmyOrder *)this)->dest, lim);
             if (n == 0)
                 return;
-            lom_cst(8, &(PF(this, int, 8)),  (lom_cld(8, &(n->id))));
-            lom_cst(8, &(PF(this, int, 24)),  (lom_cld(8, &(n->id))));
-            lom_cst(8, &(PF(this, int, 16)),  (-1));
-            lom_cst(8, &(PF(this, int, 0)),  (2));
+            lom_cst(8, &(((ArmyOrder *)this)->target),  (lom_cld(8, &(n->id))));
+            lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(n->id))));
+            lom_cst(8, &(((ArmyOrder *)this)->dest),  (-1));
+            lom_cst(8, &(((ArmyOrder *)this)->kind),  (2));
             return;
         }
     }

@@ -19,6 +19,9 @@ struct E3Tn {
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(LOM_SZ32(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };
+#ifdef __LP64__
+extern "C" void lom_names_full(int capacity);
+#endif
 extern NameEnt g_55db20[];
 extern char g_55e44c[], g_55e440[];
 struct E3Pair { int tag; lom_iptr val; };
@@ -38,6 +41,10 @@ struct E3Sx {
             link = c < 0 ? &n->l : &n->r;
             n = *link;
         }
+#ifdef __LP64__
+        const int *counts = (const int *)((const char *)lom_civ(w) + (216));
+        if (counts[0] >= counts[1]) lom_names_full(counts[1]);
+#endif
         n = new E3Tn;
         if (n == 0) return lom_cwat<(4)>((char *)lom_civ(w) + (220), (4));
         unsigned len = strlen(s) + 1;
@@ -95,11 +102,20 @@ void E3Sx::sx_init_4d2180(NameEnt *t1, NameEnt *t2)
     lom_cwat<(4)>((char *)lom_civ(w) + (3668), (4)) = lom_cwat<(4)>((char *)lom_civ(w) + (188), (4)) * 4;
     for (i = 0; i < lom_cwat<(4)>((char *)lom_civ(w) + (188), (4)); i++) ((lom_iptr *)lom_cwat<(8)>((char *)lom_civ(w) + (176), (8)))[i] = 0;
     lom_cwat<(8)>((char *)lom_civ(w) + (232), (8)) = 0; lom_cwat<(8)>((char *)lom_civ(w) + (208), (8)) = 0; lom_cwat<(4)>((char *)lom_civ(w) + (216), (4)) = 0;
+#ifdef __LP64__
+    lom_cwat<(4)>((char *)lom_civ(w) + (220), (4)) = 65536;
+    lom_cwat<(8)>((char *)lom_civ(w) + (224), (8)) = lom_p2i(eng_dbg_alloc(65536 * sizeof(NameRec *), eng_dbg_file, 0x3fa, 0));
+#else
     lom_cwat<(4)>((char *)lom_civ(w) + (220), (4)) = 20000;
     lom_cwat<(8)>((char *)lom_civ(w) + (224), (8)) = lom_p2i(eng_dbg_alloc(20000 * sizeof(NameRec *), eng_dbg_file, 0x3fa, 0));
+#endif
     if (lom_cwat<(8)>((char *)lom_civ(w) + (224), (8)) == 0) lom_cwat<(4)>((char *)lom_civ(w) + (220), (4)) = 0;
     lom_cwat<(4)>((char *)lom_civ(w) + (3088), (4)) = 0x28;
+#ifdef __LP64__
+    lom_cwat<(4)>((char *)lom_civ(w) + (3672), (4)) = lom_cwat<(4)>((char *)lom_civ(w) + (3672), (4)) + 20000 * 4;
+#else
     lom_cwat<(4)>((char *)lom_civ(w) + (3672), (4)) = lom_cwat<(4)>((char *)lom_civ(w) + (3672), (4)) + lom_cwat<(4)>((char *)lom_civ(w) + (220), (4)) * 4;
+#endif
     n0 = 0;
     if (g_55db20[0].name != 0) {
         NameEnt *e = g_55db20;

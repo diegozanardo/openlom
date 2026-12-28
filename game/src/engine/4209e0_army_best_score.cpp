@@ -25,7 +25,7 @@ int ArmyH::army_best_score(int a)
     int best = 0;
     if ((PF(this, unsigned, 168) & 0x100000) != 0) {
         a = 0;
-        if (0 < PF(this, int, 152)) {
+        if (0 < this->unit_count) {
             Sl *s = (Sl *)((char *)this + (384));
             do {
                 if (s->f521e30() != 0) {
@@ -38,7 +38,7 @@ int ArmyH::army_best_score(int a)
 #else
                 s = (Sl *)((char *)s + 0x4c);
 #endif
-            } while (a < PF(this, int, 152));
+            } while (a < this->unit_count);
             return best;
         }
     } else {
@@ -47,7 +47,7 @@ int ArmyH::army_best_score(int a)
         unsigned fl = g2->f4a4c50(t);
         a = 0;
         if ((fl & 0x80000) != 0) {
-            if (0 < PF(this, int, 152)) {
+            if (0 < this->unit_count) {
                 Sl *s = (Sl *)((char *)this + (384));
                 do {
                     if (s->f521e70() != 0) {
@@ -60,10 +60,10 @@ int ArmyH::army_best_score(int a)
 #else
                     s = (Sl *)((char *)s + 0x4c);
 #endif
-                } while (a < PF(this, int, 152));
+                } while (a < this->unit_count);
                 return best;
             }
-        } else if (0 < PF(this, int, 152)) {
+        } else if (0 < this->unit_count) {
             Sl *s = (Sl *)((char *)this + (384));
             do {
                 if (s->f521e50() != 0) {
@@ -76,7 +76,7 @@ int ArmyH::army_best_score(int a)
 #else
                 s = (Sl *)((char *)s + 0x4c);
 #endif
-            } while (a < PF(this, int, 152));
+            } while (a < this->unit_count);
         }
     }
     return best;

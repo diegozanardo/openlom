@@ -36,6 +36,7 @@ typedef struct {
     block_ent *blocks;
     int priority;
     unsigned serial;
+    char base[32];
 } archive;
 
 typedef struct {
@@ -62,6 +63,9 @@ static size_t g_file_cap;
 static unsigned g_serial;
 static lom_storm_stats g_stats;
 static int (*g_resolve)(const char *, char *, unsigned long);
+static int (*g_resolve_only)(void);
+static lom_storm_layer_fn g_layer;
+static const char *(*g_swap)(const char *);
 
 static const uint8_t LITLEN[] = {
     11, 124, 8, 7, 28, 7, 188, 13, 76, 4, 10, 8, 12, 10, 12, 10, 8, 23, 8,
@@ -454,15 +458,27 @@ int lom_storm_SFileOpenArchive(const char *name, int priority, int flags, int *o
     for (char *p = path; *p; p++)
         if (*p == '\\') *p = '/';
 #endif
-    a = archive_open(path);
+    a = g_resolve_only && g_resolve_only() ? 0 : archive_open(path);
     if (!a && g_resolve && !g_resolve(name, resolved, sizeof resolved)) a = archive_open(resolved);
     if (!a) return 0;
+    const char *base = path;
+    for (const char *p = path; *p; p++)
+        if (*p == '/' || *p == '\\') base = p + 1;
+    const char *other = g_swap ? g_swap(base) : 0;
+    if (other) {
+        archive *b = archive_open(other);
+        if (b) {
+            archive_free(a);
+            a = b;
+        } else fprintf(stderr, "mods: cannot open %s, reading the game's own %s\n", other, base);
+    }
     slot = slot_alloc((void ***)&g_arch, &g_arch_cap);
     if (slot < 0) {
         archive_free(a);
         return 0;
     }
     a->priority = priority;
+    snprintf(a->base, sizeof a->base, "%.31s", base);
     g_arch[slot] = a;
     *out = slot + 1;
     return 1;
@@ -479,6 +495,36 @@ int lom_storm_SFileCloseArchive(int h)
     return 1;
 }
 
+static int file_load(sfile *f);
+
+static void file_append(sfile *f, const char *tail, size_t n)
+{
+    uint8_t *p;
+    if (file_load(f)) return;
+    p = realloc(f->data, f->size + n);
+    if (!p) return;
+    memcpy(p + f->size, tail, n);
+    f->data = p;
+    f->size += n;
+}
+
+static int blank(uint8_t c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
+
+/* Lets a script be extended inside the dictionary it closes, which code at its end could not reach. */
+static void file_close_with(sfile *f, const char *closing, size_t len)
+{
+    size_t n;
+    if (file_load(f)) return;
+    n = f->size;
+    while (n && blank(f->data[n - 1])) n--;
+    if (n < 4 || memcmp(f->data + n - 3, "end", 3) || !blank(f->data[n - 4])) {
+        fprintf(stderr, "mods: a game script ends differently from the one openlom knows, its addition is left out\n");
+        return;
+    }
+    f->size = n - 3;
+    file_append(f, closing, len);
+}
+
 int lom_storm_SFileOpenFileEx(int h, const char *name, int scope, int *out)
 {
     char nm[1024];
@@ -486,13 +532,16 @@ int lom_storm_SFileOpenFileEx(int h, const char *name, int scope, int *out)
     uint32_t block = 0;
     int slot;
     sfile *f;
+    lom_storm_layer layer = {0};
+    int found;
     (void)scope;
     if (!name || !out) return 0;
     init_tables();
     norm_name(name, nm, sizeof nm);
     if (h) {
         a = arch_get(h);
-        if (!a || !block_lookup(a, nm, &block)) return 0;
+        if (!a) return 0;
+        found = block_lookup(a, nm, &block);
     } else {
         for (size_t i = 0; i < g_arch_cap; i++) {
             archive *c = g_arch[i];
@@ -504,23 +553,38 @@ int lom_storm_SFileOpenFileEx(int h, const char *name, int scope, int *out)
             }
         }
         if (!a) return 0;
+        found = 1;
     }
-    if (block >= a->block_count || !(a->blocks[block].flags & FLAG_EXISTS)) return 0;
-    f = calloc(1, sizeof *f);
-    if (!f) return 0;
-    f->a = a;
-    f->block = block;
-    f->size = a->blocks[block].size;
-    if (a->blocks[block].flags & FLAG_ENCRYPTED) f->key_name = member_key(a, nm, &a->blocks[block]);
-    slot = slot_alloc((void ***)&g_file, &g_file_cap);
+    found = found && block < a->block_count && (a->blocks[block].flags & FLAG_EXISTS);
+    if (g_layer) g_layer(a->base, nm, &layer);
+    f = found || layer.data ? calloc(1, sizeof *f) : 0;
+    slot = f ? slot_alloc((void ***)&g_file, &g_file_cap) : -1;
     if (slot < 0) {
         free(f);
+        free(layer.data);
+        free(layer.tail);
         return 0;
     }
+    f->a = a;
     g_file[slot] = f;
     g_stats.files_opened++;
-    if (a->blocks[block].flags & FLAG_ENCRYPTED) g_stats.files_encrypted++;
-    if (a->blocks[block].flags & FLAG_FIX_KEY) g_stats.files_fix_key++;
+    if (layer.data) {
+        f->data = layer.data;
+        f->size = layer.size;
+        f->loaded = 1;
+    } else {
+        uint32_t flags = a->blocks[block].flags;
+        f->block = block;
+        f->size = a->blocks[block].size;
+        if (flags & FLAG_ENCRYPTED) {
+            f->key_name = member_key(a, nm, &a->blocks[block]);
+            g_stats.files_encrypted++;
+        }
+        if (flags & FLAG_FIX_KEY) g_stats.files_fix_key++;
+    }
+    if (layer.closing) file_close_with(f, layer.closing, layer.closing_len);
+    if (layer.tail_len) file_append(f, layer.tail, layer.tail_len);
+    free(layer.tail);
     *out = slot + 1;
     return 1;
 }
@@ -591,6 +655,103 @@ int lom_storm_SFileCloseFile(int h)
 void lom_storm_set_path_resolver(int (*resolve)(const char *path, char *out, unsigned long out_size))
 {
     g_resolve = resolve;
+}
+
+void lom_storm_set_resolve_only(int (*only)(void))
+{
+    g_resolve_only = only;
+}
+
+void lom_storm_set_layer(lom_storm_layer_fn layer)
+{
+    g_layer = layer;
+}
+
+void lom_storm_set_swap(const char *(*swap)(const char *name))
+{
+    g_swap = swap;
+}
+
+struct lom_storm_pack {
+    archive *a;
+};
+
+enum { PACK_MEMBER_MAX = 256 << 20 };
+
+lom_storm_pack *lom_storm_pack_open(const char *path)
+{
+    lom_storm_pack *pack = calloc(1, sizeof *pack);
+    init_tables();
+    if (pack && !(pack->a = archive_open(path))) {
+        free(pack);
+        return 0;
+    }
+    return pack;
+}
+
+static const block_ent *pack_find(const lom_storm_pack *pack, const char *member, char *name, size_t cap)
+{
+    uint32_t block;
+    norm_name(member, name, cap);
+    if (!pack || !block_lookup(pack->a, name, &block) || block >= pack->a->block_count ||
+        !(pack->a->blocks[block].flags & FLAG_EXISTS))
+        return 0;
+    return &pack->a->blocks[block];
+}
+
+int lom_storm_pack_has(const lom_storm_pack *pack, const char *member)
+{
+    char name[1024];
+    return pack_find(pack, member, name, sizeof name) != 0;
+}
+
+uint8_t *lom_storm_pack_read(const lom_storm_pack *pack, const char *member, size_t *len)
+{
+    char name[1024];
+    const block_ent *b = pack_find(pack, member, name, sizeof name);
+    uint8_t *data = b && b->size <= PACK_MEMBER_MAX ? malloc(b->size ? b->size : 1) : 0;
+    if (!data) return 0;
+    if (!b->size) {
+        if (len) *len = 0;
+        return data;
+    }
+    uint32_t key = b->flags & FLAG_ENCRYPTED ? member_key(pack->a, name, b) : 0;
+    if (member_read(pack->a, b, key, data)) {
+        free(data);
+        return 0;
+    }
+    *len = b->size;
+    return data;
+}
+
+uint8_t *lom_storm_pack_stored(const lom_storm_pack *pack, uint32_t name1, uint32_t name2, uint32_t shift, size_t *packed,
+                               uint32_t *size, uint32_t *flags)
+{
+    const archive *a = pack ? pack->a : 0;
+    if (!a || a->sector_size != 512u << shift) return 0;
+    for (uint32_t i = 0; i < a->hash_count; i++) {
+        const hash_ent *e = &a->hashes[i];
+        if (e->block >= a->block_count || e->name1 != name1 || e->name2 != name2) continue;
+        const block_ent *b = &a->blocks[e->block];
+        if (!(b->flags & FLAG_EXISTS) || b->offset > a->fsize || b->packed_size > a->fsize - b->offset) return 0;
+        uint8_t *data = malloc(b->packed_size ? b->packed_size : 1);
+        if (!data || fseek(a->fp, (long)b->offset, SEEK_SET) || fread(data, 1, b->packed_size, a->fp) != b->packed_size) {
+            free(data);
+            return 0;
+        }
+        *packed = b->packed_size;
+        *size = b->size;
+        *flags = b->flags;
+        return data;
+    }
+    return 0;
+}
+
+void lom_storm_pack_close(lom_storm_pack *pack)
+{
+    if (!pack) return;
+    archive_free(pack->a);
+    free(pack);
 }
 
 void lom_storm_stats_get(lom_storm_stats *out, int reset)

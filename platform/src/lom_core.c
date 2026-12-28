@@ -40,6 +40,7 @@ static struct {
 } C;
 
 static SDL_AtomicInt g_frames;
+static void (*g_on_frame)(void);
 
 struct lom_mutex { SDL_Mutex *m; };
 
@@ -253,7 +254,22 @@ void lom_core_shutdown(void)
     memset(&C, 0, sizeof C);
 }
 
-void lom_core_frame_done(void) { SDL_AddAtomicInt(&g_frames, 1); }
+void lom_core_frame_done(void)
+{
+    SDL_AddAtomicInt(&g_frames, 1);
+    if (g_on_frame) g_on_frame();
+}
+
+void lom_core_on_frame(void (*fn)(void)) { g_on_frame = fn; }
+
+static void (*g_on_script_error)(const char *);
+
+void lom_core_on_script_error(void (*fn)(const char *text)) { g_on_script_error = fn; }
+
+void lom_core_script_error(const char *text)
+{
+    if (g_on_script_error) g_on_script_error(text);
+}
 
 uint64_t lom_frame_count(void) { return (uint64_t)(uint32_t)SDL_GetAtomicInt(&g_frames); }
 
@@ -925,6 +941,16 @@ void lom_message_box(const char *title, const char *text)
         return;
     }
     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, title ? title : "", text ? text : "", NULL);
+}
+
+void lom_names_full(int capacity)
+{
+    char text[200];
+    SDL_snprintf(text, sizeof text, "The script name table is full (%d names). Too many mods are loaded. The game will close.", capacity);
+    fprintf(stderr, "%s\n", text);
+    lom_message_box("Lords of Magic", text);
+    fflush(NULL);
+    _Exit(3);
 }
 
 void lom_trunc_note(unsigned long v, const char *file, int line)
