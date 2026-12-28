@@ -121,17 +121,19 @@ int lom_present_dump(lom_surface *f, const char *path)
     return LOM_OK;
 }
 
-/* LOM_DUMP_PRESENT=<dir>: what the player sees, one BMP every LOM_DUMP_PRESENT_MS, 3000 by default. */
+/* LOM_DUMP_PRESENT=<dir>: what the player sees, one BMP every LOM_DUMP_PRESENT_MS, 3000 by default; 0 for only those the drive command shot asks for. */
 static uint64_t dump_last;
+static const char *dump_name;
 static void dump_present(void)
 {
     const char *dir = getenv("LOM_DUMP_PRESENT");
     const char *ms = getenv("LOM_DUMP_PRESENT_MS");
-    uint64_t now = SDL_GetTicks() / (uint64_t)(ms ? atoi(ms) : 3000);
-    if (!dir || now == dump_last) return;
+    uint64_t now = SDL_GetTicks() / (uint64_t)(ms && atoi(ms) ? atoi(ms) : 3000);
+    if (!dir || (!dump_name && (now == dump_last || (ms && !atoi(ms))))) return;
     dump_last = now;
     char path[1024];
-    snprintf(path, sizeof path, "%s/p%03d.bmp", dir, (int)now);
+    if (dump_name) snprintf(path, sizeof path, "%s/%s.bmp", dir, dump_name);
+    else snprintf(path, sizeof path, "%s/p%03d.bmp", dir, (int)now);
     SDL_Surface *s = SDL_RenderReadPixels(G.ren, NULL);
     if (s) SDL_SaveBMP(s, path);
     SDL_DestroySurface(s);
@@ -292,10 +294,11 @@ static void draw(void)
     SDL_RenderPresent(G.ren);
 }
 
-void lom_dump_shown(void)
+void lom_dump_shown(const char *name)
 {
-    dump_last = 0;
+    dump_name = name;
     if (G.ren && getenv("LOM_DUMP_PRESENT")) draw();
+    dump_name = NULL;
 }
 
 void lom_redraw(void)

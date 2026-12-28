@@ -486,8 +486,11 @@ static void clicks_run(int ww, int wh)
 }
 
 
-#ifndef _WIN32
 #include <fcntl.h>
+#ifdef _WIN32
+#include <io.h>
+#define O_NONBLOCK O_BINARY /* no named pipes here: a plain file that grows does the same */
+#else
 #include <regex.h>
 #include <unistd.h>
 #endif
@@ -586,12 +589,10 @@ static void drv_init(void)
         if (fp) fclose(fp);
         D.active = true;
     }
-#ifndef _WIN32
     if (ff && *ff) {
         D.fifo = open(ff, O_RDONLY | O_NONBLOCK);
         if (D.fifo >= 0) D.active = true;
     }
-#endif
     if (D.active) {
         D.mu = SDL_CreateMutex();
         SDL_GetLogOutputFunction(&D.old, &D.oldud);
@@ -601,7 +602,6 @@ static void drv_init(void)
 
 static void drv_fifo_read(void)
 {
-#ifndef _WIN32
     if (D.fifo < 0) return;
     ssize_t n = read(D.fifo, D.fbuf + D.flen, sizeof D.fbuf - 1 - (size_t)D.flen);
     if (n > 0) D.flen += (int)n;
@@ -617,7 +617,6 @@ static void drv_fifo_read(void)
         memmove(D.fbuf, D.fbuf + s, (size_t)(D.flen - s));
         D.flen -= s;
     }
-#endif
 }
 
 static void drv_push_mouse(int kind, int x, int y, int btn, int clicks, int ww, int wh)
@@ -740,8 +739,8 @@ static void drv_exec(const char *line, int ww, int wh)
     } else if (!strcmp(cmd, "text")) {
         pump_text(a);
     } else if (!strcmp(cmd, "shot")) {
-        extern void lom_dump_shown(void);
-        lom_dump_shown();
+        extern void lom_dump_shown(const char *name);
+        lom_dump_shown(a);
         if (lom_native_shot) lom_native_shot(a);
         SDL_Log("drive: shot %s", a);
     } else if (!strcmp(cmd, "waitlog")) {
