@@ -6,6 +6,7 @@
 #define LOM_VIEW_core_containers_sweep_908 s [ n ] . i = p
 #define LOM_VIEW_core_containers_sweep_943 p -> i
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #ifdef __LP64__
 #define g_583734 lom_hdr_g583734
 #define g_584ae8 lom_hdr_g584ae8
@@ -180,7 +181,7 @@ unsigned E2Ip::imp_draw_49cd80(unsigned px, unsigned py, int p3, int p4, int p5)
                     unsigned ow, oh;
                     int v;
                     if (p4 != 0)
-                        E2H(c) = 0x180;
+                        E2H(c) = LOM_MAP_H;
                     v = lom_sn_a120(PF(this, void *, 120));
                     if (r.w <= 0 || r.h <= 0)
                         LOM_CNT(11);

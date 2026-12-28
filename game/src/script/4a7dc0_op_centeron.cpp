@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_w2c.h"
 void __cdecl op_centeron(GameScript *vm)
 {
@@ -13,5 +14,5 @@ void __cdecl op_centeron(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B51ab30 *)g_5876d0)->f51ab30(y, x, 0x140, 0xc0);
+    ((B51ab30 *)g_5876d0)->f51ab30(y, x, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
 }

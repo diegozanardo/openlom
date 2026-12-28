@@ -1,5 +1,7 @@
+#include "lom_ui_scale.h"
 #include "lom_platform.h"
 #include "lom_internal.h"
+#include "lom_hud.h"
 #include <SDL3/SDL.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -51,6 +53,7 @@ void lom_window_to_logical(float px, float py, int ww, int wh, int *x, int *y)
     }
     *x = clampi((int)(((px - (float)vx) * LOM_SCREEN_W) / (float)vw), 0, LOM_SCREEN_W - 1);
     *y = clampi((int)(((py - (float)vy) * LOM_SCREEN_H) / (float)vh), 0, LOM_SCREEN_H - 1);
+    if (!lom_hud_is_open()) lom_ui_unmap(x, y);
 }
 
 void lom_window_set_presenter(bool sdl_presents) { W.presenter = sdl_presents; }
@@ -133,6 +136,7 @@ static void host_warp(int x, int y)
     int ww, wh;
     float px, py;
     SDL_GetWindowSize(W.win, &ww, &wh);
+    lom_ui_map(&x, &y);
     lom_logical_to_window(x, y, ww, wh, &px, &py);
     SDL_WarpMouseInWindow(W.win, px, py);
 }
@@ -736,6 +740,8 @@ static void drv_exec(const char *line, int ww, int wh)
     } else if (!strcmp(cmd, "text")) {
         pump_text(a);
     } else if (!strcmp(cmd, "shot")) {
+        extern void lom_dump_shown(void);
+        lom_dump_shown();
         if (lom_native_shot) lom_native_shot(a);
         SDL_Log("drive: shot %s", a);
     } else if (!strcmp(cmd, "waitlog")) {
@@ -846,6 +852,9 @@ void lom_pump(void)
     while (SDL_PollEvent(&e)) {
         if (!live_in && e.type != SDL_EVENT_QUIT && e.type != SDL_EVENT_WINDOW_CLOSE_REQUESTED) continue;
         win_size(&ww, &wh);
+        x = y = 0;
+        if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN) lom_window_map_mouse(e.button.x, e.button.y, ww, wh, &x, &y);
+        if (lom_hud_event(&e, x, y)) continue;
         switch (e.type) {
         case SDL_EVENT_QUIT:
         case SDL_EVENT_WINDOW_CLOSE_REQUESTED:

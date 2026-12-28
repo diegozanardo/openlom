@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/pools.h"
 struct __attribute__((aligned(8))) D2Uf {
     char p00[0x0c];
@@ -43,7 +44,7 @@ void D2Zk::sq_focus(D2Uf *u)
     G12Un48 *t;
     if (f2f0 != 0 && f2e8 != 3 && f2e8 != 6 && u->f5071c0(f00) != 0 && (u->f30 & 8) == 0 && g_5a79e4 == -1
         && (g_5ae95c == 0 || ((Map *)&g_5ae958)->f4abdc0(u->f1c, f00) != 0)
-        && (u->f0c < 0 || u->f0c >= 0x280 || u->f10 < 0 || u->f10 >= 0x180)
+        && (u->f0c < 0 || u->f0c >= LOM_SCREEN_W || u->f10 < 0 || u->f10 >= LOM_MAP_H)
         && (u->f28 == g_5743b4 || (t = (G12Un48 *)((G12Cb *)&g_5aa12c)->f482ac0(g_5743b4, 0)) == 0
             || t->f48 != u->f48 || ((D2Uf *)t)->f419460() == 0
             || ((t->f30 & 0x20) == 0 && ((u->f30 & 0x20) != 0 || u->f416a30() != 0)))) {
@@ -65,7 +66,7 @@ void D2Zk::sq_focus(D2Uf *u)
         } else {
             cell = lom_cld(8, &(u->f1c));
         }
-        g_5876d0.f51ab30(cell % g_5ae9c4, cell / g_5ae9c4, 0x140, 0xc0);
+        g_5876d0.f51ab30(cell % g_5ae9c4, cell / g_5ae9c4, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
         ((ResMgr *)&g_584ae8)->view_refresh_504ce0(1, 0);
     }
 }

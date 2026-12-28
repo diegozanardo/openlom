@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
@@ -65,7 +66,7 @@ int D5Sel::sel_assign_5305b0(int p)
         }
         int t = g_5ae958.map_centroid_flag_406b50(f00);
         int w = g_5ae9c4;
-        g_5876d0.v10_call(t % w, t / w, 0x140, 0xc0);
+        g_5876d0.v10_call(t % w, t / w, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
         ((ResMgr *)&g_584ae8)->paint_504b80();
         ((ResMgr *)&g_584ae8)->view_refresh_504ce0(1, 0);
     } else if (p >= 3000 && p <= 0xbc1) {

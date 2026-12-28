@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include <stdlib.h>
 #include "../../include/lom/game/core/engine.h"
 struct Dds454030 {
@@ -80,7 +81,7 @@ void __cdecl core_helper_454030(int x0, int y0, int x1, int y1, int ci)
                     rowoff += rowstep;
                 }
                 x0 += stepx;
-                if (x0 > 0 && x0 < 0x27f && y0 > 0 && y0 < 0x17f)
+                if (x0 > 0 && x0 < (LOM_SCREEN_W - 1) && y0 > 0 && y0 < (LOM_MAP_H - 1))
                     surf[rowoff + x0] = col;
             } while (--cnt);
         }
@@ -99,7 +100,7 @@ void __cdecl core_helper_454030(int x0, int y0, int x1, int y1, int ci)
                 }
                 y0 += stepy;
                 rowoff += rowstep;
-                if (x0 > 0 && x0 < 0x27f && y0 > 0 && y0 < 0x17f)
+                if (x0 > 0 && x0 < (LOM_SCREEN_W - 1) && y0 > 0 && y0 < (LOM_MAP_H - 1))
                     surf[x0 + rowoff] = col;
             } while (--cnt);
         }

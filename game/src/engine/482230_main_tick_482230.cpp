@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/types/sound_manager.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 #include "../../include/lom/direct.h"
@@ -120,7 +121,7 @@ unsigned E2Tk::main_tick()
     if (g_5834f4 > 0x32) {
         g_5834f4 = 0;
         a4fac = a4fb0;
-        a4fb0 = ((E2Ob *)&o4dd8)->f4c5ca0(0x140, 0xc0);
+        a4fb0 = ((E2Ob *)&o4dd8)->f4c5ca0((LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
     }
     if (g_5834e8 != 0)
         g_5834f0 = g_5834f0 + 1;
@@ -367,7 +368,7 @@ unsigned E2Tk::main_tick()
     if (g_5834f4 > 0x32) {
         g_5834f4 = 0;
         a4fac = a4fb0;
-        a4fb0 = ((E2Ob *)&o4dd8)->f4c5ca0(0x140, 0xc0);
+        a4fb0 = ((E2Ob *)&o4dd8)->f4c5ca0((LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
     }
     if (g_5834e8 != 0)
         g_5834f0 = g_5834f0 + 1;

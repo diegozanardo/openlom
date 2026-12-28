@@ -5516,6 +5516,13 @@ add_executable(lomse
   ../platform/src/lom_core.c
   ../platform/src/lom_game.c
   ../platform/src/lom_sdl3.c
+  ../platform/src/lom_hud.c
+  ../platform/src/lom_ui_scale.c
+  ../platform/src/lom_ui_panel.c
+  ../platform/src/lom_fog.c
+  ../platform/src/lom_text.c
+  ../platform/src/lom_fonts.c
+  ../platform/src/lom_xbr.c
   ../platform/src/lom_stubs.c
   ../platform/src/lom_files.c
   ../platform/src/lom_msgq.c
@@ -11028,6 +11035,13 @@ set_source_files_properties(
   ../platform/src/lom_core.c
   ../platform/src/lom_game.c
   ../platform/src/lom_sdl3.c
+  ../platform/src/lom_hud.c
+  ../platform/src/lom_ui_scale.c
+  ../platform/src/lom_ui_panel.c
+  ../platform/src/lom_fog.c
+  ../platform/src/lom_text.c
+  ../platform/src/lom_fonts.c
+  ../platform/src/lom_xbr.c
   ../platform/src/lom_stubs.c
   ../platform/src/lom_files.c
   ../platform/src/lom_msgq.c
@@ -11092,6 +11106,9 @@ set_property(SOURCE
   ../platform/src/lom_surface.c
   ../platform/src/lom_core.c
   APPEND PROPERTY COMPILE_OPTIONS -O2 -fno-strict-aliasing -fwrapv -ffp-contract=off)
+# load PRE keeps clang from vectorising the filter loops (12 ms a frame against 2 ms)
+set_property(SOURCE ../platform/src/lom_xbr.c APPEND PROPERTY COMPILE_OPTIONS -O2 -mllvm -enable-load-pre=false)
+set_property(SOURCE ../platform/src/lom_ui_scale.c ../platform/src/lom_ui_panel.c ../platform/src/lom_fog.c ../platform/src/lom_text.c ../platform/src/lom_sdl3.c APPEND PROPERTY COMPILE_OPTIONS -O2)
 target_include_directories(lomse PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ../platform/include ../platform/src ${SDL3_INCLUDE} ../third_party/libsmacker-76094fb ../third_party/stb)
 set_property(SOURCE
   ../platform/src/lom_storm_sfile.c

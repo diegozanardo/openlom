@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/map/map_engine.h"
 extern "C" int abs(int);
 #pragma intrinsic(abs)
@@ -40,7 +41,7 @@ void G7El::f4a30b0(int x0, int y0, int x1, int y1)
                 }
                 e += inc * 2;
                 x0 += sx;
-                if (0 < x0 && x0 < 0x27f - w30 && 0 < y0 && y0 < 0x17f - w30) {
+                if (0 < x0 && x0 < (LOM_SCREEN_W - 1) - w30 && 0 < y0 && y0 < (LOM_MAP_H - 1) - w30) {
                     dst[x0 + row] = v;
                     int k = 1;
                     if (1 < w30) {
@@ -71,7 +72,7 @@ void G7El::f4a30b0(int x0, int y0, int x1, int y1)
                 e += inc * 2;
                 y0 += sy;
                 row += stride * sy;
-                if (0 < x0 && x0 < 0x27f - w30 && 0 < y0 && y0 < 0x17f - w30) {
+                if (0 < x0 && x0 < (LOM_SCREEN_W - 1) - w30 && 0 < y0 && y0 < (LOM_MAP_H - 1) - w30) {
                     int k = 1;
                     dst[x0 + row] = v;
                     if (1 < w30) {

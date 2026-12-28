@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_w3a4.h"
 void __cdecl op_playvideoshutdown(GameScript *vm)
 {
@@ -35,6 +36,8 @@ void __cdecl op_playvideoshutdown(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
+    g_5869dc += LOM_UI_X;
+    g_5869e0 += LOM_UI_Y;
     *(volatile int *)&xx;
     *(volatile int *)&xx;
     *(volatile int *)&xx;

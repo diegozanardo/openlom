@@ -136,7 +136,7 @@ static uintptr_t self_id(void) { return (uintptr_t)pthread_self(); }
 
 static int window_elapsed(void) { return (uint32_t)(lom_ticks_peek() - g_last_present) >= g_present_ms; }
 
-static uint16_t g_shown[640 * 480];
+static uint16_t g_shown[LOM_SCREEN_W * LOM_SCREEN_H];
 static int g_traced;
 
 static void stale_trace(const char *name)
@@ -144,11 +144,11 @@ static void stale_trace(const char *name)
     int pitch = lom_surface_pitch(g_frame);
     const uint8_t *p = lom_surface_pixels(g_frame);
     unsigned stale = 0;
-    int x0 = 640, y0 = 480, x1 = 0, y1 = 0;
-    for (int y = 0; y < 480; y++) {
+    int x0 = LOM_SCREEN_W, y0 = LOM_SCREEN_H, x1 = 0, y1 = 0;
+    for (int y = 0; y < LOM_SCREEN_H; y++) {
         const uint16_t *r = (const uint16_t *)(p + (size_t)y * (size_t)pitch);
-        for (int x = 0; x < 640; x++) {
-            if (r[x] == g_shown[y * 640 + x]) continue;
+        for (int x = 0; x < LOM_SCREEN_W; x++) {
+            if (r[x] == g_shown[y * LOM_SCREEN_W + x]) continue;
             stale++;
             if (x < x0) x0 = x;
             if (x > x1) x1 = x;
@@ -162,16 +162,16 @@ static void stale_trace(const char *name)
 
 static void present_trace(const char *site)
 {
-    static uint16_t b[640 * 480];
+    static uint16_t b[LOM_SCREEN_W * LOM_SCREEN_H];
     static unsigned n;
     int pitch = lom_surface_pitch(g_frame);
     const uint8_t *p = lom_surface_pixels(g_frame);
     unsigned changed = 0, revert = 0;
-    int x0 = 640, y0 = 480, x1 = 0, y1 = 0;
-    for (int y = 0; y < 480; y++) {
+    int x0 = LOM_SCREEN_W, y0 = LOM_SCREEN_H, x1 = 0, y1 = 0;
+    for (int y = 0; y < LOM_SCREEN_H; y++) {
         const uint16_t *r = (const uint16_t *)(p + (size_t)y * (size_t)pitch);
-        for (int x = 0; x < 640; x++) {
-            int i = y * 640 + x;
+        for (int x = 0; x < LOM_SCREEN_W; x++) {
+            int i = y * LOM_SCREEN_W + x;
             if (r[x] != g_shown[i]) {
                 changed++;
                 if (r[x] == b[i]) {
@@ -190,9 +190,11 @@ static void present_trace(const char *site)
     fprintf(stderr, "present %u %u %s changed %u revert %u box %d %d %d %d\n", ++n, (unsigned)lom_ticks_peek(), site, changed, revert, x0, y0, x1, y1);
 }
 
+void lom_fade_tick(void);
 void lom_native_dd_pace(void)
 {
     if ((uint32_t)(lom_ticks_peek() - g_last_present) >= 16) lom_native_dd_tick();
+    if (g_owner == self_id()) lom_fade_tick();
 }
 
 #define LOM_SCROLL_STEP_MS 75
@@ -703,7 +705,7 @@ static int32_t dd_SetCooperativeLevel(ddo *t, void *h, uint32_t flags)
 static int32_t dd_SetDisplayMode(ddo *t, uint32_t w, uint32_t h, uint32_t bpp)
 {
     (void)t;
-    if (w != 640 || h != 480 || bpp != 16) {
+    if (w != LOM_SCREEN_W || h != LOM_SCREEN_H || bpp != 16) {
         unsup("SetDisplayMode", (w << 16) | bpp);
         return DDERR_INVALIDMODE;
     }

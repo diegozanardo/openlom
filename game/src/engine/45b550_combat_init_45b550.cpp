@@ -1,5 +1,6 @@
 extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/gsoff.h"
 #include "../../include/lom/uslot.h"
@@ -395,14 +396,14 @@ int E1Ga::combat_init(int *a)
         *p(32180) = f460fb0();
         f460eb0(*p(32168));
         if (g_5a7d90[g_5a7d8c * 0x100] != *p(2712) && g_5a7d90[g_5a7d8c * 0x100] != *p(5128))
-            ((E1O *)g_5876d0)->f51ab30(g_5a7990 / 2, g_5a7994 / 2, 0x140, 0xc0);
+            ((E1O *)g_5876d0)->f51ab30(g_5a7990 / 2, g_5a7994 / 2, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
         if (g_5a7d90[g_5a7d8c * 0x100] == *p(2712)) {
             int r = ((E1O *)g_5ae958)->f406a80(*p(2712), -1);
-            ((E1O *)g_5876d0)->f51ab30(r % *(int *)g_5ae9c4, r / *(int *)g_5ae9c4, 0x140, 0xc0);
+            ((E1O *)g_5876d0)->f51ab30(r % *(int *)g_5ae9c4, r / *(int *)g_5ae9c4, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
         }
         if (g_5a7d90[g_5a7d8c * 0x100] == *p(5128)) {
             int r = ((E1O *)g_5ae958)->f406a80(*p(5128), -1);
-            ((E1O *)g_5876d0)->f51ab30(r % *(int *)g_5ae9c4, r / *(int *)g_5ae9c4, 0x140, 0xc0);
+            ((E1O *)g_5876d0)->f51ab30(r % *(int *)g_5ae9c4, r / *(int *)g_5ae9c4, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
         }
         pv->f4a9f50();
         pv->f4aac90();

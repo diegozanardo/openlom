@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_w3a4.h"
 void __cdecl op_playvideo_stretch(GameScript *vm)
 {
@@ -29,10 +30,10 @@ void __cdecl op_playvideo_stretch(GameScript *vm)
     g_5869e0 = 0;
     g_5869dc = 0;
     g_5869e4 = 0;
-    rc[1] = 0;
-    rc[3] = 0x1e0;
-    rc[0] = 0;
-    rc[2] = 0x280;
+    rc[1] = LOM_UI_Y;
+    rc[3] = LOM_UI_Y + 480;
+    rc[0] = LOM_UI_X;
+    rc[2] = LOM_UI_X + 640;
     g_585174->BltFast(0, 0, g_58516c, rc, 0);
     g_5869f0 = -1;
     if (!((B531120 *)g_5867c0)->f531120(name, a))

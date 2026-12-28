@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/containers.h"
 #include "../../include/lom/types/c_d1fr.h"
 struct G10Bt {
@@ -21,6 +22,6 @@ void G10Bt::paint_504b80()
 {
     if (on) {
         G6Pl t(surf);
-        ((D1Fr &)t).fill_rect(0, 0, w * 2 + 0x280, h * 2 + 0x180, 0);
+        ((D1Fr &)t).fill_rect(0, 0, w * 2 + LOM_SCREEN_W, h * 2 + LOM_MAP_H, 0);
     }
 }

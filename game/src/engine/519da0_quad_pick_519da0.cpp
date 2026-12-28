@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/types/rect4.h"
 static const int lom_cv0[] = {0,4,544,548,648,652,656,660,664,668,672,676,131760};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48};
@@ -93,8 +94,8 @@ int N5Vw::f519da0(int a, int b, int *c)
     D(0xd8) = g_5a79ec;
     I(0x128) = -f1a4;
     I(0x12c) = -f1a8;
-    I(0x130) = 0x27f - f1a4;
-    I(0x134) = 0x17f - f1a8;
+    I(0x130) = (LOM_SCREEN_W - 1) - f1a4;
+    I(0x134) = (LOM_MAP_H - 1) - f1a8;
     I(0x6c) = -1;
     I(0x4c) = -1;
     I(0x14) = 0;

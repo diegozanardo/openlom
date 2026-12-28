@@ -41,6 +41,6 @@ int G10Pa::post_504b20()
     r[1] = y;
     r[2] = w0 + x;
     r[3] = h0 + y;
-    o->vt->f1c(o, 0, 0, h, r, 0);
+    o->vt->f1c(o, x, y, h, r, 0);
     return 1;
 }

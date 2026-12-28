@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/app_obj.h"
@@ -55,14 +56,14 @@ int AppObj::scene_switch_5000f0(int mode)
     f47b4b0(0);
     if (g_5733fc == 8) {
         t = f22f1c;
-        t.d = 0x17f;
+        t.d = (LOM_MAP_H - 1);
         f22f64 = t;
         f22f40 = t;
         f22f88 = t;
     }
     if (mode == 8) {
         t = f22f1c;
-        t.d = 0x1df;
+        t.d = (LOM_SCREEN_H - 1);
         f22f64 = t;
         f22f40 = t;
         f22f88 = t;

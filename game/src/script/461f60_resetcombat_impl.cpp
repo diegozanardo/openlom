@@ -1,5 +1,6 @@
 extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 static const int lom_cv0[] = {0,12,16,20,24,28,32};
 static const int lom_cs0[] = {0,4,8,12,16,20,24};
 #include "../../include/lom/game/script/ops_w4c2.h"
@@ -158,14 +159,14 @@ void W4c2Cb::f461f60()
     W4C2_FLD(t, 32220) = 0;
     if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) != W4C2_FLD(t, 2712) &&
         W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) != W4C2_FLD(t, 5128))
-        ((W4c2Vt *)&g_5876d0)->a10(W4C2_G(LOM_P2I(&g_5a7990)) / 2, W4C2_G(LOM_P2I(&g_5a7994)) / 2, 0x140, 0xc0);
+        ((W4c2Vt *)&g_5876d0)->a10(W4C2_G(LOM_P2I(&g_5a7990)) / 2, W4C2_G(LOM_P2I(&g_5a7994)) / 2, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
     if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) == W4C2_FLD(t, 2712)) {
         int v = ((W4c2Mp *)&g_5ae958)->f406a80(W4C2_FLD(t, 2712), -1);
-        ((W4c2Ac *)&g_5876d0)->f51ab30(v % W4C2_G(LOM_P2I(&g_5ae9c4)), v / W4C2_G(LOM_P2I(&g_5ae9c4)), 0x140, 0xc0);
+        ((W4c2Ac *)&g_5876d0)->f51ab30(v % W4C2_G(LOM_P2I(&g_5ae9c4)), v / W4C2_G(LOM_P2I(&g_5ae9c4)), (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
     }
     if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) == W4C2_FLD(t, 5128)) {
         int v = ((W4c2Mp *)&g_5ae958)->f406a80(W4C2_FLD(t, 5128), -1);
-        ((W4c2Ac *)&g_5876d0)->f51ab30(v % W4C2_G(LOM_P2I(&g_5ae9c4)), v / W4C2_G(LOM_P2I(&g_5ae9c4)), 0x140, 0xc0);
+        ((W4c2Ac *)&g_5876d0)->f51ab30(v % W4C2_G(LOM_P2I(&g_5ae9c4)), v / W4C2_G(LOM_P2I(&g_5ae9c4)), (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
     }
     ((W4c2Li *)(t + (29656)))->f420310();
     int i1 = W4C2_FLD(t, 2712);

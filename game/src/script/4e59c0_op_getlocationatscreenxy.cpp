@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_h_b.h"
 void __cdecl op_getlocationatscreenxy(GameScript *vm)
 {
@@ -15,6 +16,6 @@ void __cdecl op_getlocationatscreenxy(GameScript *vm)
         g->raise_error(0xe);
         return;
     }
-    int r = ((OhbMapPE *)&g_state.map)->f4a6180(f.x, f.y);
+    int r = ((OhbMapPE *)&g_state.map)->f4a6180(f.x * LOM_SCREEN_W / 640, f.y * LOM_MAP_H / 384);
     VM_PUSH_LOCALVAL(g, 1, r);
 }

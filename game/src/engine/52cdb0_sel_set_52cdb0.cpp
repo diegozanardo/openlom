@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/pools.h"
 struct D2Hs : G12Z7 {
     char pad[0x400 - 748];
@@ -44,7 +45,7 @@ int D2Gm::sel_set(int sel)
         if (g_5a7d90[g_5a7d8c].f2e8 != 6 && u != 0) {
             u->f41fda0();
             pos = lom_cld(8, &(u->f1c));
-            ((D2Mm *)((char *)&g_584ae8 + (12000)))->f51ab30(pos % g_5ae9c4, pos / g_5ae9c4, 0x140, 0xc0);
+            ((D2Mm *)((char *)&g_584ae8 + (12000)))->f51ab30(pos % g_5ae9c4, pos / g_5ae9c4, (LOM_SCREEN_W / 2), (LOM_MAP_H / 2));
         }
     }
     if (!isOne)

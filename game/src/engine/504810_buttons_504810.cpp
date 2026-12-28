@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/res_mgr.h"
 extern int g_58364c;
@@ -48,16 +49,16 @@ void E4Bs::buttons_504810()
         E4Bt b4(base, 0x34, 0x50, 0x4b, 0x73);
         E4Bt b5(base, 0x11b, 0x187, 0x3e, 0x47);
         E4Bw *w = g_584ae8.f4754c0();
-        w->f496340(&a1, 0xa1, 0x1c, 0);
-        w->f496340(&a2, 0x177, 0x15, 0);
-        w->f496340(&a3, 0x210, 0x4a, 0);
-        w->f496340(&a4, 0x1e5, 0x99, 0);
-        w->f496340(&b1, 0x153, 0xdd, 0);
-        w->f496340(&b2, 0xa4, 0xd6, 0);
-        w->f496340(&b3, 0x43, 0xc3, 0);
-        w->f496340(&b4, 0x34, 0x50, 0);
+        w->f496340(&a1, LOM_UI_X + 0xa1, LOM_UI_Y + 0x1c, 0);
+        w->f496340(&a2, LOM_UI_X + 0x177, LOM_UI_Y + 0x15, 0);
+        w->f496340(&a3, LOM_UI_X + 0x210, LOM_UI_Y + 0x4a, 0);
+        w->f496340(&a4, LOM_UI_X + 0x1e5, LOM_UI_Y + 0x99, 0);
+        w->f496340(&b1, LOM_UI_X + 0x153, LOM_UI_Y + 0xdd, 0);
+        w->f496340(&b2, LOM_UI_X + 0xa4, LOM_UI_Y + 0xd6, 0);
+        w->f496340(&b3, LOM_UI_X + 0x43, LOM_UI_Y + 0xc3, 0);
+        w->f496340(&b4, LOM_UI_X + 0x34, LOM_UI_Y + 0x50, 0);
         if (sub->f70 != 0 && sub->fa4 != 0)
-            w->f496340(&b5, 0x204, 0x98, 0);
+            w->f496340(&b5, LOM_UI_X + 0x204, LOM_UI_Y + 0x98, 0);
         g_584ae8.f4755a0(w);
         g_584ae8.win_redraw_5007e0(1);
         g_584ae8.f4753d0();

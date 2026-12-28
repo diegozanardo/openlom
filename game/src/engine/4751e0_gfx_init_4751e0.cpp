@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/ui_sound.h"
 #ifdef __LP64__
 extern void *g_s12_pal;
@@ -31,7 +32,7 @@ int G4CGfx::f4751e0()
     if (fs != 0) {
         if (g4c_4756f0(d->setcoop(PF(this, void *, 832), 0x11), "DDOBJECT->SetCooperativeLevel(hWndMain,DDSCL_EXCLUSIVE|DDSCL_FULLSCREEN)") == 0)
             return 0;
-        hr = g4c_4756f0((*pdd)->setmode(0x280, 0x1e0, 0x10), "DDOBJECT->SetDisplayMode(ScreenWidth(),ScreenHeight(),BITS_PER_PIXEL)");
+        hr = g4c_4756f0((*pdd)->setmode(LOM_SCREEN_W, LOM_SCREEN_H, 0x10), "DDOBJECT->SetDisplayMode(ScreenWidth(),ScreenHeight(),BITS_PER_PIXEL)");
     } else {
         hr = g4c_4756f0(d->setcoop(PF(this, void *, 832), 8), "DDOBJECT->SetCooperativeLevel(hWndMain,DDSCL_NORMAL)");
     }
@@ -49,7 +50,7 @@ int G4CGfx::f4751e0()
         *q2++ = 0;
     *q = 0x6c;
     ((G4CPix2 *)this)->f474f30(0);
-    f4750b0(1, 0x280, 0x1e0, 0x10);
-    f4750b0(2, PF(this, int, 12496) * 2 + 0x280, PF(this, int, 12500) * 2 + 0x180, 0x10);
+    f4750b0(1, LOM_SCREEN_W, LOM_SCREEN_H, 0x10);
+    f4750b0(2, PF(this, int, 12496) * 2 + LOM_SCREEN_W, PF(this, int, 12500) * 2 + LOM_MAP_H, 0x10);
     return 1;
 }

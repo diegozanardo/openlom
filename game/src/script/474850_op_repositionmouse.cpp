@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_w2c.h"
 void __cdecl op_repositionmouse(GameScript *vm)
 {
@@ -21,13 +22,13 @@ void __cdecl op_repositionmouse(GameScript *vm)
         ScriptValue b = vm->pop_inline();
         switch (b.tag & 0xff) {
         case 1:
-            ((B4747d0 *)g_5a9e04)->f4747d0(b.i, y, 0);
+            ((B4747d0 *)g_5a9e04)->f4747d0((b.i) + LOM_UI_X, y + LOM_UI_Y, 0);
             return;
         case 2:
-            ((B4747d0 *)g_5a9e04)->f4747d0(b.i >> 8, y, 0);
+            ((B4747d0 *)g_5a9e04)->f4747d0((b.i >> 8) + LOM_UI_X, y + LOM_UI_Y, 0);
             return;
         case 4:
-            ((B4747d0 *)g_5a9e04)->f4747d0((int)b.f, y, 0);
+            ((B4747d0 *)g_5a9e04)->f4747d0(((int)b.f) + LOM_UI_X, y + LOM_UI_Y, 0);
             return;
         }
     }

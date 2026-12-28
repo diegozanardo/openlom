@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_w4c3.h"
 #include "../../include/lom/lp64.h"
 void __cdecl op_dialoginfo(GameScript *vm)

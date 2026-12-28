@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 extern char g_5a7b50[];
@@ -22,10 +23,12 @@ int G5Ui::f48d760(int a, int px, int py, int p4, lom_iptr p5, int p6, lom_iptr p
         (((lom_win *)(this))->f44) = r[( 4 )];
         (((lom_win *)(this))->f48) = r[( 5 )];
     }
+    px = lom_ui_x(px);
+    py = lom_ui_y(py, ((lom_win *)(this))->f48);
     if (px < 0)
-        px = (0x280 - (((lom_win *)(this))->f44)) / 2;
+        px = (LOM_SCREEN_W - (((lom_win *)(this))->f44)) / 2;
     if (py < 0)
-        py = (0x1e0 - (((lom_win *)(this))->f48)) / 2;
+        py = (LOM_SCREEN_H - (((lom_win *)(this))->f48)) / 2;
     (((lom_win *)(this))->f3c) = px;
     (((lom_win *)(this))->f40) = py;
     return 1;

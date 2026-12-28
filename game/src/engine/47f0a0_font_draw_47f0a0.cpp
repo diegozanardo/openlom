@@ -1,5 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
+#include "../../../platform/include/lom_text_run.h"
 extern int g_58364c;
 struct D1R14 {
     int f0, f4, f8, fc, f10, f14;
@@ -18,13 +19,16 @@ struct D1Glyph {
     D1R14 r;
     unsigned char ox; unsigned char  oy; unsigned char  w; unsigned char  pad;
 };
+struct D1Page { /* G6Pl */
+    char *a0; int w, gap_0, h, gap_1, pitch; char *x10; int flags; void *z18; char *z1c;
+};
 struct D1Dst {
     int f47efd0(int r, int g, int b) __asm__("__ZN5D1Pal18pal_nearest_47efd0Eiii");
     void f497270(int x, int y, int one, int h, short c) __asm__("__ZN4D1Fr9fill_rectEiijit");
     void f495db0(void *rec, int x, int y) __asm__("__ZN5E2Pl37pl_blitEP4E2Spii");
     void f496340(void *rec, int x, int y, int z) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
 };
-#ifdef __LP64__
+#if __SIZEOF_POINTER__ == 8
 struct D1Rec {
     void *a;
     int x, y, w, h;
@@ -49,6 +53,20 @@ int D1Font::font_draw_text(D1Dst *dst, unsigned char *s, int x, int y, int n, in
     int cx = x;
     int adv;
     int i;
+    bool drawn = false;
+#if __SIZEOF_POINTER__ == 8
+    if (n > 0) {
+        int width = 0;
+        for (i = 0; i < n; i++)
+            width += (ent[s[i]].r.f0 > 0 ? ent[s[i]].r.f0 : 0) + fc;
+        D1Page *to = (D1Page *)dst, *from = (D1Page *)surf;
+        D1Glyph &h = ent[ent['H'].r.f0 > 0 ? 'H' : '0'];
+        lom_text_font tf = {to->a0, to->w, to->h, to->pitch, from ? from->z1c : 0, 0, h.r.f10, h.r.f14, from ? from->pitch : 0, h.oy, h.r.fc};
+        if (from && from->a0 && h.r.f0 > 0)
+            tf.cap = (unsigned char *)from->a0 + h.r.fc * from->pitch + h.r.f8;
+        drawn = lom_text_run(&tf, s, n, x, y, width - fc, f8);
+    }
+#endif
     for (i = 0; i < n; i++) {
         if (i == cur)
             dst->f497270((x + cx) >> 1, y, 1, f8, col);
@@ -57,7 +75,7 @@ int D1Font::font_draw_text(D1Dst *dst, unsigned char *s, int x, int y, int n, in
             adv = 0;
         } else {
             adv = g.r.f0;
-            if (g.r.f4 != 0) {
+            if (g.r.f4 != 0 && !drawn) {
                 D1_SP(g);
                 if (flag == 0)
                     dst->f496340(sp, cx + g.ox, y + g.oy, 0);

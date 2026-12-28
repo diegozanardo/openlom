@@ -1,4 +1,6 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
+#include "../../../platform/include/lom_ui_scale.h"
 #include "../../include/lom/game/interface/tips_text.h"
 #include "../../include/lom/types/res_mgr.h"
 struct E1Q {
@@ -96,10 +98,16 @@ E1P2 *E1Ui::f472f90(int *cnt, unsigned a, unsigned b, E1Rc r, int c)
             fr.bt = fr.rc.t;
         }
     } else {
-        fr.bl = 0x140;
-        fr.bt = 0xbe;
+        fr.bl = LOM_SCREEN_W / 2;
+        fr.bt = LOM_MAP_H / 2 - 2;
         fr.bw = 1;
         fr.bh = 1;
+    }
+    /* The label of a control of the panel stays on its part of the panel: the parts are shown apart. */
+    int lo = 0, hi = LOM_SCREEN_W, at = fr.bl + fr.bw / 2 - LOM_UI_X;
+    if (fr.bt >= LOM_SCREEN_H - LOM_PANEL_H && at >= 0 && at < 640) {
+        lo = LOM_UI_X + (at < LOM_PANEL_CUT1 ? 0 : at < LOM_PANEL_CUT2 ? LOM_PANEL_CUT1 : LOM_PANEL_CUT2);
+        hi = LOM_UI_X + (at < LOM_PANEL_CUT1 ? LOM_PANEL_CUT1 : at < LOM_PANEL_CUT2 ? LOM_PANEL_CUT2 : 640);
     }
     fr.qp = &q[0].w;
     fr.ap = fr.ab;
@@ -109,13 +117,13 @@ E1P2 *E1Ui::f472f90(int *cnt, unsigned a, unsigned b, E1Rc r, int c)
         if (fr.k == 2) {
             unsigned u = (q[0].w * q[0].h - q[1].w * q[1].h == 0 || q[0].w * q[0].h < q[1].w * q[1].h);
             int *px = pt + u * 2;
-            if (0x27f < r.w + pt[u * 2])
-                *px = 0x27f - r.w;
-            if (*px < 0)
-                *px = 0;
+            if ((hi - 1) < r.w + pt[u * 2])
+                *px = (hi - 1) - r.w;
+            if (*px < lo)
+                *px = lo;
             int *py = pt + u * 2 + 1;
-            if (0x1df < r.h + pt[u * 2 + 1])
-                *py = 0x1df - r.h;
+            if ((LOM_SCREEN_H - 1) < r.h + pt[u * 2 + 1])
+                *py = (LOM_SCREEN_H - 1) - r.h;
             if (*py < 0)
                 *py = 0;
             cnt[0] = *px;
@@ -160,21 +168,21 @@ E1P2 *E1Ui::f472f90(int *cnt, unsigned a, unsigned b, E1Rc r, int c)
         if ((f & 0x400) != 0)
             *pp = hy - (r.h >> 1) + fr.bt;
         int xx = pp[-1];
-        if (xx >= 0 && r.w + xx < 0x280 && *pp >= 0 && r.h + *pp < 0x1e0)
+        if (xx >= lo && r.w + xx < hi && *pp >= 0 && r.h + *pp < LOM_SCREEN_H)
             break;
         fr.qp[-2] = r.x;
         fr.qp[-1] = r.y;
         *fr.qp = r.w;
         fr.qp[1] = r.h;
-        if (xx < 0)
-            *fr.qp = *fr.qp + xx;
-        if (0x27f < r.w + xx)
-            *fr.qp = *fr.qp + ((0x280 - r.w) - xx);
+        if (xx < lo)
+            *fr.qp = *fr.qp + xx - lo;
+        if ((hi - 1) < r.w + xx)
+            *fr.qp = *fr.qp + ((hi - r.w) - xx);
         int yy = *pp;
         if (yy < 0)
             fr.qp[1] = fr.qp[1] + yy;
-        if (0x1df < r.h + yy)
-            fr.qp[1] = fr.qp[1] + ((0x1e0 - r.h) - yy);
+        if ((LOM_SCREEN_H - 1) < r.h + yy)
+            fr.qp[1] = fr.qp[1] + ((LOM_SCREEN_H - r.h) - yy);
         fr.k++;
         fr.ap++;
         pp += 2;

@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/video/events_video.h"
 struct __attribute__((aligned(8))) D2Or {
     char pad[0x22ee0];
@@ -12,9 +13,9 @@ void D2Or::set_origin_51a860(int a, int b)
         on = 0;
         return;
     }
-    int t = (a - 640) >> 1;
+    int t = (a - LOM_SCREEN_W) >> 1;
     x1 = t;
-    int u = (b - 384) >> 1;
+    int u = (b - LOM_MAP_H) >> 1;
     x0 = -t;
     y0 = -u;
     y1 = u;

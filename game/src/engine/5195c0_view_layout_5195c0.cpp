@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/window_input.h"
 struct __attribute__((aligned(8))) D5Vw {
     char p00[0x1b8];
@@ -30,68 +31,68 @@ void D5Vw::view_layout_5195c0(char k)
         f1bc = 0;
         f1c4 = f1f0;
         f1b8 = 0;
-        f1c0 = f1ec * 2 + 0x27f;
+        f1c0 = f1ec * 2 + (LOM_SCREEN_W - 1);
         f1d8 = 0;
         break;
     case 1:
         iVar1 = f1f0;
         f1c4 = iVar1;
         f1cc = iVar1;
-        iVar2 = f1ec * 2 + 0x27f;
+        iVar2 = f1ec * 2 + (LOM_SCREEN_W - 1);
         f1bc = 0;
         f1b8 = 0;
         f1c0 = iVar2;
-        f1d4 = iVar1 * 2 + 0x17f;
-        f1c8 = f1ec + 0x27f;
+        f1d4 = iVar1 * 2 + (LOM_MAP_H - 1);
+        f1c8 = f1ec + (LOM_SCREEN_W - 1);
         f1d0 = iVar2;
         f1d8 = 1;
         break;
     case 2:
         f1bc = 0;
-        f1c4 = f1f0 * 2 + 0x17f;
-        f1b8 = f1ec + 0x27f;
-        iVar2 = f1ec * 2 + 0x27f;
+        f1c4 = f1f0 * 2 + (LOM_MAP_H - 1);
+        f1b8 = f1ec + (LOM_SCREEN_W - 1);
+        iVar2 = f1ec * 2 + (LOM_SCREEN_W - 1);
         f1c0 = iVar2;
         f1d8 = 0;
         break;
     case 3:
         f1bc = 0;
         f1c8 = 0;
-        iVar1 = f1f0 * 2 + 0x17f;
-        iVar2 = f1ec + 0x27f;
+        iVar1 = f1f0 * 2 + (LOM_MAP_H - 1);
+        iVar2 = f1ec + (LOM_SCREEN_W - 1);
         f1c4 = iVar1;
         f1b8 = iVar2;
-        f1c0 = f1ec * 2 + 0x27f;
-        f1cc = f1f0 + 0x17f;
+        f1c0 = f1ec * 2 + (LOM_SCREEN_W - 1);
+        f1cc = f1f0 + (LOM_MAP_H - 1);
         f1d4 = iVar1;
         f1d0 = iVar2;
         f1d8 = 1;
         break;
     case 4:
         f1b8 = 0;
-        f1bc = f1f0 + 0x17f;
-        f1c4 = f1f0 * 2 + 0x17f;
-        f1c0 = f1ec * 2 + 0x27f;
+        f1bc = f1f0 + (LOM_MAP_H - 1);
+        f1c4 = f1f0 * 2 + (LOM_MAP_H - 1);
+        f1c0 = f1ec * 2 + (LOM_SCREEN_W - 1);
         f1d8 = 0;
         break;
     case 5:
         iVar1 = f1ec;
         f1bc = 0;
         f1b8 = 0;
-        iVar2 = f1f0 * 2 + 0x17f;
+        iVar2 = f1f0 * 2 + (LOM_MAP_H - 1);
         f1c4 = iVar2;
         f1d4 = iVar2;
         f1c0 = iVar1;
-        f1cc = f1f0 + 0x17f;
+        f1cc = f1f0 + (LOM_MAP_H - 1);
         f1c8 = iVar1;
-        f1d0 = iVar1 * 2 + 0x27f;
+        f1d0 = iVar1 * 2 + (LOM_SCREEN_W - 1);
         f1d8 = 1;
         break;
     case 6:
         iVar2 = f1ec;
         f1bc = 0;
         f1b8 = 0;
-        f1c4 = f1f0 * 2 + 0x17f;
+        f1c4 = f1f0 * 2 + (LOM_MAP_H - 1);
         f1c0 = iVar2;
         f1d8 = 0;
         break;
@@ -101,8 +102,8 @@ void D5Vw::view_layout_5195c0(char k)
         f1cc = iVar2;
         f1bc = 0;
         f1b8 = 0;
-        f1c0 = f1ec * 2 + 0x27f;
-        f1d4 = iVar2 * 2 + 0x17f;
+        f1c0 = f1ec * 2 + (LOM_SCREEN_W - 1);
+        f1d4 = iVar2 * 2 + (LOM_MAP_H - 1);
         f1c8 = 0;
         f1d0 = f1ec;
         f1d8 = 1;

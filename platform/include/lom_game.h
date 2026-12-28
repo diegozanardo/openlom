@@ -25,8 +25,7 @@ extern "C" {
 #define LOM_E_RECT (-10)
 #define LOM_E_NAME (-11)
 
-#define LOM_SCREEN_W 640
-#define LOM_SCREEN_H 480
+#include "lom_screen.h"
 
 typedef struct lom_surface lom_surface;
 

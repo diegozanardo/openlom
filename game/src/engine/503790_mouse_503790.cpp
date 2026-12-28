@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/direct.h"
 #include "../../include/lom/lp64.h"
@@ -198,8 +199,8 @@ int D5Th::mouse_503790(int msg, int x, int y)
             G5Rect rc;
             rc.l = 0;
             rc.t = 0;
-            rc.r = 0x27f;
-            rc.b = 0x17f;
+            rc.r = (LOM_SCREEN_W - 1);
+            rc.b = (LOM_MAP_H - 1);
             if (PtInRect(&rc, x, y) != 0) {
                 w->f472ac0();
                 return 1;

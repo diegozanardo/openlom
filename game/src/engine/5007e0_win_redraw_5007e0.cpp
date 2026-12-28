@@ -1,4 +1,6 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
+#include "../../../platform/include/lom_ui_scale.h"
 #include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/types/c_g4cclip.h"
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
@@ -23,6 +25,11 @@ struct __attribute__((aligned(8))) E3Cl {
                     
 #endif
 char lom_gap_0[32]; };
+struct E3Px {
+    void *bits;
+    long w, h;
+    int pitch;
+};
 struct E3Rc : Rect4 {};
 struct E3Sv {
     int l, t, r, b;
@@ -77,6 +84,17 @@ struct E3Wd {
 };
 int E3Wd::win_redraw_5007e0(int force)
 {
+    lom_ui_rect ui[32];
+    int nui = 0;
+    for (E3Nd *p = head; p != 0 && nui < 32; p = p->next)
+        nui++;
+    int left = nui;
+    for (E3Nd *p = head; left > 0; p = p->next) {
+        Rect4 r;
+        Rect4 *q = p->f48ec90(&r);
+        ui[--left] = {q->a, q->b, q->c, q->d};
+    }
+    lom_ui_set(ui, nui);
     if (f22ff4 == 0)
         return 1;
     E3Nd *n = head;
@@ -99,6 +117,13 @@ int E3Wd::win_redraw_5007e0(int force)
         f22f58 = 0;
         f22f5c = 0;
     }
+    static_assert(sizeof(Rect4) == sizeof(lom_ui_rect));
+    lom_ui_rect all = {0, 0, LOM_SCREEN_W - 1, LOM_SCREEN_H - 1};
+    if (!f25640)
+        for (int i = 0; i < b.n; i++)
+            a.f476010(*b.at(i));
+    lom_ui_begin(((E3Px *)rg)->bits, ((E3Px *)rg)->pitch, f25640 ? &all : (lom_ui_rect *)a.p, f25640 ? 1 : a.n);
+    for (int pass = 0; pass < 2; pass++) {
     E3Nd *last;
     for (E3Nd *p = head; p != 0; p = p->next)
         last = p;
@@ -170,6 +195,10 @@ int E3Wd::win_redraw_5007e0(int force)
             q2 = last->next;
         } while (last->next != cur);
     }
+    if (pass == 0)
+        lom_ui_again();
+    }
+    lom_ui_end();
     f4755a0(rg);
     f25640 = 0;
     return 1;

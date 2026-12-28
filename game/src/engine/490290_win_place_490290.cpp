@@ -1,12 +1,13 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/lp64.h"
 int G6Win::f490290(int x, int y)
 {
     if (x < 0)
-        x = (0x280 - (((lom_win *)(this))->f44)) / 2;
+        x = (LOM_SCREEN_W - (((lom_win *)(this))->f44)) / 2;
     if (y < 0)
-        y = (0x1e0 - (((lom_win *)(this))->f48)) / 2;
+        y = (LOM_SCREEN_H - (((lom_win *)(this))->f48)) / 2;
     (((lom_win *)(this))->f3c) = x;
     (((lom_win *)(this))->f40) = y;
     if (((WinRec *)this)->f78 != 0) {

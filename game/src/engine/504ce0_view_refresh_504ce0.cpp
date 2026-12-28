@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/engine.h"
 #ifdef __LP64__
 #define SurfArg void *
@@ -109,12 +110,12 @@ int E4Sc::view_refresh_504ce0(int a, int b)
             sl.f4a6a10(1);
         } else {
             E4Lk lk(f688);
-            lk.f497270(0, 0, 0x27f, 0x1df, 0);
+            lk.f497270(0, 0, (LOM_SCREEN_W - 1), (LOM_SCREEN_H - 1), 0);
         }
         break;
     case 0: {
         E4Lk lk(f688);
-        lk.f497270(0, 0, 0x27f, 0x1df, 0);
+        lk.f497270(0, 0, (LOM_SCREEN_W - 1), (LOM_SCREEN_H - 1), 0);
     } break;
     }
     f5007e0(1);

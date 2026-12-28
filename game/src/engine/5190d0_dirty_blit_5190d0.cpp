@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/views.h"
 #ifdef __LP64__
 #define SurfArg void *
@@ -19,17 +20,17 @@ extern E4Com *g_585170;
 extern SurfArg g_585174;
 int E4Vw::f5190d0(E4Rl *rl)
 {
-    int maxy = 0x17f;
+    int maxy = (LOM_MAP_H - 1);
     int cnt, off, n;
     E4Rc r, ra;
     int *p = (int *)this;
     if (g_5a8078[g_5a7d8c * 0x100] == 8)
-        maxy = 0x1df;
+        maxy = (LOM_SCREEN_H - 1);
     if (rl == 0 || rl->f0c != 0) {
         ra.b = ((E4Ts *)this)->f1b4;
         ra.a = ((E4Ts *)this)->f1b0;
         ra.d = maxy + ra.b;
-        ra.c = ra.a + 0x280;
+        ra.c = ra.a + LOM_SCREEN_W;
         g_585170->m7(0, 0, g_585174, &ra.a, 0);
     } else {
         if (g_5d20b8 != 0)
@@ -49,8 +50,8 @@ int E4Vw::f5190d0(E4Rl *rl)
                 y1 = r.b = it[1];
                 r.c = it[2];
                 r.d = it[3];
-                if (r.c > 0x27f)
-                    r.c = 0x27f;
+                if (r.c > (LOM_SCREEN_W - 1))
+                    r.c = (LOM_SCREEN_W - 1);
                 if (maxy < r.d)
                     r.d = maxy;
                 if (x1 <= r.c && y1 <= r.d) {

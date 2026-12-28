@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
+#include "../../../platform/include/lom_ui_scale.h"
 #ifdef __LP64__
 #define WID0I ((int)(((lom_win *)(this))->f0c[0].f0))
 #define WID0U (((lom_win *)(this))->f0c[0].f0)
@@ -64,6 +65,9 @@ void G5Win::f48ee50(int *p, int a)
             w->f48f020((G5Surf *)p);
     } else {
         if (o->f491910(&r, x, y) != 0) {
+            struct Px { void *bits; long w, h; int pitch; } *s = (Px *)p;
+            if (a != 0)
+                lom_ui_control_begin(s->bits, s->pitch, {r.l, r.t, r.r, r.b});
 #ifdef __LP64__
             if (a != 0 && (*(unsigned char *)&(((lom_win *)(LOM_UR_OWN(this)))->f04) & 8) == 0) {
                 int *q = ((E2Ub *)LOM_UR_OWN(this))->f48ee40();
@@ -81,6 +85,8 @@ void G5Win::f48ee50(int *p, int a)
                 }
             }
             o->f4935c0((G5Surf *)p, x, y, -1, 1);
+            if (a != 0)
+                lom_ui_control_end();
             ((G5Reg *)&g_res)->f500650(r);
         }
     }

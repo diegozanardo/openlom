@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/video/events_video.h"
 struct D2Sc {
     virtual int __stdcall m0() = 0;
@@ -64,8 +65,9 @@ void D2Sq::smk_blit(int mode, int x, int y)
     int s = g_5851cc[mode].surf;
 #endif
     int w = (LOM_UNSHIFTED("src/eng/5319b0_smk_blit_5319b0.cpp:65: []: object of unknown layout"), h[1]);
-    int skip = 0x280 - w;
-    unsigned short *d = (unsigned short *)s + (y * 0x280 + x);
+    int stride = mode == 4 ? 0x280 : LOM_SCREEN_W;
+    int skip = stride - w;
+    unsigned short *d = (unsigned short *)s + (y * stride + x);
     int r;
     for (r = 0; r < (LOM_UNSHIFTED("src/eng/5319b0_smk_blit_5319b0.cpp:69: []: object of unknown layout"), h[2]); r++) {
         int c;

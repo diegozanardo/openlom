@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
 extern char g_5a7b50[];
@@ -7,8 +8,8 @@ G5Rect *G5Win::f48eb70(G5Rect *out)
     G5Rect r;
     r.b = -1;
     r.r = -1;
-    r.l = 0x280;
-    r.t = 0x1e0;
+    r.l = LOM_SCREEN_W;
+    r.t = LOM_SCREEN_H;
     G5ImpQ *o = ((G5ImpY *)&g_5a7b50)->f491c20((int)(((lom_win *)(this))->f0c[0].f0));
     if (o == 0) {
         G5Win *w = (G5Win *)((G5ResY *)&g_res)->f5005f0((((lom_win *)(this))->f0c[0].f0));

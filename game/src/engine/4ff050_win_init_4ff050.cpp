@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/lp64.h"
 #pragma intrinsic(strlen, strcpy)
@@ -113,11 +114,11 @@ int E3Wi::win_init_4ff050(int a1, int a2, int a3, lom_iptr a4)
     }
     i = 0;
     sl[m232a4].m2e8 = 0;
-    bA.init(16000, 1000, 0x27f, 0x1df, i);
-    bE.init(800, 0x32, 0x27f, 0x1df, i);
-    bC.init(800, 0x32, 0x27f, 0x17f, i);
-    bB.init(16000, 1000, 0x27f, 0x17f, i);
-    bD.init(16000, 1000, 0x27f, 0x17f, i);
+    bA.init(16000, 1000, (LOM_SCREEN_W - 1), (LOM_SCREEN_H - 1), i);
+    bE.init(800, 0x32, (LOM_SCREEN_W - 1), (LOM_SCREEN_H - 1), i);
+    bC.init(800, 0x32, (LOM_SCREEN_W - 1), (LOM_MAP_H - 1), i);
+    bB.init(16000, 1000, (LOM_SCREEN_W - 1), (LOM_MAP_H - 1), i);
+    bD.init(16000, 1000, (LOM_SCREEN_W - 1), (LOM_MAP_H - 1), i);
     f504f60();
     m6d4 = 0x30;
     lom_cst(8, &(m6d0),  (0));

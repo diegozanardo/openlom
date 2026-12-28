@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/lom.h"
 #include "j1.h"
 extern "C" void *__stdcall f533864(int, const char *, int, int);
@@ -66,8 +67,8 @@ J1Ct471590::J1Ct471590()
     int *q = (int *)((char *)this + (40));
     q[0] = 0;
     q[1] = 0;
-    q[2] = 0x27f;
-    q[3] = 0x1df;
+    q[2] = (LOM_SCREEN_W - 1);
+    q[3] = (LOM_SCREEN_H - 1);
     b0c.f10 = f533864(LOM_SZ(0x180, 0x300), g_555130, 0x3fa, 0);
     if (b0c.f10)
         b0c.f4 = 0x18;

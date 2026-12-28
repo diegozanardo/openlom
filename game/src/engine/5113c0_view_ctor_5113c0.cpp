@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/views_single.h"
 extern "C" void *__cdecl memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -22,8 +23,8 @@ E4Ts::E4Ts()
     f1e8 = 0;
     f278 = 0;
     f274 = 0;
-    f280 = 0x1f7;
-    f27c = 0x2f7;
+    f280 = LOM_MAP_H + 119;
+    f27c = LOM_SCREEN_W + 119;
     f214 = 0;
     f1f4 = 0;
     f1f8 = 0;

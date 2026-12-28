@@ -1,12 +1,13 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/views.h"
 int E4Vw::f519480(int mode)
 {
     if (lom_cld(8, &(f202ac)) == 0)
         return 0;
     if (mode == 0) {
-        int h = f1f0 * 2 + 0x17f;
-        int w = f1ec * 2 + 0x27f;
+        int h = f1f0 * 2 + (LOM_MAP_H - 1);
+        int w = f1ec * 2 + (LOM_SCREEN_W - 1);
         int n;
         E4Rc r1, r2, r3;
         f1d8 = 0;

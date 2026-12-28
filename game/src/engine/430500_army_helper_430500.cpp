@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/engine.h"
 struct R430500 {
     int l, t, r, b;
@@ -18,7 +19,7 @@ void A430500::army_helper_430500(int a, int b, int c)
     q.t = b;
     q.r = f4304e0() + a - 1;
     q.b = f4304f0() + b - 1;
-    if (c && q.b >= 0x17f)
-        q.b = 0x17f;
+    if (c && q.b >= (LOM_MAP_H - 1))
+        q.b = (LOM_MAP_H - 1);
     ((O430500 *)&g_584ae8)->f500650(q);
 }

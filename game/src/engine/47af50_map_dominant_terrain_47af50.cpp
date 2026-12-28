@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/hud_time.h"
 #include "../../include/lom/types/c_g11l.h"
 #include "../../include/lom/types/sound_manager.h"
@@ -75,9 +76,9 @@ void D3Wld47af50::map_dominant_terrain_47af50()
     int y = 0;
     int cx = g_5876d0.f1ec;
     int cy = g_5876d0.f1f0;
-    int c = (cx * 2 + 0x27f) - g_5876d0.f1fc;
+    int c = (cx * 2 + (LOM_SCREEN_W - 1)) - g_5876d0.f1fc;
     int b = -g_5876d0.f200;
-    int d = (cy * 2 + 0x17f) - g_5876d0.f200;
+    int d = (cy * 2 + (LOM_MAP_H - 1)) - g_5876d0.f200;
     int a = -g_5876d0.f1fc;
     volatile int sel = 0;
     pri[0] = 100000;

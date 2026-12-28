@@ -1,6 +1,7 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/battle/army_orders_script.h"
 #include "../../include/lom/types/army_unit.h"
 #ifdef __LP64__
@@ -232,7 +233,7 @@ void A413::army_tu_413550()
                 if (j == 0 && g_rec_5a7d90[g_5a7d8c].state == f48) {
                     int sy = (int)(sin(rot) * g_54d418);
                     int cy = (int)(cos(rot) * g_54d420);
-                    g_5876d0.f51ab30(ax, bx, 0x140 - cy, 0xc0 - sy);
+                    g_5876d0.f51ab30(ax, bx, (LOM_SCREEN_W / 2) - cy, (LOM_MAP_H / 2) - sy);
                 }
                 cnt++;
                 if (hasq && ((Sl413 *)(np + (96)))->f521e50())

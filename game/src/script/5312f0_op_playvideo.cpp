@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_w3a4.h"
 void __cdecl op_playvideo(GameScript *vm)
 {
@@ -35,6 +36,8 @@ void __cdecl op_playvideo(GameScript *vm)
             vm->throw_error(0xe);
             return;
         }
+        g_5869dc += LOM_UI_X;
+        g_5869e0 += LOM_UI_Y;
         g_5869e4 = 1;
         *(volatile int *)&xx;
         *(volatile int *)&xx;

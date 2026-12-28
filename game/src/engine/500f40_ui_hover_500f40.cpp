@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/window_input.h"
 #include "../../include/lom/types/c_g4cuicall.h"
 struct __attribute__((aligned(8))) D5En {
@@ -29,7 +30,7 @@ void D5Hv::ui_hover_500f40(int unused, int x, int y)
         return;
     int cell = -1;
     int ent;
-    if (y >= 0x180) {
+    if (y >= LOM_MAP_H) {
         ((G4CUiCall *)((char *)this + (153792)))->f472740(0x2b);
         g_57340c = y;
         g_573408 = x;

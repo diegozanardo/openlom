@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/script/ops_w4c3.h"
 void __cdecl op_dialogposition(GameScript *vm)
 {
@@ -25,7 +26,7 @@ void __cdecl op_dialogposition(GameScript *vm)
             vm->set_error_message(g_55c39c);
             return;
         }
-        if (((W4c3B490290 *)o)->f490290(b, a) == 0)
+        if (((W4c3B490290 *)o)->f490290(lom_ui_x(b), lom_ui_y(a, ((lom_win *)(o))->f48)) == 0)
             vm->set_error_message(g_55c440);
     }
     return;

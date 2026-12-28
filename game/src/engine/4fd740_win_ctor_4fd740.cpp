@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/files/file_windows.h"
 extern "C" void __stdcall e3_free(void *, const char *, int, int) __asm__("_lom_storm_SMemFree");
 extern int g_583648, g_583650;
@@ -222,8 +223,8 @@ E3Wd::E3Wd()
     m22edc = 0;
     m4d5cc = 0;
     m4d5d0 = 0;
-    m22fe0.c = 0x280;
-    m22fe0.d = 0x1e0;
+    m22fe0.c = LOM_SCREEN_W;
+    m22fe0.d = LOM_SCREEN_H;
     m22ec4 = 0x3e8;
     m22ed4 = -1;
     m22ed8 = -1;

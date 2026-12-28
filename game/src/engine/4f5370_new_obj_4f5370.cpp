@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/engine.h"
 extern char g_573258[];
 struct __attribute__((aligned(8))) D1Nw {
@@ -10,8 +11,8 @@ struct __attribute__((aligned(8))) D1Nw {
         f4f5440();
         f0 = 0;
         f4 = 0;
-        f8 = 0x27f;
-        fc = 0x1dc;
+        f8 = (LOM_SCREEN_W - 1);
+        fc = (LOM_SCREEN_H - 4);
     }
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(n, g_573258, 0x3ef, 0); }
     static void operator delete(void *p) { if (p) eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }

@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/g6cell.h"
 #ifdef __LP64__
@@ -72,7 +73,7 @@ int E3Ln::place_4f4d20(E3Rec *r_, E3SfA sfa, int x, int y, unsigned fl, int pct,
         return 0;
     if (fl & 0x80) {
         bd[0] = 0;
-        bd[2] = 0x27f;
+        bd[2] = (LOM_SCREEN_W - 1);
         bd[1] = 0;
         bd[3] = 0x1dc;
     } else {

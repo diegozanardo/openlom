@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/engine.h"
 struct G11Rc {
     int a, b, c, d;
@@ -25,6 +26,6 @@ void G11Vw::view_51ab90()
     vx = w;
     vy = h;
     g_5ae974.notify_all();
-    G11Rc r = {0, 0, 0x27f, 0x1df};
+    G11Rc r = {0, 0, (LOM_SCREEN_W - 1), (LOM_SCREEN_H - 1)};
     g_5a7aa4.f476010(r);
 }

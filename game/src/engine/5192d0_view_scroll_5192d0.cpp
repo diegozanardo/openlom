@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/views.h"
 int E4Vw::f5192d0(char k)
 {
@@ -6,7 +7,7 @@ int E4Vw::f5192d0(char k)
     int dx, dy;
     int y = p[(110)];
     int x = p[(109)];
-    E4Rc r = {x, y, x + 0x280, y + 0x180};
+    E4Rc r = {x, y, x + LOM_SCREEN_W, y + LOM_MAP_H};
     f5192b0(r);
     p[(132)]++;
     if (p[(132)] >= p[(124)] / p[(120)])

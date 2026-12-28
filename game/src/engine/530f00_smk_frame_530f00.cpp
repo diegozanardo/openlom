@@ -1,4 +1,6 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
+#include "../../../platform/include/lom_ui_scale.h"
 #include "../../include/lom/game/video/events_video.h"
 #ifdef __LP64__
 #define SurfArg void *
@@ -47,8 +49,10 @@ void D2Sh::smk_frame()
     if (f224 != 0) {
         f5319b0(1, f21c, f220);
     } else {
+        lom_ui_rect film = {LOM_UI_X, LOM_UI_Y, LOM_UI_X + 639, LOM_UI_Y + 479};
+        lom_ui_video(&film);
         f5319b0(4, f21c, f220);
-        g_585170->m7(0, 0, g_585174, r, 0);
+        g_585170->m7(LOM_UI_X, LOM_UI_Y, g_585174, r, 0);
     }
     h54d358(h);
     if (*(int *)((LOM_UNSHIFTED("src/eng/530f00_smk_frame_530f00.cpp:53: +: object of unknown layout"), h + 0x68)) != 0)

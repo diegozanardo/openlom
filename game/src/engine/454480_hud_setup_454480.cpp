@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/interface/hud_time.h"
 extern int g_58364c;
 struct D3Any454480 {
@@ -61,7 +62,7 @@ int D3Hud454480::hud_setup_454480()
     ((D3Any454480 *)(self + (31424)))->f40e220();
     ((D3Any454480 *)(self + (31448)))->f40f430();
     ((D3Any454480 *)(self + (29616)))->f4a4f20(0x18, 0x18, 1);
-    ((D3Any454480 *)(R584 + ( 12000 )))->f51ab30(0xc, 0xc, 0x15c, 0xe4);
+    ((D3Any454480 *)(R584 + ( 12000 )))->f51ab30(0xc, 0xc, 0x15c + LOM_UI_X, 0xe4 + LOM_UI_Y);
     ((D3Any454480 *)(R584 + ( 12000 )))->f469d80(223.5f);
     ((D3Any454480 *)(R584 + ( 12000 )))->f469e80(22.5f);
     ((D3Any454480 *)(self + (29616)))->f4a9ca0(1);
@@ -72,9 +73,9 @@ int D3Hud454480::hud_setup_454480()
     D3Any454480 *t = ((D3Any454480 *)R584)->f4755e0();
     *(int *)(R584 + ( 12436 )) = 0;
     *(int *)(R584 + ( 12440 )) = 0;
-    *(int *)(self + (2480)) = 0;
-    *(int *)(self + (2484)) = 0;
-    t->f495db0(&o, 0, 0);
+    *(int *)(self + (2480)) = LOM_UI_X;
+    *(int *)(self + (2484)) = LOM_UI_Y;
+    t->f495db0(&o, LOM_UI_X, LOM_UI_Y);
     ((D3Any454480 *)R584)->f4756c0(t);
     ((D3Any454480 *)R584)->f505970(8, 0x42);
     ((D3Any454480 *)R584)->f5059a0(8, 0.12999999523162842f);

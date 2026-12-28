@@ -1,5 +1,6 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
  
  
  
@@ -195,7 +196,7 @@ void B10bDep::army_tu_413b30()
                 if (si == 0 && owner == g_5a7d90[g_5a7d8c].f0) {
                     int dy = (int)(sin(ang) * g_54d418);
                     int dx = (int)(cos(ang) * g_54d420);
-                    g_5876d0.f51ab30(ox, oy, 0x140 - dx, 0xc0 - dy);
+                    g_5876d0.f51ab30(ox, oy, (LOM_SCREEN_W / 2) - dx, (LOM_MAP_H / 2) - dy);
                 }
                 created++;
                 if (marks && ((B10bSQ *)&e->slots[0])->f521e50())

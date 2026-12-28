@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/graphics/sprite_import.h"
 #include "../../include/lom/game/interface/tips_rect.h"
 extern int g_5d20bc;
@@ -46,9 +47,9 @@ void E1Ui::f476980(E1RL *l)
     if ((f4d5ac & 0x20) != 0) {
         E1Rect r;
         r.t = 0;
-        r.b = 0x1df;
+        r.b = (LOM_SCREEN_H - 1);
         r.l = 0;
-        r.r = 0x27f;
+        r.r = (LOM_SCREEN_W - 1);
         ((E1Ui *)&g_584ae8)->f4779b0(r, 0xaaaa);
     }
 }

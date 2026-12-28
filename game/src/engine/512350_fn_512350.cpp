@@ -1,4 +1,5 @@
 #include "../../include/lom/unit.h"
+#include "../../include/lom/screen.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_g4cgfx.h"
 #include "../../include/lom/types/c_g4cclip.h"
@@ -46,8 +47,8 @@ void Sc512::fn_512350(int x, int y)
     Rect4 q;
     q.a = -EF(int, 512);
     q.b = -EF(int, 516);
-    q.c = EF(int, 496) * 2 - EF(int, 512) + 0x27f;
-    q.d = EF(int, 500) * 2 - EF(int, 516) + 0x17f;
+    q.c = EF(int, 496) * 2 - EF(int, 512) + (LOM_SCREEN_W - 1);
+    q.d = EF(int, 500) * 2 - EF(int, 516) + (LOM_MAP_H - 1);
     int k = VIEW_FN(x, y, q);
     if (k < 0) return;
     LockH h = ((Sn512 &)g_584ae8).f4755e0();
@@ -98,7 +99,7 @@ void Sc512::fn_512350(int x, int y)
     r.c = (V[i2].a[0] >> 16) - EF(int, 436);
     r.b = (V[i1].a[1] >> 16) - EF(int, 440);
     r.d = (V[i3].a[1] >> 16) - EF(int, 440);
-    if (r.d >= 0x180) r.d = 0x17f;
+    if (r.d >= LOM_MAP_H) r.d = (LOM_MAP_H - 1);
     ((Sn512 &)g_584ae8).f500650(r);
     g_5a7a14.f476010(r);
     ((Sn512 &)g_584ae8).f4756c0(h);
