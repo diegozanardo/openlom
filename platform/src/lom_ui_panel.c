@@ -73,13 +73,14 @@ bool lom_panel_is(lom_ui_rect *r)
 bool lom_panel_solid(int x, int y) { return x >= 0 && x < LOM_PANEL_W && y >= 0 && y < PH && opacity[y][x]; }
 
 /* Column of the panel, or of its picture in a gap: away from the cut and back again, so that both ends meet the panel. */
-static int column(int x, bool *gap)
+static int column(int x, bool low, bool *gap)
 {
+    int cut = low ? LOM_PANEL_CUT1_LOW : LOM_PANEL_CUT1;
     *gap = true;
-    if (x < LOM_PANEL_CUT1) return *gap = false, x;
-    if (x < LOM_PANEL_CUT1 + GAP) return x -= LOM_PANEL_CUT1, LOM_PANEL_CUT1 + SDL_min(x, GAP - 1 - x);
+    if (x < cut) return *gap = false, x;
+    if (x < cut + GAP) return x -= cut, cut + SDL_min(x, GAP - 1 - x);
     if (x < LOM_PANEL_CUT2 + GAP) return *gap = false, x - GAP;
-    if (x < LOM_PANEL_CUT2 + GAP * 2) return x -= LOM_PANEL_CUT2 + GAP, LOM_PANEL_CUT2 + SDL_min(x, GAP - 1 - x);
+    if (x < LOM_PANEL_CUT2 + GAP * 2) return x -= LOM_PANEL_CUT2 + GAP, LOM_PANEL_CUT2 - 1 - SDL_min(x, GAP - 1 - x);
     return *gap = false, x - GAP * 2;
 }
 
@@ -93,7 +94,7 @@ static bool covered(const lom_ui_rect *over, int n, int x, int y)
 void lom_panel_compose(const lom_ui_rect *panel, const lom_ui_rect *over, int n, const uint16_t (*shown)[LOM_SCREEN_W],
                        const uint16_t (*colour)[LOM_SCREEN_W], const uint8_t (*mask)[LOM_SCREEN_W], lom_ui_frame *out)
 {
-    static const int clean[][2] = {{134, 160}, {230, 254}, {390, 428}}; /* columns where both panels never have a control */
+    static const int clean[2][2][2] = {{{134, 150}, {390, 428}}, {{117, 128}, {512, 522}}}; /* columns where both panels never have a control */
     static uint16_t strip[PH + 4][LOM_SCREEN_W], twice[(PH + 4) * 2][LOM_SCREEN_W * 2];
     static uint32_t letters[PH * 2][LOM_PANEL_W * 2];
     static bool known[PH][PW]; /* seen since this panel came up: a dialog can cover it */
@@ -106,8 +107,8 @@ void lom_panel_compose(const lom_ui_rect *panel, const lom_ui_rect *over, int n,
     if (fresh) SDL_memset(known, 0, sizeof known), SDL_memset(letters, 0, sizeof letters);
     height = h;
     for (int y = 0; y < h; y++)
-        for (int c = 0; c < 3; c++)
-            for (int x = clean[c][0]; x < clean[c][1]; x++) {
+        for (int c = 0, low = y >= h - LOM_PANEL_LOW; c < 2; c++)
+            for (int x = clean[low][c][0]; x < clean[low][c][1]; x++) {
                 int i = a->px[y + top][x], sx = panel->l + x, sy = panel->t + y;
                 if (i == none || mask[sy][sx] != 255 || covered(over, n, sx, sy)) continue;
                 uint16_t p = colour[sy][sx];
@@ -127,7 +128,7 @@ void lom_panel_compose(const lom_ui_rect *panel, const lom_ui_rect *over, int n,
     for (int y = 0; y < PH; y++)
         for (int i = 0; i < LOM_PANEL_W; i++) {
             bool gap;
-            int x = column(i, &gap), sx = panel->l + x, sy = panel->t + y;
+            int x = column(i, y >= h - LOM_PANEL_LOW, &gap), sx = panel->l + x, sy = panel->t + y;
             uint16_t p = 0;
             uint8_t o = 0;
             bool text = false;

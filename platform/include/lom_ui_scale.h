@@ -19,14 +19,16 @@ void lom_ui_control_begin(void *pixels, int pitch, lom_ui_rect r);
 void lom_ui_control_end(void);
 enum { LOM_UI_MAX = 32 };
 enum { LOM_PANEL_H = 175, LOM_PANEL_W = LOM_SCREEN_W / (LOM_SCREEN_H >= 1080 ? LOM_SCREEN_H / 540 : 1) }; /* wide panel, game pixels */
-enum { LOM_PANEL_CUT1 = 147, LOM_PANEL_CUT2 = 410 }; /* columns where the 640 pixel panel is cut in three */
+/* Columns where the 640 pixel panel is cut in three. No control crosses them: the name ends at 131, but below it, in the
+   last LOM_PANEL_LOW rows, the first army starts at 129. Upper left, middle and right parts, then the lower ones. */
+enum { LOM_PANEL_CUT1 = 133, LOM_PANEL_CUT1_LOW = 122, LOM_PANEL_CUT2 = 513, LOM_PANEL_LOW = 61, LOM_PANEL_PARTS = 6 };
 typedef struct {
     int n, full; /* full: lowest dialog of a whole 640x480 screen, or -1 */
     lom_ui_rect src[LOM_UI_MAX];
     float dst[LOM_UI_MAX][4];          /* l, t, w, h */
     int y0[LOM_UI_MAX], y1[LOM_UI_MAX]; /* rows of src that changed, y0 > y1 when none did */
     lom_ui_rect centre; /* where the game puts it */
-    int panel; /* first of the three parts of the panel, or -1. They are shown as one picture instead. */
+    int panel; /* first of the LOM_PANEL_PARTS parts of the panel, or -1. They are shown as one picture instead. */
     int panel_y0, panel_y1; /* rows that changed */
     float panel_dst[4];
     uint32_t panel_px[LOM_PANEL_H * 2][LOM_PANEL_W * 2]; /* ARGB */

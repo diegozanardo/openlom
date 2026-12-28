@@ -30,8 +30,9 @@ static lom_ui_rect clip(lom_ui_rect r)
 }
 
 /* How far a part of the panel, or what belongs to it at column x, is moved to the side of the screen. */
-static float panel_shift(const lom_ui_rect *panel, float x)
+static float panel_shift(const lom_ui_rect *panel, float x, float y)
 {
+    if (y >= (float)panel[3].t) panel += 3;
     return x < (float)panel[1].l ? -LOM_PANEL_GAP * SCALE : x >= (float)panel[2].l ? LOM_PANEL_GAP * SCALE : 0;
 }
 
@@ -53,7 +54,7 @@ static void anchor(const lom_ui_rect *src, float (*at)[3], int i, int stone)
     if (panel || q->r - q->l >= 200 || SDL_fabsf(cx - W / 2.0f) < 3) {
         at[i][0] = W / 2.0f;
         at[i][1] = panel || q->t >= H - 180 ? (float)H : H / 2.0f;
-        if (panel && stone >= 0 && q->r - q->l < 400) at[i][2] = panel_shift(src + stone, cx);
+        if (panel && stone >= 0 && q->r - q->l < 400) at[i][2] = panel_shift(src + stone, cx, cy);
         return;
     }
     float hw = (cx - (float)q->l) * SCALE, hh = (cy - (float)q->t) * SCALE;
@@ -89,7 +90,7 @@ void lom_ui_set(const lom_ui_rect *r, int n)
     lom_ui_rect src[MAX_UI];
     float dst[MAX_UI][4], at[MAX_UI][3];
     int k = 0, panel = -1;
-    lom_ui_rect in[MAX_UI + 2];
+    lom_ui_rect in[MAX_UI + LOM_PANEL_PARTS - 1];
     int m = 0;
     for (int i = 0; i < n && m < MAX_UI; i++) {
         lom_ui_rect q = clip(r[i]);
@@ -98,19 +99,22 @@ void lom_ui_set(const lom_ui_rect *r, int n)
             continue;
         }
         panel = m;
-        in[m++] = (lom_ui_rect){q.l, q.t, q.l + LOM_PANEL_CUT1 - 1, q.b};
-        in[m++] = (lom_ui_rect){q.l + LOM_PANEL_CUT1, q.t, q.l + LOM_PANEL_CUT2 - 1, q.b};
-        in[m++] = (lom_ui_rect){q.l + LOM_PANEL_CUT2, q.t, q.r, q.b};
+        for (int low = 0; low < 2; low++) {
+            int cut = q.l + (low ? LOM_PANEL_CUT1_LOW : LOM_PANEL_CUT1), t = low ? q.b - LOM_PANEL_LOW + 1 : q.t, b = low ? q.b : q.b - LOM_PANEL_LOW;
+            in[m++] = (lom_ui_rect){q.l, t, cut - 1, b};
+            in[m++] = (lom_ui_rect){cut, t, q.l + LOM_PANEL_CUT2 - 1, b};
+            in[m++] = (lom_ui_rect){q.l + LOM_PANEL_CUT2, t, q.r, b};
+        }
     }
     for (int i = 0; i < m && k < MAX_UI; i++) {
         lom_ui_rect q = in[i];
         if (i == panel) panel = k;
         if (q.l > q.r || q.t > q.b) continue;
         src[k] = q;
-        if (panel >= 0 && k >= panel && k < panel + 3) {
+        if (panel >= 0 && k >= panel && k < panel + LOM_PANEL_PARTS) {
             at[k][0] = W / 2.0f;
             at[k][1] = H;
-            at[k][2] = (float)(k - panel - 1) * LOM_PANEL_GAP * SCALE;
+            at[k][2] = (float)((k - panel) % 3 - 1) * LOM_PANEL_GAP * SCALE;
         } else anchor(src, at, k, k > panel ? panel : -1);
         dst[k][0] = at[k][0] + ((float)q.l - at[k][0]) * SCALE + at[k][2];
         dst[k][1] = at[k][1] + ((float)q.t - at[k][1]) * SCALE;
@@ -120,7 +124,7 @@ void lom_ui_set(const lom_ui_rect *r, int n)
     }
     SDL_LockSpinlock(&U.lock);
     U.n = k;
-    U.panel = panel >= 0 && panel + 2 < k ? panel : -1;
+    U.panel = panel >= 0 && panel + LOM_PANEL_PARTS <= k ? panel : -1;
     SDL_memcpy(U.src, src, sizeof src[0] * (size_t)k);
     SDL_memcpy(U.dst, dst, sizeof dst[0] * (size_t)k);
     SDL_UnlockSpinlock(&U.lock);
@@ -283,7 +287,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
                 uint8_t o = mask[y][x];
                 uint16_t p = o == 255 && frame[at] != map[y][x] ? frame[at] : o ? colour[y][x] : 0;
                 /* Above the stone of the panel there can be the label of a control. The map is never shown from here. */
-                if (!o && out->panel >= 0 && i >= out->panel && i < out->panel + 3 && frame[at] != map[y][x]) o = 255, p = frame[at];
+                if (!o && out->panel >= 0 && i >= out->panel && i < out->panel + LOM_PANEL_PARTS && frame[at] != map[y][x]) o = 255, p = frame[at];
                 changed |= p != keyed[y][x] || shown[y][x] != o;
                 keyed[y][x] = p;
                 shown[y][x] = o;
@@ -299,7 +303,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
     for (int i = 0; i < n; i++) lo = SDL_min(lo, out->y0[i] - 2), hi = SDL_max(hi, out->y1[i] + 2);
     for (int i = 0; i < n; i++) {
         int y0 = out->y0[i] = SDL_max(lo, src[i].t), y1 = out->y1[i] = SDL_min(hi, src[i].b);
-        if (out->panel >= 0 && i >= out->panel && i < out->panel + 3) out->y0[i] = H, out->y1[i] = y1 = -1;
+        if (out->panel >= 0 && i >= out->panel && i < out->panel + LOM_PANEL_PARTS) out->y0[i] = H, out->y1[i] = y1 = -1;
         if (y0 > y1) continue;
         lom_xbr2x(keyed[0], big[0], src[i].l, y0, src[i].r + 1, y1 + 1);
         for (int y = y0 * 2; y < (y1 + 1) * 2; y++)
@@ -311,8 +315,8 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
     }
     if (out->panel >= 0) {
         int p = out->panel;
-        lom_ui_rect whole = {src[p].l, src[p].t, src[p + 2].r, src[p].b};
-        lom_panel_compose(&whole, src + p + 3, n - p - 3, (const uint16_t(*)[W])keyed, (const uint16_t(*)[W])colour, (const uint8_t(*)[W])shown, out);
+        lom_ui_rect whole = {src[p].l, src[p].t, src[p + 2].r, src[p + 3].b};
+        lom_panel_compose(&whole, src + p + LOM_PANEL_PARTS, n - p - LOM_PANEL_PARTS, (const uint16_t(*)[W])keyed, (const uint16_t(*)[W])colour, (const uint8_t(*)[W])shown, out);
         float d[4] = {out->dst[p][0], out->dst[p][1], LOM_PANEL_W * SCALE, LOM_PANEL_H * SCALE};
         SDL_memcpy(out->panel_dst, d, sizeof d);
     }
@@ -339,7 +343,7 @@ static void unmap(int *x, int *y)
         int gx = src[i].l + (int)((px - d[0]) / scale), gy = src[i].t + (int)((py - d[1]) / scale);
         if (!mask[gy][gx]) continue;
         bool under = false; /* in the game a dialog covers this part of the panel */
-        for (int j = panel + 3; j < n && panel >= 0 && i >= panel && i < panel + 3; j++)
+        for (int j = panel + LOM_PANEL_PARTS; j < n && panel >= 0 && i >= panel && i < panel + LOM_PANEL_PARTS; j++)
             under |= gx >= src[j].l && gx <= src[j].r && gy >= src[j].t && gy <= src[j].b;
         if (under) continue;
         *x = gx;
@@ -347,7 +351,7 @@ static void unmap(int *x, int *y)
         return;
     }
     if (panel >= 0 && U.full < 0 && lom_panel_solid((int)((px - dst[panel][0]) / SCALE), (int)((py - dst[panel][1]) / SCALE))) {
-        *x = src[panel + 1].l; /* bare stone */
+        *x = src[panel + 4].l; /* bare stone */
         *y = H - 2;
         return;
     }

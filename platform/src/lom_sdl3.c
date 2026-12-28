@@ -293,7 +293,7 @@ static void draw(void)
             SDL_FRect strip = {G.f.panel_dst[0], G.f.panel_dst[1], G.f.panel_dst[2], G.f.panel_dst[3]};
             SDL_RenderTexture(G.ren, G.panel, NULL, &strip);
         }
-        if (G.f.panel < 0 || i < G.f.panel || i > G.f.panel + 2) SDL_RenderTexture(G.ren, G.ui, &s, &d);
+        if (G.f.panel < 0 || i < G.f.panel || i >= G.f.panel + LOM_PANEL_PARTS) SDL_RenderTexture(G.ren, G.ui, &s, &d);
     }
     const lom_gfx_observer *obs = lom_gfx_obs();
     if (obs->on_draw) obs->on_draw(obs->user, G.ren);
