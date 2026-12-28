@@ -86,6 +86,7 @@ L2:
         ((E1Bx *)(w + (86)))->f471340(*r);
     }
     if (lom_cld(8, &(w[0])) == 0 || bVar3) {
+        if (w[(124)] != 0) ((E1Cl *)(w + (4)))->f476010(*((E1Bx *)(w + (108)))->f471540(&b1)); /* what was dropped is still on the screen */
         w[(124)] = 0;
     } else {
         int l = w[(130)] + w[(84)];
