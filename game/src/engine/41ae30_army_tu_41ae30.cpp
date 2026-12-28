@@ -12,7 +12,7 @@ float ArmyH::army_tu_41ae30()
     int i;
     float min;
     *(int *)&min = 0x4479f99a;
-    for (i = 0; i < f4c; i++)
+    for (i = 0; i < unit_count; i++)
         if (((Q *)&slots[i])->a())
             if (!(min < ((Q *)&slots[i])->b()))
                 min = ((Q *)&slots[i])->b();

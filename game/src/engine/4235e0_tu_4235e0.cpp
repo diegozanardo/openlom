@@ -7,7 +7,7 @@ int G1CArmyC::f4235e0(int idx)
 {
     int count = 0;
     char *pl = (owner < 0 || owner >= 16) ? 0 : (char *)&g_state.players[owner];
-    if (pl != 0 && idx >= 0 && idx < PF(this, int, 152)) {
+    if (pl != 0 && idx >= 0 && idx < this->unit_count) {
         int k = 0;
         if (0 < g_5aee6c.cnt) {
             do {

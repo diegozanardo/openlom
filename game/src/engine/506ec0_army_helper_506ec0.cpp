@@ -22,7 +22,7 @@ void Self::army_helper_506ec0()
             (p->f5cc & (1 << owner)) && c2(p, 0)) {
             p->f5cc &= ~(1 << owner);
             if (army_player_420580())
-                PF(p, char, 2404) = 1;
+                p->f5d0 = 1;
             if (((Ent *)p)->c1()) {
                 Entity *q = g_5aa12c.find(p->f5b4, 0);
                 if (q)

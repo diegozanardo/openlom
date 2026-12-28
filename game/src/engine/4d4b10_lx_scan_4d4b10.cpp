@@ -115,12 +115,22 @@ int __stdcall f53385e(void *p, const char *file, int line, int z);
 #define FN ((char *)&F[FS(0x118)])
 #define BUF2 ((char *)&F[FS(0x21c)])
 #define LK (*(Node ***)&F[FS(0x20)])
+#ifdef __LP64__
+extern "C" void lom_names_full(int capacity);
+#define NAME_ROOM() \
+    do { \
+        if (nn >= cap) lom_names_full(cap); \
+    } while (0)
+#else
+#define NAME_ROOM()
+#endif
 #define LOOKUP(nmp, idx) \
     do { \
         LK = &head; \
         Node *nd = head; \
         for (;;) { \
             if (nd == 0) { \
+                NAME_ROOM(); \
                 Node *nw = (Node *)f533864((int)sizeof(Node), g_555130, 0x3ef, 0); \
                 if (nw == 0) { \
                     idx = cap; \

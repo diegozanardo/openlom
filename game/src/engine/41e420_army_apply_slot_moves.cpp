@@ -40,7 +40,7 @@ struct ArmyH : ArmyUnit {
 };
 int ArmyH::army_apply_slot_moves(int idx)
 {
-    if (idx < 0 || idx >= f4c)
+    if (idx < 0 || idx >= unit_count)
         return 0;
     char *sl = (char *)this + ((lom_ix(idx * 0x4c) - 0) / 76 * 120 + 0);
     if ((PF(sl, unsigned char, 448) & 1) == 0) {

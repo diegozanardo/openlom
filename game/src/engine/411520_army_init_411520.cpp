@@ -7,7 +7,7 @@ void ArmyI::army_init_411520()
 {
     lom_cst(8, &(class_id),  (0));
     lom_cst(8, &(owner),  (-1));
-    lom_cst(8, &(f4c),  (0));
+    lom_cst(8, &(unit_count),  (0));
     lom_cst(8, &(cur),  (0));
     EF(int, 2200) = 2;
     lom_cst(8, &(f24),  (2));

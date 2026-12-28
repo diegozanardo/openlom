@@ -7,7 +7,7 @@ void __cdecl op_armyexpense(GameScript *vm)
     int r[5];
     int a = 0, b = 0, c = 0;
     if (fetch_unit(g, &un) && !((W4b3Unit *)un)->f4c1cf0()) {
-        for (int i = 0; i < ((W4b3Unit *)un)->f4c; i++) {
+        for (int i = 0; i < ((W4b3Unit *)un)->unit_count; i++) {
             if (!((W4b3Unit *)un)->slots[i].f525f10()
                 && ((W4b3Unit *)un)->slots[i].f522350(((W4b3Unit *)un)->f28, i, r)) {
                 a += r[3] >> 8;

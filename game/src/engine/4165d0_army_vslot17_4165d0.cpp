@@ -39,22 +39,22 @@ void ArmyC::vslot17(Dc *dc)
 {
     if (PF(this, int, 2336) != 0)
         PF(this, char, 104) |= 2;
-    if ((PF(this, char, 104) & 2) != 0 || PF(this, int, 40) != PF(this, int, 24) ||
-        PF(this, int, 48) != PF(this, int, 32)) {
+    if ((PF(this, char, 104) & 2) != 0 || PF(this, int, 40) != this->pos_x ||
+        this->f18 != this->pos_y) {
         ((ArmyUnit *)this)->vslot17_call(dc);
         if (PF(this, Sub2 *, 2320) != 0) {
             Rect4 tmp;
-            int yy = PF(this, int, 32);
+            int yy = this->pos_y;
             int zz = PF(this, int, 2328);
-            Rect4 *r = PF(this, Sub2 *, 2320)->sw_rect(&tmp, PF(this, int, 24), zz + yy);
+            Rect4 *r = PF(this, Sub2 *, 2320)->sw_rect(&tmp, this->pos_x, zz + yy);
             dc->f476010(*r);
         }
         int x = 0;
         int y = 0;
         if (PF(this, int, 2256) != 0 && PF(this, Sub3 *, 88) != 0)
             PF(this, Sub3 *, 88)->f49cb20(&x, &y, PF(this, int, 2256), -1);
-        ((Sub1 *)((char *)this + ( 2248 )))->f42d850(dc, x + PF(this, int, 24), y + PF(this, int, 32));
-        ((Sub1 *)((char *)this + ( 2224 )))->f4b0460(dc, PF(this, int, 24), PF(this, int, 32));
+        ((Sub1 *)((char *)this + ( 2248 )))->f42d850(dc, x + this->pos_x, y + this->pos_y);
+        ((Sub1 *)((char *)this + ( 2224 )))->f4b0460(dc, this->pos_x, this->pos_y);
     }
 }
 

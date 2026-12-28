@@ -26,7 +26,7 @@ struct ArmyC : ArmyA {
 };
 int ArmyC::vslot19()
 {
-    for (int i = 0; i < f4c; i++)
+    for (int i = 0; i < unit_count; i++)
         ((Q *)&slots[i])->a(id, i);
     return 1;
 }

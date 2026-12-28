@@ -2,6 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
 #include "../../include/lom/direct.h"
+#include "../../include/lom/types/army_order.h"
 struct Q {
     int friendly(int) __asm__("__ZN5G11Ia26army_flag_clear_for_5071c0Ei");
     int dead() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
@@ -21,7 +22,7 @@ struct ArmyH : ArmyA {
 void ArmyH::army_melee_403640(Entity *a)
 {
     Q *qt = (Q *)this;
-    Entity *t = g_state.find(PF(this, int, 8), 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->target, 0);
     if (t != 0) {
         if (((Q *)t)->dead() || t->owner == a->owner || !((Q *)t)->friendly(a->owner)) {
             qt->init(a);

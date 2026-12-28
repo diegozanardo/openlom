@@ -101,7 +101,7 @@ void Cls7::vslot11()
     if (fc0 != 0)
         fc0->f49dcc0(u->facing());
     int k = f48;
-    if (k > -1 && k < u->f4c) {
+    if (k > -1 && k < u->unit_count) {
         ((G12Sl *)(USLOT(u, k)))->army_helper_5284c0(&b, &a, &d, &c);
         s94->f42d750(b, a, -1);
         if (PF(this, Obj47 *, 88) != 0)

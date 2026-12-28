@@ -47,11 +47,11 @@ int Cls7::vslot5(int x, int y, int z)
     int k = u->f420490();
     if (k == 0)
         return 0;
-    if ((PF(this, unsigned, 96) & 0x40) != 0)
+    if ((this->flags & 0x40) != 0)
         k = 3;
     lom_cst(8, &(f14),  (x));
     lom_cst(8, &(f18),  (y));
-    if ((PF(this, unsigned, 96) & 0x80) != 0) {
+    if ((this->flags & 0x80) != 0) {
         if (PF(this, Spr *, 312) != 0) {
             PF(this, Spr *, 312)->ph(x, PF(this, int, 320) + y, -1, 0, 2);
             return 1;

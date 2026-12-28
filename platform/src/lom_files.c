@@ -1,5 +1,6 @@
 #include "lom_platform.h"
 #include "lom_internal.h"
+#include "lom_system.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <string.h>
@@ -8,11 +9,17 @@
 #include <windows.h>
 #define LOM_NATIVE_SEP '\\'
 #else
+#include <errno.h>
+#include <limits.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <unistd.h>
 #define LOM_NATIVE_SEP '/'
 #endif
 
 #define PATH_MAX_LOM 1024
+#define UNDER_MAX 65
 
 static bool g_force_fold;
 
@@ -185,10 +192,6 @@ int lom_ansi_to_utf8(const char *ansi, char *out, size_t n)
 
 int lom_name_invalid(const char *path)
 {
-#ifdef SDL_PLATFORM_WINDOWS
-    (void)path;
-    return 0;
-#else
     if (!path) return 0;
     if (((path[0] >= 'A' && path[0] <= 'Z') || (path[0] >= 'a' && path[0] <= 'z')) && path[1] == ':') path += 2;
     size_t end = SDL_strlen(path);
@@ -196,7 +199,6 @@ int lom_name_invalid(const char *path)
     while (end && path[end - 1] != '/' && path[end - 1] != '\\')
         if (SDL_strchr("*?\"<>|", path[--end])) return 1;
     return 0;
-#endif
 }
 
 static bool parent_exists(const char *rp)
@@ -221,8 +223,9 @@ static int missing_code(const char *rp)
 static struct {
     bool on;
     char base[PATH_MAX_LOM], user[PATH_MAX_LOM], dead_file[PATH_MAX_LOM], cwd[PATH_MAX_LOM];
+    char *mod[UNDER_MAX];
     char **dead;
-    int n, cap;
+    int mods, n, cap;
     SDL_Mutex *lock;
 } L;
 
@@ -281,6 +284,196 @@ static int squash(const char *in, char *out, size_t n)
     return 1;
 }
 
+static const char *under_root(int i) { return i < L.mods ? L.mod[i] : L.base; }
+
+static bool under_stat(const char *rel, char *out, size_t n, SDL_PathInfo *pi)
+{
+    for (int i = 0; i <= L.mods; i++) {
+        resolve_in(under_root(i), rel, out, n);
+        if (stat_raw(out, pi)) return true;
+    }
+    return false;
+}
+
+static bool under_dir(const char *rel)
+{
+    char at[PATH_MAX_LOM];
+    SDL_PathInfo pi;
+    for (int i = 0; i <= L.mods; i++) {
+        resolve_in(under_root(i), rel, at, sizeof at);
+        if (stat_raw(at, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY) return true;
+    }
+    return false;
+}
+
+/* Once a root is added, only paths that really lie under a root are served: links are followed first. */
+static struct {
+    char *root[UNDER_MAX + 8];
+    bool write[UNDER_MAX + 8];
+    int n;
+} C;
+
+#ifdef SDL_PLATFORM_WINDOWS
+static HANDLE open_path(const char *path)
+{
+    wchar_t *w = (wchar_t *)SDL_iconv_string("UTF-16LE", "UTF-8", path, SDL_strlen(path) + 1);
+    HANDLE h = !w ? INVALID_HANDLE_VALUE : CreateFileW(w, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                                       NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    SDL_free(w);
+    return h;
+}
+
+static bool identity(const char *path, BY_HANDLE_FILE_INFORMATION *info)
+{
+    HANDLE h = open_path(path);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    bool ok = GetFileInformationByHandle(h, info);
+    CloseHandle(h);
+    return ok;
+}
+
+static bool real_path(const char *path, char *out, size_t n, bool *missing)
+{
+    wchar_t wide[PATH_MAX_LOM];
+    HANDLE h = open_path(path);
+    *missing = false;
+    if (h == INVALID_HANDLE_VALUE) {
+        wchar_t *w = (wchar_t *)SDL_iconv_string("UTF-16LE", "UTF-8", path, SDL_strlen(path) + 1);
+        *missing = w && GetFileAttributesW(w) == INVALID_FILE_ATTRIBUTES;
+        SDL_free(w);
+        return false;
+    }
+    DWORD got = GetFinalPathNameByHandleW(h, wide, PATH_MAX_LOM, FILE_NAME_NORMALIZED);
+    CloseHandle(h);
+    if (!got || got >= PATH_MAX_LOM) return false;
+    char *u = SDL_iconv_string("UTF-8", "UTF-16LE", (const char *)wide, (got + 1) * sizeof *wide);
+    bool ok = u && SDL_strlcpy(out, u, n) < n;
+    SDL_free(u);
+    return ok;
+}
+
+int lom_path_is_link(const char *path)
+{
+    wchar_t *w = (wchar_t *)SDL_iconv_string("UTF-16LE", "UTF-8", path, SDL_strlen(path) + 1);
+    DWORD a = w ? GetFileAttributesW(w) : 0;
+    bool bad = !w || (a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_REPARSE_POINT));
+    SDL_free(w);
+    return bad;
+}
+
+static bool same_place(const char *a, const char *b)
+{
+    BY_HANDLE_FILE_INFORMATION x, y;
+    return identity(a, &x) && identity(b, &y) && x.dwVolumeSerialNumber == y.dwVolumeSerialNumber &&
+           x.nFileIndexHigh == y.nFileIndexHigh && x.nFileIndexLow == y.nFileIndexLow;
+}
+#else
+static bool real_path(const char *path, char *out, size_t n, bool *missing)
+{
+    char real[PATH_MAX];
+    struct stat st;
+    *missing = false;
+    if (realpath(path, real)) return SDL_strlcpy(out, real, n) < n;
+    *missing = errno == ENOENT && lstat(path, &st) != 0;
+    return false;
+}
+
+int lom_path_is_link(const char *path)
+{
+    struct stat st;
+    return lstat(path, &st) == 0 && S_ISLNK(st.st_mode);
+}
+
+static bool same_place(const char *a, const char *b)
+{
+    struct stat x, y;
+    return !stat(a, &x) && !stat(b, &y) && x.st_dev == y.st_dev && x.st_ino == y.st_ino;
+}
+#endif
+
+static size_t last_sep(const char *s)
+{
+    size_t l = SDL_strlen(s);
+    while (l && !is_sep(s[l - 1])) l--;
+    return l;
+}
+
+/* The real folder of the deepest part that exists, then the names that do not exist yet. */
+static bool true_path(const char *path, char *out, size_t n)
+{
+    char work[PATH_MAX_LOM], tail[PATH_MAX_LOM] = "", more[PATH_MAX_LOM];
+    if (SDL_strlcpy(work, path, sizeof work) >= sizeof work) return false;
+    for (;;) {
+        bool missing;
+        trim_seps(work);
+        if (real_path(work, out, n, &missing)) break;
+        if (!missing) return false;
+        size_t k = last_sep(work);
+        if (!SDL_strcmp(work + k, "..") || !work[k]) return false;
+        if (SDL_snprintf(more, sizeof more, "/%s%s", work + k, tail) >= (int)sizeof more) return false;
+        SDL_strlcpy(tail, more, sizeof tail);
+        if (!k) SDL_strlcpy(work, ".", sizeof work);
+        else work[k > 1 ? k - 1 : k] = 0;
+    }
+    return SDL_strlcat(out, tail, n) < n;
+}
+
+static bool inside(const char *real, const char *root)
+{
+    char at[PATH_MAX_LOM];
+    SDL_strlcpy(at, real, sizeof at);
+    for (;;) {
+        if (same_place(at, root)) return true;
+        size_t k = last_sep(at);
+        if (!k || !at[k]) return false;
+        at[k > 1 ? k - 1 : k] = 0;
+    }
+}
+
+int lom_path_inside(const char *path, const char *root)
+{
+    char at[PATH_MAX_LOM];
+    return true_path(path, at, sizeof at) && inside(at, root);
+}
+
+static bool permitted(const char *path, bool write)
+{
+    if (!C.n) return true;
+    char at[PATH_MAX_LOM];
+    if (true_path(path, at, sizeof at))
+        for (int i = 0; i < C.n; i++)
+            if ((!write || C.write[i]) && inside(at, C.root[i])) return true;
+    SDL_Log("files: refused to %s outside the game, save and mod folders: %s", write ? "write" : "read", path);
+    return false;
+}
+
+void lom_files_confine_reset(void)
+{
+    while (C.n) SDL_free(C.root[--C.n]);
+}
+
+int lom_files_confine_add(const char *root, int writable)
+{
+    if (C.n == (int)SDL_arraysize(C.root)) return LOM_E_FAIL;
+    C.root[C.n] = SDL_strdup(root);
+    if (!C.root[C.n]) return LOM_E_FAIL;
+    C.write[C.n++] = writable != 0;
+    return LOM_OK;
+}
+
+int lom_files_add_layer(const char *dir)
+{
+    if (!L.on || L.mods >= UNDER_MAX - 1) return LOM_E_FAIL;
+    char *s = SDL_strdup(dir);
+    if (!s) return LOM_E_FAIL;
+#ifdef SDL_PLATFORM_WINDOWS
+    for (char *c = s; *c; c++) if (*c == '\\') *c = '/';
+#endif
+    trim_seps(s);
+    L.mod[L.mods++] = s;
+    return LOM_OK;
+}
+
 static int layer_rel(const char *p, char *rel, size_t n)
 {
     char joined[PATH_MAX_LOM];
@@ -288,7 +481,7 @@ static int layer_rel(const char *p, char *rel, size_t n)
     if (absolute) {
         const char *r = below(p, CWD_TAG);
         if (!r) r = below(p, L.user);
-        if (!r) r = below(p, L.base);
+        for (int i = 0; i <= L.mods && !r; i++) r = below(p, under_root(i));
         if (!r) return 0;
         p = r;
     } else if (L.cwd[0]) {
@@ -339,6 +532,7 @@ static bool dead_record(const char *rel)
 int lom_files_set_layers(const char *base, const char *user)
 {
     for (int i = 0; i < L.n; i++) SDL_free(L.dead[i]);
+    while (L.mods) SDL_free(L.mod[--L.mods]);
     L.n = 0;
     L.on = false;
     L.cwd[0] = 0;
@@ -390,8 +584,17 @@ static void layered_read(const char *path, char *out, size_t n)
     SDL_PathInfo pi;
     resolve_in(L.user, rel, out, n);
     if (stat_raw(out, &pi) || is_dead(rel)) return;
-    resolve_in(L.base, rel, base, sizeof base);
-    if (stat_raw(base, &pi) || parent_exists(base)) SDL_strlcpy(out, base, n);
+    if (under_stat(rel, base, sizeof base, &pi)) {
+        SDL_strlcpy(out, base, n);
+        return;
+    }
+    for (int i = 0; i <= L.mods; i++) {
+        resolve_in(under_root(i), rel, base, sizeof base);
+        if (parent_exists(base)) {
+            SDL_strlcpy(out, base, n);
+            return;
+        }
+    }
 }
 
 static int layered_write(const char *path, char *out, size_t n, int intent)
@@ -407,8 +610,7 @@ static int layered_write(const char *path, char *out, size_t n, int intent)
     resolve_in(L.user, rel, out, n);
     if (stat_raw(out, &pi)) return LOM_OK;
     bool dead = is_dead(rel);
-    resolve_in(L.base, rel, base, sizeof base);
-    bool in_base = !dead && stat_raw(base, &bi);
+    bool in_base = !dead && under_stat(rel, base, sizeof base, &bi);
     char par[PATH_MAX_LOM];
     SDL_strlcpy(par, rel, sizeof par);
     char *cut = SDL_strrchr(par, '/');
@@ -417,14 +619,14 @@ static int layered_write(const char *path, char *out, size_t n, int intent)
     char at[PATH_MAX_LOM];
     resolve_in(L.user, par, at, sizeof at);
     bool have = stat_raw(at, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY;
-    if (!have && !(par[0] && is_dead(par))) {
-        char b[PATH_MAX_LOM];
-        resolve_in(L.base, par, b, sizeof b);
-        if (stat_raw(b, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY) have = SDL_CreateDirectory(at);
+    if (!have && !(par[0] && is_dead(par)) && under_dir(par)) {
+        if (!permitted(at, true)) return LOM_E_ACCESS;
+        have = SDL_CreateDirectory(at);
     }
     if (!have) return LOM_OK;
     resolve_in(L.user, rel, out, n);
-    if (intent != W_TRUNC && in_base && bi.type == SDL_PATHTYPE_FILE && !SDL_CopyFile(base, out)) return LOM_E_ACCESS;
+    if (intent != W_TRUNC && in_base && bi.type == SDL_PATHTYPE_FILE &&
+        !(permitted(base, false) && permitted(out, true) && SDL_CopyFile(base, out))) return LOM_E_ACCESS;
     return LOM_OK;
 }
 
@@ -435,16 +637,17 @@ static int layered_remove(const char *path)
     if (in < 0) return LOM_E_ACCESS;
     if (!in) {
         SDL_PathInfo pi;
+        if (!permitted(path, true)) return LOM_E_ACCESS;
         if (!stat_raw(path, &pi)) return LOM_E_NOENT;
         if (pi.type == SDL_PATHTYPE_DIRECTORY) return LOM_E_ACCESS;
         return SDL_RemovePath(path) ? LOM_OK : LOM_E_ACCESS;
     }
     SDL_PathInfo ui, bi;
     resolve_in(L.user, rel, user, sizeof user);
-    resolve_in(L.base, rel, base, sizeof base);
+    if (!permitted(user, true)) return LOM_E_ACCESS;
     bool in_user = stat_raw(user, &ui);
-    bool in_base = !is_dead(rel) && stat_raw(base, &bi);
-    if (!in_user && !in_base) return missing_code(in_base ? base : user);
+    bool in_base = !is_dead(rel) && under_stat(rel, base, sizeof base, &bi);
+    if (!in_user && !in_base) return missing_code(user);
     if ((in_user && ui.type == SDL_PATHTYPE_DIRECTORY) || (!in_user && bi.type == SDL_PATHTYPE_DIRECTORY)) return LOM_E_ACCESS;
     if (in_base && !dead_record(rel)) return LOM_E_ACCESS;
     if (in_user && !SDL_RemovePath(user)) return LOM_E_ACCESS;
@@ -465,17 +668,35 @@ static int translate(const char *in, char *out, size_t n)
     return i ? LOM_OK : LOM_E_ARG;
 }
 
+static const char *(*g_on_openlom)(const char *);
+
+void lom_files_on_openlom(const char *(*fn)(const char *name)) { g_on_openlom = fn; }
+
+/* A name under openlom/ reaches the game's own code, which may answer with a file of its own to read. */
+static const char *tell_openlom(const char *path)
+{
+    const char *name = NULL;
+    for (const char *p = SDL_strstr(path, "openlom"); p; p = SDL_strstr(p + 1, "openlom"))
+        if (p[7] == '/' || p[7] == '\\') name = p + 8;
+    return name ? g_on_openlom(name) : NULL;
+}
+
 static int prepare(const char *in, char *out, size_t n)
 {
     if (!in || !*in || n < 2) return LOM_E_ARG;
+    const char *own = g_on_openlom ? tell_openlom(in) : NULL;
+    if (own) return SDL_strlcpy(out, own, n) < n ? LOM_OK : LOM_E_ARG;
 #ifdef SDL_PLATFORM_WINDOWS
     if (!L.on) return lom_ansi_to_utf8(in, out, n) ? LOM_OK : LOM_E_ARG;
 #endif
     char tmp[PATH_MAX_LOM];
     int e = translate(in, tmp, sizeof tmp);
     if (e) return e;
-    if (L.on) layered_read(tmp, out, n);
-    else fold_plain(tmp, out, n);
+    if (!L.on) fold_plain(tmp, out, n);
+    else {
+        layered_read(tmp, out, n);
+        if (!permitted(out, false)) return LOM_E_ACCESS;
+    }
     return LOM_OK;
 }
 
@@ -492,11 +713,12 @@ int lom_path_chdir(const char *path)
     SDL_PathInfo pi;
     resolve_in(L.user, rel, at, sizeof at);
     bool found = stat_raw(at, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY;
-    if (!found && !is_dead(rel)) {
-        resolve_in(L.base, rel, at, sizeof at);
+    for (int i = 0; i <= L.mods && !found && !is_dead(rel); i++) {
+        resolve_in(under_root(i), rel, at, sizeof at);
         found = stat_raw(at, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY;
     }
     if (!found) return LOM_E_NOPATH;
+    if (!permitted(at, false)) return LOM_E_ACCESS;
     SDL_strlcpy(L.cwd, rel, sizeof L.cwd);
     return LOM_OK;
 }
@@ -514,7 +736,9 @@ static int prepare_write(const char *in, char *out, size_t n, int intent)
     if (e || !L.on) return e;
     char tmp[PATH_MAX_LOM];
     e = translate(in, tmp, sizeof tmp);
-    return e ? e : layered_write(tmp, out, n, intent);
+    if (!e) e = layered_write(tmp, out, n, intent);
+    if (!e && !permitted(out, true)) e = LOM_E_ACCESS;
+    return e;
 }
 
 int lom_path_resolve_mode(const char *path, const char *mode, char *out, size_t out_size)
@@ -643,6 +867,7 @@ lom_file *lom_file_open_ex(const char *path, unsigned access, unsigned dispositi
         *status = LOM_E_ARG;
         return NULL;
     }
+    if ((access & LOM_OPEN_DELETE_ON_CLOSE) && !permitted(rp, true)) { *status = LOM_E_ACCESS; return NULL; }
     if (mode[0] != 'r' || mode[1] == '+') {
         e = prepare_write(path, rp, sizeof rp, mode[0] == 'r' ? W_MODIFY : W_TRUNC);
         if (e) { *status = e; return NULL; }
@@ -806,6 +1031,16 @@ int lom_dir_create(const char *path)
     return SDL_CreateDirectory(rp) ? LOM_OK : LOM_E_ACCESS;
 }
 
+/* Replaces `to` in one step, so the old file stays whole until the new one has its name. */
+int lom_path_rename(const char *from, const char *to)
+{
+    char a[PATH_MAX_LOM], b[PATH_MAX_LOM];
+    int e = prepare_write(from, a, sizeof a, W_MODIFY);
+    if (!e) e = prepare_write(to, b, sizeof b, W_TRUNC);
+    if (e) return e;
+    return SDL_RenamePath(a, b) ? LOM_OK : LOM_E_ACCESS;
+}
+
 int lom_path_remove(const char *path)
 {
     char rp[PATH_MAX_LOM];
@@ -870,35 +1105,48 @@ static bool wild_match(const char *p, const char *s)
     return !*s;
 }
 
-static int merge_layers(const char *dir, struct enum_acc *acc, char *over, char *under, size_t n, int *n_over)
+/* The first folder found is the top one: its names are all kept, later folders only add what is not deleted or listed. */
+static int merge_layers(const char *dir, struct enum_acc *acc, char (*dirs)[PATH_MAX_LOM], int **from)
 {
     char rel[PATH_MAX_LOM];
     SDL_PathInfo pi;
-    bool have_over = false, have_under = false;
+    int count = 0;
+    bool top = true;
     int in = L.on ? layer_rel(dir, rel, sizeof rel) : 0;
     if (in > 0) {
-        resolve_in(L.user, rel, over, n);
-        resolve_in(L.base, rel, under, n);
-        have_over = stat_raw(over, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY;
-        have_under = !is_dead(rel) && stat_raw(under, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY;
+        for (int i = -1; i <= L.mods && !(i >= 0 && is_dead(rel)); i++) {
+            resolve_in(i < 0 ? L.user : under_root(i), rel, dirs[count], PATH_MAX_LOM);
+            if (stat_raw(dirs[count], &pi) && pi.type == SDL_PATHTYPE_DIRECTORY && permitted(dirs[count], false)) count++;
+            else if (i < 0) top = false;
+        }
     } else {
-        SDL_strlcpy(over, dir, n);
-        have_over = stat_raw(over, &pi) && pi.type == SDL_PATHTYPE_DIRECTORY;
+        SDL_strlcpy(dirs[0], dir, PATH_MAX_LOM);
+        if (stat_raw(dirs[0], &pi) && pi.type == SDL_PATHTYPE_DIRECTORY) count = 1;
     }
-    if (!have_over && !have_under) return LOM_E_NOPATH;
-    if (have_over && !SDL_EnumerateDirectory(over, enum_cb, acc)) return LOM_E_ACCESS;
-    *n_over = acc->n;
-    if (have_under && !SDL_EnumerateDirectory(under, enum_cb, acc)) return LOM_E_ACCESS;
-    int kept = *n_over;
-    for (int i = *n_over; i < acc->n; i++) {
-        char at[PATH_MAX_LOM];
-        SDL_snprintf(at, sizeof at, "%s%s%s", rel, *rel ? "/" : "", acc->names[i]);
-        bool hidden = is_dead(at);
-        for (int j = 0; j < *n_over && !hidden; j++) hidden = !SDL_strcasecmp(acc->names[j], acc->names[i]);
-        if (!hidden) SDL_memmove(acc->names[kept++], acc->names[i], 260);
+    if (!count) return LOM_E_NOPATH;
+    int kept = 0;
+    for (int d = 0; d < count; d++) {
+        acc->n = kept;
+        if (!SDL_EnumerateDirectory(dirs[d], enum_cb, acc)) return LOM_E_ACCESS;
+        int *grown = SDL_realloc(*from, (size_t)(acc->n ? acc->n : 1) * sizeof **from);
+        if (!grown) return LOM_E_FAIL;
+        *from = grown;
+        int listed = kept;
+        for (int i = listed; i < acc->n; i++) {
+            bool hidden = false;
+            if (d || !top) {
+                char at[PATH_MAX_LOM];
+                SDL_snprintf(at, sizeof at, "%s%s%s", rel, *rel ? "/" : "", acc->names[i]);
+                hidden = is_dead(at);
+                for (int j = 0; j < listed && !hidden; j++) hidden = !SDL_strcasecmp(acc->names[j], acc->names[i]);
+            }
+            if (!hidden) {
+                SDL_memmove(acc->names[kept], acc->names[i], 260);
+                grown[kept++] = d;
+            }
+        }
     }
     acc->n = kept;
-    if (!have_over) SDL_strlcpy(over, under, n);
     return LOM_OK;
 }
 
@@ -940,19 +1188,17 @@ lom_find *lom_find_open(const char *pattern, lom_dirent *first, int *err)
     if (SDL_strstr(dir, "*") || SDL_strstr(dir, "?")) { *err = LOM_E_NOPATH; return NULL; }
     if (!SDL_strcmp(pat, "*.*")) SDL_strlcpy(pat, "*", sizeof pat);
     struct enum_acc acc = {0};
-    char over[PATH_MAX_LOM], under[PATH_MAX_LOM];
-    int n_over = 0;
-    under[0] = 0;
-    e = merge_layers(dir, &acc, over, under, sizeof over, &n_over);
-    if (e) { SDL_free(acc.names); *err = e; return NULL; }
+    char (*dirs)[PATH_MAX_LOM] = SDL_malloc((UNDER_MAX + 1) * sizeof *dirs);
+    int *from = NULL;
+    e = dirs ? merge_layers(dir, &acc, dirs, &from) : LOM_E_FAIL;
+    if (e) { SDL_free(from); SDL_free(dirs); SDL_free(acc.names); *err = e; return NULL; }
     bool root = (!SDL_strcmp(dir, "/")) || (SDL_strlen(dir) <= 3 && dir[1] == ':');
     lom_find *f = SDL_calloc(1, sizeof *f);
     int total = acc.n + 2;
     f->e = SDL_calloc((size_t)total, sizeof *f->e);
-    if (!f->e) { SDL_free(acc.names); SDL_free(f); *err = LOM_E_FAIL; return NULL; }
-    char dsep[PATH_MAX_LOM], lsep[PATH_MAX_LOM];
-    with_sep(over, dsep, sizeof dsep);
-    with_sep(under, lsep, sizeof lsep);
+    if (!f->e) { SDL_free(from); SDL_free(dirs); SDL_free(acc.names); SDL_free(f); *err = LOM_E_FAIL; return NULL; }
+    char dsep[PATH_MAX_LOM];
+    with_sep(dirs[0], dsep, sizeof dsep);
     for (int i = -2; i < acc.n; i++) {
         const char *nm = i == -2 ? "." : i == -1 ? ".." : acc.names[i];
         if (i < 0 && root) continue;
@@ -961,9 +1207,9 @@ lom_find *lom_find_open(const char *pattern, lom_dirent *first, int *err)
         SDL_strlcpy(d->name, nm, sizeof d->name);
         char full[PATH_MAX_LOM];
         SDL_PathInfo pi;
-        if (i == -2) SDL_strlcpy(full, over, sizeof full);
-        else {
-            SDL_strlcpy(full, i < n_over || !under[0] ? dsep : lsep, sizeof full);
+        if (i == -2) SDL_strlcpy(full, dirs[0], sizeof full);
+        else if (i >= 0) {
+            with_sep(dirs[from[i]], full, sizeof full);
             SDL_strlcat(full, nm, sizeof full);
         }
         if (i == -1) SDL_snprintf(full, sizeof full, "%s%c..", dsep, LOM_NATIVE_SEP);
@@ -971,6 +1217,8 @@ lom_find *lom_find_open(const char *pattern, lom_dirent *first, int *err)
         to_info(&pi, &d->info);
         f->n++;
     }
+    SDL_free(from);
+    SDL_free(dirs);
     SDL_free(acc.names);
     if (!f->n) { SDL_free(f->e); SDL_free(f); *err = LOM_E_NOENT; return NULL; }
     SDL_qsort(f->e, (size_t)f->n, sizeof *f->e, dirent_cmp);
@@ -1331,4 +1579,34 @@ int lom_reg_query(const lom_regkey *k, const char *name, uint32_t *type, void *d
 void lom_reg_close(lom_regkey *k)
 {
     SDL_free(k);
+}
+
+/* Windows looks in the program's folder and the current one before System32, so curl is named in full there. */
+int lom_curl_path(char *out, size_t n)
+{
+#ifdef _WIN32
+    char root[MAX_PATH];
+    UINT len = GetSystemDirectoryA(root, sizeof root);
+    if (!len || len >= sizeof root) return 0;
+    return snprintf(out, n, "%s\\curl.exe", root) < (int)n;
+#elif defined __APPLE__
+    return snprintf(out, n, "/usr/bin/curl") < (int)n;
+#else
+    return snprintf(out, n, "curl") < (int)n;
+#endif
+}
+
+uint64_t lom_free_space(const char *folder)
+{
+#ifdef _WIN32
+    wchar_t wide[1024];
+    ULARGE_INTEGER free_bytes;
+    if (!MultiByteToWideChar(CP_UTF8, 0, folder, -1, wide, 1024) || !GetDiskFreeSpaceExW(wide, &free_bytes, NULL, NULL))
+        return UINT64_MAX;
+    return free_bytes.QuadPart;
+#else
+    struct statvfs s;
+    if (statvfs(folder, &s)) return UINT64_MAX;
+    return (uint64_t)s.f_bavail * (uint64_t)s.f_frsize;
+#endif
 }

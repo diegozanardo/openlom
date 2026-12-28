@@ -1,8 +1,10 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w4a_p3.h"
+#include "lom_enhanced_game.h"
 void __cdecl op_playerbarteraccept(GameScript *vm)
 {
+    lom_trade_offer_forget();
     int id;
     ScriptValue v = vm->pop_inline();
     if (!vmc_dec_int(&v, &id)) {

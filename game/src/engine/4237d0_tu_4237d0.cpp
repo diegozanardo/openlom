@@ -45,7 +45,7 @@ void G1CArmyC::f4237d0(int loc)
         vslot11();
         if (saved >= 0) {
             int x;
-            if (f4c < 1)
+            if (unit_count < 1)
                 x = -1;
             else
                 x = lom_cld(8, &(id));
@@ -55,7 +55,7 @@ void G1CArmyC::f4237d0(int loc)
     Entity *o = g_state.map.locs[loc].head;
     if (o == 0) {
         g_state.map.move_entity(this, location, loc);
-        if (f4c > 1) {
+        if (unit_count > 1) {
             int last = g_state.map.table.max_used;
             for (int i = g_state.map.table.first_dynamic; i <= last; i++) {
                 Entity *x = g_state.map.table.get(i);
@@ -87,7 +87,7 @@ void G1CArmyC::f4237d0(int loc)
         int nl = ((G1CMapX &)g_state.map).f4a6f60(loc, 0x40000);
         g_state.map.move_entity(this, location, nl);
         vslot11();
-        if (f4c > 1) {
+        if (unit_count > 1) {
             int last = g_state.map.table.max_used;
             for (int i = g_state.map.table.first_dynamic; i <= last; i++) {
                 Entity *x = g_state.map.table.get(i);

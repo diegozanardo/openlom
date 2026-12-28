@@ -1,5 +1,9 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/files/file_windows.h"
+#ifdef __LP64__
+#include "lom_enhanced.h"
+int __stdcall ent_id(int a, int b);
+#endif
 struct E3Ar { void f503040(int) __asm__("__ZN4D1Us8ui_stateEi"); };
 struct E3Pq {
     char p[0x50];
@@ -125,6 +129,9 @@ void E3Sc::click_503250(int a, int b, int c)
             }
             int r = m29e70.f4a6180(a, b);
             if (cur == 0) goto done;
+#ifdef __LP64__
+            if (lom_fix(FIX_WALK_X) && (cur->m30 & 8) && ent_id(a, b) == cur->m548) goto pick;
+#endif
             if (r == cur->m548 && (cur->m30 & 8)) goto pick;
             goto emit;
         }

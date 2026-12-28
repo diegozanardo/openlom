@@ -1,6 +1,9 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/machine.h"
 #include "../../include/lom/lp64.h"
+#ifdef __LP64__
+extern "C" void lom_names_full(int capacity);
+#endif
 void GameScript::impl_cvn()
 {
     ScriptValue v = pop_inline();
@@ -15,6 +18,9 @@ void GameScript::impl_cvn()
     NameRec *n = *link;
     for (;;) {
         if (!n) {
+#ifdef __LP64__
+            if (name_next >= name_capacity) lom_names_full(name_capacity);
+#endif
             n = (NameRec *)script_dbg_alloc((int)sizeof(NameRec), script_dbg_file, 0x3ef, 0);
             if (!n) { id = name_capacity; break; }
             int len = strlen(s);

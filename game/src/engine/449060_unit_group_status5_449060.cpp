@@ -10,7 +10,7 @@ int __stdcall unit_group_status5_449060(lom_iptr b)
     if (g != 0) {
         n = 0;
         b = 0;
-        for (int i = 0; i < g->f4c; i++) {
+        for (int i = 0; i < g->unit_count; i++) {
             G2rM *m = &g->fc4[i];
             int id = m->f0;
             lom_iptr e;
@@ -28,7 +28,7 @@ int __stdcall unit_group_status5_449060(lom_iptr b)
         }
         if (n == 0)
             return 2;
-        if (lom_cld(8, &(g->f4c)) == b)
+        if (lom_cld(8, &(g->unit_count)) == b)
             return 0;
         if (b > 0)
             return 3;

@@ -29,7 +29,7 @@ int ArmyH::army_tu_419ba0(int id)
         } else {
             if (id == f548) {
                 if (f54c != e->id &&
-                    ((PF(this, unsigned, 96) & 0x100000) == 0 || (PF(e, unsigned, 96) & 0x100000) == 0 ||
+                    ((this->flags & 0x100000) == 0 || (e->flags & 0x100000) == 0 ||
                      PF(e, int, 2204) != f548))
                     return 3;
             } else {

@@ -19,6 +19,6 @@ set(CMAKE_CXX_USE_RESPONSE_FILE_FOR_OBJECTS 1)
 set(CMAKE_CXX_LINK_EXECUTABLE "<CMAKE_CXX_COMPILER> <FLAGS> <CMAKE_CXX_LINK_FLAGS> <LINK_FLAGS> <OBJECTS> -o <TARGET> <LINK_LIBRARIES>")
 add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/lomse_res.obj
   COMMAND ${LOM_LLVM_MINGW}/bin/x86_64-w64-mingw32-windres -I ${LOM_WIN_DIR} ${LOM_WIN_DIR}/lomse.rc -O coff -o ${CMAKE_BINARY_DIR}/lomse_res.obj
-  DEPENDS ${LOM_WIN_DIR}/lomse.rc ${LOM_WIN_DIR}/lomse.manifest VERBATIM)
+  DEPENDS ${LOM_WIN_DIR}/lomse.rc ${LOM_WIN_DIR}/lomse.manifest ${LOM_WIN_DIR}/../../platform/include/lom_version.h VERBATIM)
 target_sources(lomse PRIVATE ${CMAKE_BINARY_DIR}/lomse_res.obj)
 set_source_files_properties(${CMAKE_BINARY_DIR}/lomse_res.obj PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)

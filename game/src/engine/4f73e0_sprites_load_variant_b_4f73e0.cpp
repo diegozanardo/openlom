@@ -30,6 +30,6 @@ int TableB9::load_c(void *fp, int append)
         ((EntSlot10 *)e)->slot10(fp);
     }
     if (g_5787c8)
-        g_5a7b78->f4d05e0(g_5787c8, LOM_GPAY(g_5787cc));
+        g_5a7b78->f4d05e0(*(int *)&g_5787c8, LOM_GPAY(g_5787cc));
     return 1;
 }

@@ -46,6 +46,15 @@ struct E2SvRec {
 };
 #define SV(t, o) (*(t *)((char *)this + (o)))
 #define SVP(i, o) (*(int *)((char *)this + (i) * 0x1d84 + (o)))
+#ifdef __LP64__
+#include "lom_enhanced.h"
+extern "C" void SDL_Log(const char *, ...);
+extern "C" int lom_path_rename(const char *from, const char *to);
+extern "C" int lom_path_remove(const char *path);
+extern "C" int fflush(void *);
+extern "C" int ferror(void *);
+static int lom_autosave_due, lom_save_quiet, lom_save_failed;
+#endif
 int E2Sv::save_game(const char *path)
 {
     void *fp = f539610(path, g_556168);
@@ -54,6 +63,9 @@ int E2Sv::save_game(const char *path)
     if (st != 7)
         st = 6;
     E2PrL pr;
+#ifdef __LP64__
+    if (!lom_save_quiet)
+#endif
     pr.f487610(cprog);
     f539660(g_55b190, 8, 1, fp);
     f539660(g_55b1b0, 4, 1, fp);
@@ -128,6 +140,58 @@ int E2Sv::save_game(const char *path)
     SV(E2Sv, 31424).f40e4e0(fp);
     SV(E2Sv, 31448).f40f600(fp);
     pr.f487650(f53ac20(fp));
+#ifdef __LP64__
+    lom_save_failed = fflush(fp) | ferror(fp) | f5394d0(fp);
+#else
     f5394d0(fp);
+#endif
     return 1;
 }
+
+#ifdef __LP64__
+extern char g_lom_app[] __asm__("_g_584ae8");
+extern int g_5a7d8c, g_5851a0;
+extern int g_5a8078[];
+extern char g_lom_state[] __asm__("_g_5aa12c");
+struct LomOpenDialogs {
+    char p[0x25318];
+    char lom_gap_0[1440]; void **head;
+};
+struct LomSaveName {
+    char *savename_505110(int sel, int arg) __asm__("__ZN4E4Fn15savename_505110Eii");
+};
+
+extern "C" void lom_autosave_fresh(void) { lom_autosave_due = 1; }
+
+/* Called between two frames of the outermost loop, so no script, battle step or modal box is part way through. */
+extern "C" void lom_autosave_tick(void)
+{
+    static int last = -1;
+    if (!lom_fix(FIX_AUTOSAVE) || g_5851a0 != 0 || g_5a8078[g_5a7d8c << 8] != 2)
+        return;
+    void **top = ((LomOpenDialogs *)g_lom_app)->head;
+    if (!top || *top)
+        return;
+    int player = *(int *)(g_lom_state + 166400);
+    if (player != g_5a7d90[g_5a7d8c].f0)
+        return;
+    int turn = *(int *)(g_lom_state + 32140);
+    int key = turn * 16 + player;
+    if (key == last && !lom_autosave_due)
+        return;
+    const char *name = ((LomSaveName *)g_lom_app)->savename_505110(0, -1);
+    if (name[0] != 's')
+        return;
+    last = key;
+    lom_autosave_due = 0;
+    lom_save_quiet = 1;
+    lom_save_failed = 0;
+    int ok = ((E2Sv *)g_lom_state)->save_game("savegame/lastsave.tmp") && !lom_save_failed;
+    lom_save_quiet = 0;
+    if (ok)
+        ok = lom_path_rename("savegame/lastsave.tmp", name) == 0;
+    if (!ok)
+        lom_path_remove("savegame/lastsave.tmp");
+    SDL_Log("autosave: turn %d player %d %s", turn, player, ok ? "written" : "FAILED, the last one is kept");
+}
+#endif

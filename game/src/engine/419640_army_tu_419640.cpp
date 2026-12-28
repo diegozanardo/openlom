@@ -43,13 +43,13 @@ int ArmyY::army_tu_419640(int d, int a1, int a2)
     int b2;
     int lo = (d - 1) & 7;
     int hi = (d + 1) & 7;
-    int loc = PF(this, int, 56);
+    int loc = this->location;
     int nb1 = map()->neighbours[lo + loc * 8];
-    int nb2 = map()->neighbours[hi + PF(this, int, 56) * 8];
+    int nb2 = map()->neighbours[hi + this->location * 8];
     int r1 = g_5ae958.loc_find_id_of_class(nb1, 0);
     int r2 = g_5ae958.loc_find_id_of_class(nb2, 0);
-    int q1 = f420910(PF(this, int, 56), lo);
-    int q2 = f420910(PF(this, int, 56), hi);
+    int q1 = f420910(this->location, lo);
+    int q2 = f420910(this->location, hi);
     if (!(d & 1)) {
         if (q1 && r1 == -1 && map()->map_adjacent(nb1, a2)) {
             do { v = map()->direction(nb1, a2); Ca *c = (Ca *)&g_5aeefc; c->f427880(&PF(this, int, 2184), 1); c->f427900(PF(this, int, 2184), v); f4f5b70(lo); lom_cst(8, &(PF(this, int, 136)),  (lo)); ((G7Tr3b *)((char *)this + (2224)))->f4b0310(lo); if (PF(this, G6Sw *, 2320)) PF(this, G6Sw *, 2320)->f49dcc0(lo); if (PF(this, G6Sw *, 2336)) PF(this, G6Sw *, 2336)->f49dcc0(lo); } while (0);
@@ -63,7 +63,7 @@ int ArmyY::army_tu_419640(int d, int a1, int a2)
             f419520(a1);
             if (PF(this, int, 2184) >= 0)
                 ((Ca *)&g_5aeefc)->f427950(&PF(this, int, 2184));
-            PF(this, unsigned, 96) |= 0x80;
+            this->flags |= 0x80;
         }
         return 0;
     }
@@ -76,8 +76,8 @@ int ArmyY::army_tu_419640(int d, int a1, int a2)
         goto end;
     }
     b2 = a2;
-    if (f419590(PF(this, int, 56), a1, a2, &a2, &d)) {
-        v = map()->direction(PF(this, int, 56), a2);
+    if (f419590(this->location, a1, a2, &a2, &d)) {
+        v = map()->direction(this->location, a2);
         f4f5b70(v);
         lom_cst(8, &(PF(this, int, 136)),  (v));
         ((G7Tr3b *)((char *)this + (2224)))->f4b0310(v);

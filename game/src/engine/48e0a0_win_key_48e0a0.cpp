@@ -1,6 +1,9 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
+#ifdef __LP64__
+#include "lom_enhanced.h"
+#endif
 int G5Win2::f48e0a0(int a, int b)
 {
     G5Win2 *t = this;
@@ -29,8 +32,16 @@ int G5Win2::f48e0a0(int a, int b)
                 return 1;
             }
         }
+#ifdef __LP64__
+        if (g_583610w != 0) {
+            int used = ((G5Win2 *)g_583610w)->f48e170(a, b);
+            if (used || !lom_fix(FIX_KEY_GUARD))
+                return used;
+        }
+#else
         if (g_583610w != 0)
             return ((G5Win2 *)g_583610w)->f48e170(a, b);
+#endif
         if ((*(unsigned char *)((char *)t + (8)) & 4) != 0) {
             t = *(G5Win2 **)t;
             if (t == 0)

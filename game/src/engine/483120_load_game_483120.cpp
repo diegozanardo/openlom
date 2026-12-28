@@ -90,6 +90,9 @@ struct __attribute__((aligned(8))) J1Ld483120 {
 #define TABP(i) ((J1T483120 *)&SVP(i, 0x5068))
 #define SUB(o) ((J1Sub483120 *)((char *)this + (o)))
 #define GSUB(a) ((J1Sub483120 *)(a))
+#ifdef __LP64__
+extern "C" void lom_autosave_fresh(void);
+#endif
 int J1Ld483120::load_game_483120(J1FPN fp)
 {
     int ok = 1;
@@ -132,6 +135,9 @@ int J1Ld483120::load_game_483120(J1FPN fp)
             for (i = 0; i < 16; i++)
                 ((J1T483120 *)&(*(int *)((char *)this + ((lom_ix((i) * 0x1d84) - 0) / 7556 * 8384 + 0) + (32256))))->f4bbb70(&fr.b, &fr.a);
             lom_cst(8, &((*(int *)((char *)this + (166408)))),  (lom_game_ticks(1)));
+#ifdef __LP64__
+            lom_autosave_fresh();
+#endif
             return 1;
         }
         int k;

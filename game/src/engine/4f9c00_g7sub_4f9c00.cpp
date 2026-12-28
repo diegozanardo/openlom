@@ -301,16 +301,16 @@ void G7Sub::f4f9c00(void *fp)
             }
         } while (++i <= PF(this, int, 48));
     }
-    if (PF(&B0, int, 152) != 0)
+    if ((&B0)->unit_count != 0)
         cnt++;
     if (g_5ae8b8 != 0)
-        g_5cd1f0 = PF(&B0, int, 152) > 0;
+        g_5cd1f0 = (&B0)->unit_count > 0;
     else {
-        if (PF(&D, int, 152) > 0 || PF(&F, int, 152) > 0 || PF(&H, int, 152) > 0)
+        if ((&D)->unit_count > 0 || (&F)->unit_count > 0 || (&H)->unit_count > 0)
             g_5cd1f0 = 1;
         else {
             g_5cd1f0 = 0;
-            if (PF(&B0, int, 152) > 0)
+            if ((&B0)->unit_count > 0)
                 g_5cd1f0 = 1;
         }
     }
@@ -318,27 +318,27 @@ void G7Sub::f4f9c00(void *fp)
         g_5cd1f0 = 0;
     eng_fwrite(&cnt, 4, 1, fp);
     zero = 0;
-    if (PF(&A0, int, 152) != 0) {
+    if ((&A0)->unit_count != 0) {
         ((ArmyC *)&A0)->army_tu_415c20_2(g_5ccd70, 0);
         ((ArmyC *)&A0)->army_pick_leader_slot();
     }
-    if (PF(&B0, int, 152) != 0) {
+    if ((&B0)->unit_count != 0) {
         ((ArmyC *)&B0)->army_tu_415c20_2(g_5cce24, 1);
         ((ArmyC *)&B0)->army_pick_leader_slot();
         eng_fwrite(&zero, 4, 1, fp);
         ((ArmyC *)&B0)->vslot8_call(fp);
     }
-    if (PF(&C, int, 152) != 0)
+    if ((&C)->unit_count != 0)
         ((ArmyC *)&C)->army_pick_leader_slot();
-    if (PF(&D, int, 152) != 0)
+    if ((&D)->unit_count != 0)
         ((ArmyC *)&D)->army_pick_leader_slot();
-    if (PF(&E, int, 152) != 0)
+    if ((&E)->unit_count != 0)
         ((ArmyC *)&E)->army_pick_leader_slot();
-    if (PF(&F, int, 152) != 0)
+    if ((&F)->unit_count != 0)
         ((ArmyC *)&F)->army_pick_leader_slot();
-    if (PF(&G, int, 152) != 0)
+    if ((&G)->unit_count != 0)
         ((ArmyC *)&G)->army_pick_leader_slot();
-    if (PF(&H, int, 152) != 0)
+    if ((&H)->unit_count != 0)
         ((ArmyC *)&H)->army_pick_leader_slot();
     ((ArmyC *)&A0)->army_tu_4117f0(1);
     ((ArmyC *)&B0)->army_tu_4117f0(1);

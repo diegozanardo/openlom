@@ -11,7 +11,7 @@ int G1CNodeC::f40eec0(Entity **out, int *idx)
     *out = a;
     if (a != 0) {
         int i = 0;
-        int n = a->f4c;
+        int n = a->unit_count;
         if (0 < n) {
             int k = f04;
             for (; i < n; i++) {

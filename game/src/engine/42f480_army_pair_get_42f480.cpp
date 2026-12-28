@@ -17,7 +17,7 @@ int G1DArmyPair::f42f480(int side, int i, int *out)
     default:
         return 0;
     }
-    if (i >= 0 && i < s->f4c) {
+    if (i >= 0 && i < s->unit_count) {
         *out = p[i];
         return 1;
     }

@@ -71,7 +71,7 @@ int Cls7::vslot6(int a)
             return 1;
         }
     }
-    unsigned fl = PF(this, unsigned, 96);
+    unsigned fl = this->flags;
     int bx, di;
     if (fl & 2) {
         int dir;
@@ -106,8 +106,8 @@ int Cls7::vslot6(int a)
     {
         int loc = g_5aa12c.map.loc_index(bx, di);
         if (loc == location) {
-            if (PF(this, unsigned, 96) & 0x20) {
-                if (PF(this, unsigned, 96) & 0x100) {
+            if (this->flags & 0x20) {
+                if (this->flags & 0x100) {
                     int c = PF(e, int, 136);
                     if (figure().f74 != c) {
                         f47d8a0(c);
@@ -117,7 +117,7 @@ int Cls7::vslot6(int a)
                 Rec7 *r = g_5aee6c.f4efe80(figure().f58);
                 if (r == 0)
                     goto kill;
-                r->f4f1710((char *)this, PF(e, int, 80));
+                r->f4f1710((char *)this, e->id);
                 goto kill;
             }
         settle:
@@ -170,7 +170,7 @@ int Cls7::vslot6(int a)
         }
         if (PF(this, char, 96) & 2) {
             int r = e->f420910(location, bestk);
-            unsigned f = PF(this, unsigned, 96);
+            unsigned f = this->flags;
             if (r == 0) {
                 f |= 4;
                 lom_cst(8, &(PF(this, unsigned, 96)),  (f));

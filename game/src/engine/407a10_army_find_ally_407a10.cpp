@@ -21,7 +21,7 @@ int ArmyH::army_find_ally_407a10()
             Entity *e = g_state.map.table.get(i);
             if (e != 0 && e->class_id == 0) {
                 last = e;
-                if (PF(e, int, 144) == PF(this, int, 144)) {
+                if (e->owner == this->owner) {
                     if (((ArmyUnit *)e)->f407d50() == 0 && ((ArmyUnit *)e)->f420620() == 0 && PF(e, int, 200) != 0x32 &&
                         PF(e, char, 2360) == PF(this, char, 2360) && PF(e, int, 200) != 1) {
                         lom_cst(8, &(PF(this, int, 200)),  ((lom_cld(8, &PF(e, int, 200)))));

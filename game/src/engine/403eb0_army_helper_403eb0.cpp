@@ -2,6 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/c_R1k.h"
+#include "../../include/lom/types/army_order.h"
 struct Msg {
     int a, b, c, d, e, f, g, h, i;
     char pad[0xec - 0x24];
@@ -13,7 +14,7 @@ struct ArmyH : ArmyUnit {
 };
 void ArmyH::army_helper_403eb0(Entity *a)
 {
-    lom_cst(8, &(PF(this, int, 0)),  (1));
+    lom_cst(8, &(((ArmyOrder *)this)->kind),  (1));
     PF(a, int, 96) |= 2;
     int st = g_rec_5a7d90[g_5a7d8c].state;
     if (a->owner == st || g_state.f47c9e0_call(a->owner)) {
@@ -23,7 +24,7 @@ void ArmyH::army_helper_403eb0(Entity *a)
         s.a = lom_cld(8, &(a->id));
         s.a = lom_cld(8, &(a->id));
         s.a = lom_cld(8, &(a->id));
-        s.f = ( lom_cld ( 8 , & f08 ));
+        s.f = ( lom_cld ( 8 , & ((ArmyOrder *)this)->dest ));
         s.b = -1;
         s.h = -1;
         s.c = -1;

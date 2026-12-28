@@ -22,16 +22,18 @@ int SoundManager::f41ee00(int id)
     } else {
         fb = fb - (float)n->f421960();
     }
-    float t = fa / g_586754;
+    double r = (double)fa / g_586754;
+    float t = (float)r;
     int a;
-    if (t >= 0.95) a = 0;
+    if (r >= 0.95) a = 0;
     else if (t >= 0.76) a = -1;
     else if (t >= 0.51) a = -2;
     else if (t >= 0.26) a = -3;
     else a = -4;
-    t = fb / g_586750;
+    r = (double)fb / g_586750;
+    t = (float)r;
     int b;
-    if (t >= 0.95) b = 0;
+    if (r >= 0.95) b = 0;
     else if (t >= 0.76) b = 1;
     else if (t >= 0.51) b = 2;
     else if (t >= 0.26) b = 3;

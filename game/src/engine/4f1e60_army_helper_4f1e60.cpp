@@ -64,7 +64,7 @@ int C4f1e60::army_helper_4f1e60()
         }
     }
     int own2 = s->owner;
-    if (own2 == g_5a7d90[g_5a7d8c].f0 && (PF(s, unsigned, 96) & 0x20) && g_584ca0 == 0) {
+    if (own2 == g_5a7d90[g_5a7d8c].f0 && (s->flags & 0x20) && g_584ca0 == 0) {
         g_res.ui_state(1);
         g_res.ui_state(0);
     }

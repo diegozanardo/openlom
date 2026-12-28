@@ -82,7 +82,11 @@ void D4Sx::sx_free_all_4d2c80() {
         lom_delete(h);
     }
     if (lom_cwat<(8)>((char *)lom_civ(sx) + (224), (8)) != 0) {
+#ifdef __LP64__
+        lom_cwat<(4)>((char *)lom_civ(sx) + (3672), (4)) += 20000 * -4;
+#else
         lom_cwat<(4)>((char *)lom_civ(sx) + (3672), (4)) += lom_cwat<(4)>((char *)lom_civ(sx) + (220), (4)) * -4;
+#endif
         d4_free((void *)lom_cwat<(8)>((char *)lom_civ(sx) + (224), (8)), 0x3f6);
     }
 }

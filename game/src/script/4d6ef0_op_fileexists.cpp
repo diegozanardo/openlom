@@ -1,5 +1,9 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w4a_p4.h"
+#include "lom_enhanced_game.h"
+#ifdef __LP64__
+extern int g_584ca0;
+#endif
 void __cdecl op_fileexists(GameScript *vm)
 {
     ScriptValue a = vm->pop_inline();
@@ -16,7 +20,14 @@ void __cdecl op_fileexists(GameScript *vm)
         s = a.s;
     }
     int ok = 0;
-    if (s != 0) {
+    int fix = s != 0 ? lom_fix_query(s) : -1;
+#ifdef __LP64__
+    if (s != 0 && __builtin_strcmp(s, "openlom:armed") == 0)
+        fix = g_584ca0 != 0;
+#endif
+    if (fix >= 0)
+        ok = fix;
+    else if (s != 0) {
         void *f = W4a4_539610(s, g_5572ec);
         if (f != 0) {
             ok = 1;

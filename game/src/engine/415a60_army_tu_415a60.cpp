@@ -17,14 +17,14 @@ struct ArmyH : ArmyA {
 void ArmyH::army_tu_415a60()
 {
     int found = -1;
-    for (int i = 0; i < f4c; i++) {
+    for (int i = 0; i < unit_count; i++) {
         if (((G12Sl *)&slots[i])->f525fc0() >= 0) {
             found = i;
             break;
         }
     }
     if (found != -1) {
-        for (int b = 0; b < f4c; b++) {
+        for (int b = 0; b < unit_count; b++) {
             if (((G12Sl *)&slots[b])->f525fc0() < 0) {
                 for (Node *n = PF(&slots[b], Node *, 48); n != 0; n = PF(&slots[b], Node *, 48)) {
                     if (helper427b80(n->kind)->flags & 0x10)

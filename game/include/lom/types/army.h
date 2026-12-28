@@ -7,7 +7,7 @@ struct Map;
 struct Entity;
 struct Map;
 struct ArmyA : Entity {
-    char lom_gap_0[4]; int f4c;
+    char lom_gap_0[4]; int unit_count;
     char lom_gap_1[4]; int cur;
     char lom_gap_2[4]; char p54[0xc4 - 0x54];
     char lom_gap_3[104]; Slot4c slots[15];
@@ -17,7 +17,7 @@ struct ArmyA : Entity {
 struct ArmyC : Holder6 {
     char p30[0x48 - 0x30];
     char lom_gap_0[24]; int f48;
-    char lom_gap_1[4]; int f4c;
+    char lom_gap_1[4]; int unit_count;
     char lom_gap_2[4]; char p50[0xc0 - 0x50];
     char lom_gap_3[104]; char c0;
     char pc1[3];
@@ -44,7 +44,7 @@ char lom_gap_4[8];
 static_assert(sizeof(Slot4c) == 120 && sizeof(SlotM6) == 120, "");
 static_assert(sizeof(ArmyA) == 2184 && sizeof(ArmyC) == 2416 && sizeof(EngUnit) == 2400, "");
 static_assert(__builtin_offsetof(ArmyA, slots) == 384 && __builtin_offsetof(ArmyC, slots) == 384, "");
-static_assert(__builtin_offsetof(ArmyA, f4c) == __builtin_offsetof(ArmyC, f4c), "");
+static_assert(__builtin_offsetof(ArmyA, unit_count) == __builtin_offsetof(ArmyC, unit_count), "");
 static_assert(__builtin_offsetof(EngUnit, real_id) == 80 && __builtin_offsetof(EngUnit, flags) == 96, "");
 static_assert(__builtin_offsetof(EngUnit, flags2) == 384 + 64, "");
 static_assert(__builtin_offsetof(EngUnit, v538) == sizeof(ArmyA), "");

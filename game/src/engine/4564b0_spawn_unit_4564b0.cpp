@@ -44,7 +44,7 @@ struct G3PGrid : Map {
 };
 void G3PGrid::spawn_unit_4564b0(int x, int y, int d)
 {
-    if (x >= 0 && x < PF(this, int, 196) && y >= 0 && y < PF(this, int, 200) && g_5ae920 >= 0) {
+    if (x >= 0 && x < this->lw && y >= 0 && y < this->lh && g_5ae920 >= 0) {
         G3PU *u = new G3PU(g_5aadb0);
         if (u) {
             G3PTmp t;

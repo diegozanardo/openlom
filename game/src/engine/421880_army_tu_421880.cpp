@@ -15,7 +15,7 @@ struct Self : ArmyA {
 int Self::army_tu_421880(int mask)
 {
     int i, sum = 0;
-    for (i = 0; i < f4c; i++) {
+    for (i = 0; i < unit_count; i++) {
         if (mask & (1 << i)) {
             int val;
             int myid = id;

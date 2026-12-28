@@ -12,8 +12,8 @@ int G1DSelf::f4282a0(int a, int b, int key, int mode)
     G1DNode *n = f428840(key);
     if (n == 0)
         return 0;
-    PF(this, int, 112) = -1;
-    PF(this, unsigned, 64) |= 8;
+    this->f48 = -1;
+    this->f24 |= 8;
     if (mode == 0) {
         if ((n->f10 & 0x1f) == 0)
             return 0;

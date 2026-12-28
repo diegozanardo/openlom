@@ -19,6 +19,17 @@ if(WIN32)
 endif()
 find_library(SDL3 SDL3 REQUIRED)
 find_path(SDL3_INCLUDE SDL3/SDL.h REQUIRED)
+file(STRINGS ${SDL3_INCLUDE}/SDL3/SDL_version.h lom_sdl_lines REGEX "^#define SDL_(MAJOR|MINOR|MICRO)_VERSION +[0-9]+")
+string(REGEX REPLACE "[^;]*VERSION +([0-9]+)[^;]*" "\\1" lom_sdl_version "${lom_sdl_lines}")
+string(REPLACE ";" "." lom_sdl_version "${lom_sdl_version}")
+if(lom_sdl_version VERSION_LESS 3.4.22)
+  if(APPLE)
+    set(lom_sdl_help "Run 'brew upgrade sdl3', or build it with 'sh packaging/macos/build-sdl.sh DIR' and configure a new build folder with -DCMAKE_PREFIX_PATH=DIR/sdl.")
+  else()
+    set(lom_sdl_help "Build it with 'sh packaging/linux/build-sdl.sh DIR' (see 'Build on Linux' in README.md), then configure a new build folder with -DCMAKE_PREFIX_PATH=DIR.")
+  endif()
+  message(FATAL_ERROR "SDL 3.4.22 or later is needed, but ${SDL3_INCLUDE} holds SDL ${lom_sdl_version}. ${lom_sdl_help}")
+endif()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(LOM_DATA_DIR ${CMAKE_CURRENT_BINARY_DIR}/original-data)
 if(WIN32 OR CYGWIN)
@@ -5540,6 +5551,31 @@ add_executable(lomse
   ../platform/src/native/com_native.c
   ../platform/src/native/crt_native.c
   ../platform/src/native/data_native.c
+  ../platform/src/enhanced/enhanced.c
+  ../platform/src/enhanced/scripts.c
+  ../platform/src/enhanced/trade.c
+  ../platform/src/mods/mods_add.c
+  ../platform/src/mods/mods_zip.c
+  ../platform/src/mods/mods_pack.c
+  ../third_party/zstd-1.5.7/common/entropy_common.c
+  ../third_party/zstd-1.5.7/common/error_private.c
+  ../third_party/zstd-1.5.7/common/fse_decompress.c
+  ../third_party/zstd-1.5.7/common/xxhash.c
+  ../third_party/zstd-1.5.7/common/zstd_common.c
+  ../third_party/zstd-1.5.7/decompress/huf_decompress.c
+  ../third_party/zstd-1.5.7/decompress/zstd_ddict.c
+  ../third_party/zstd-1.5.7/decompress/zstd_decompress.c
+  ../third_party/zstd-1.5.7/decompress/zstd_decompress_block.c
+  ../third_party/monocypher-4.0.2/monocypher.c
+  ../third_party/monocypher-4.0.2/monocypher-ed25519.c
+  ../platform/src/mods/mods_inflate.c
+  ../platform/src/mods/mods_boot.c
+  ../platform/src/mods/mods_layer.c
+  ../platform/src/mods/mods_manifest.c
+  ../platform/src/mods/mods_menu.c
+  ../platform/src/mods/mods_screen.c
+  ../platform/src/mods/mods_shop.c
+  ../platform/src/mods/mods_list.c
   ../platform/src/native/main.c
   ../platform/src/native/movie_native.c
   ../platform/src/native/storm_native.c
@@ -11062,6 +11098,20 @@ set_source_files_properties(
   ../platform/src/native/com_native.c
   ../platform/src/native/crt_native.c
   ../platform/src/native/data_native.c
+  ../platform/src/enhanced/enhanced.c
+  ../platform/src/enhanced/scripts.c
+  ../platform/src/enhanced/trade.c
+  ../platform/src/mods/mods_add.c
+  ../platform/src/mods/mods_zip.c
+  ../platform/src/mods/mods_pack.c
+  ../platform/src/mods/mods_inflate.c
+  ../platform/src/mods/mods_boot.c
+  ../platform/src/mods/mods_layer.c
+  ../platform/src/mods/mods_manifest.c
+  ../platform/src/mods/mods_menu.c
+  ../platform/src/mods/mods_screen.c
+  ../platform/src/mods/mods_shop.c
+  ../platform/src/mods/mods_list.c
   ../platform/src/native/main.c
   ../platform/src/native/movie_native.c
   ../platform/src/native/storm_native.c
@@ -11111,13 +11161,44 @@ set_property(SOURCE
 # load PRE keeps clang from vectorising the filter loops (12 ms a frame against 2 ms)
 set_property(SOURCE ../platform/src/lom_xbr.c APPEND PROPERTY COMPILE_OPTIONS -O2 -mllvm -enable-load-pre=false)
 set_property(SOURCE ../platform/src/lom_ui_scale.c ../platform/src/lom_ui_panel.c ../platform/src/lom_fog.c ../platform/src/lom_text.c ../platform/src/lom_sdl3.c APPEND PROPERTY COMPILE_OPTIONS -O2)
-target_include_directories(lomse PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ../platform/include ../platform/src ${SDL3_INCLUDE} ../third_party/libsmacker-76094fb ../third_party/stb)
+option(LOM_MODS_TEST_LIST "Take the mod list address and key from the environment (private test copies only)" OFF)
+if(LOM_MODS_TEST_LIST)
+  target_compile_definitions(lomse PRIVATE LOM_MODS_TEST_LIST)
+endif()
+target_include_directories(lomse PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ../platform/include ../platform/src ${SDL3_INCLUDE} ../third_party/libsmacker-76094fb ../third_party/zstd-1.5.7 ../third_party/monocypher-4.0.2 ../third_party/stb)
+set_source_files_properties(
+  ../third_party/zstd-1.5.7/common/entropy_common.c
+  ../third_party/zstd-1.5.7/common/error_private.c
+  ../third_party/zstd-1.5.7/common/fse_decompress.c
+  ../third_party/zstd-1.5.7/common/xxhash.c
+  ../third_party/zstd-1.5.7/common/zstd_common.c
+  ../third_party/zstd-1.5.7/decompress/huf_decompress.c
+  ../third_party/zstd-1.5.7/decompress/zstd_ddict.c
+  ../third_party/zstd-1.5.7/decompress/zstd_decompress.c
+  ../third_party/zstd-1.5.7/decompress/zstd_decompress_block.c
+  ../third_party/monocypher-4.0.2/monocypher.c
+  ../third_party/monocypher-4.0.2/monocypher-ed25519.c
+  PROPERTIES COMPILE_OPTIONS "-std=gnu11;-w;-DZSTD_DISABLE_ASM")
 set_property(SOURCE
   ../platform/src/lom_storm_sfile.c
   ../platform/src/native/boot_native.c
   ../platform/src/native/com_native.c
   ../platform/src/native/crt_native.c
   ../platform/src/native/data_native.c
+  ../platform/src/enhanced/enhanced.c
+  ../platform/src/enhanced/scripts.c
+  ../platform/src/enhanced/trade.c
+  ../platform/src/mods/mods_add.c
+  ../platform/src/mods/mods_zip.c
+  ../platform/src/mods/mods_pack.c
+  ../platform/src/mods/mods_inflate.c
+  ../platform/src/mods/mods_boot.c
+  ../platform/src/mods/mods_layer.c
+  ../platform/src/mods/mods_manifest.c
+  ../platform/src/mods/mods_menu.c
+  ../platform/src/mods/mods_screen.c
+  ../platform/src/mods/mods_shop.c
+  ../platform/src/mods/mods_list.c
   ../platform/src/native/main.c
   ../platform/src/native/movie_native.c
   ../platform/src/native/storm_native.c

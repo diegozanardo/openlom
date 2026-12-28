@@ -19,7 +19,7 @@ char lom_gap_0[44]; };
 struct G1CArmyCp : Holder6 {
     char p30[0x48 - 0x30];
     char lom_gap_0[24]; int f48;
-    char lom_gap_1[4]; int f4c;
+    char lom_gap_1[4]; int unit_count;
     char lom_gap_2[4]; char p50[0xc0 - 0x50];
     char lom_gap_3[104]; char c0;
     char pc1[3];
@@ -40,9 +40,9 @@ struct G1CArmyCp : Holder6 {
  virtual void scalar_dtor_slot(unsigned lom_fl) override { this->~G1CArmyCp(); if (lom_fl & 1) lom_free_this(this); } char lom_gap_4[16]; };
 int G1CArmyCp::army_swap_groups_422fa0(int a, int b)
 {
-    if (a < 0 || a >= f4c || slots[a].f525fc0() < 0)
+    if (a < 0 || a >= unit_count || slots[a].f525fc0() < 0)
         return 0;
-    if (b < 0 || b >= f4c || slots[b].f525fc0() < 0)
+    if (b < 0 || b >= unit_count || slots[b].f525fc0() < 0)
         return 0;
     if (b == a)
         return 0;
@@ -54,13 +54,13 @@ int G1CArmyCp::army_swap_groups_422fa0(int a, int b)
     G1CArmyCp tmp(this);
     int n1 = 0;
     int i;
-    for (i = a; i < f4c; i++) {
+    for (i = a; i < unit_count; i++) {
         if (i > a && tmp.slots[i].f525fc0() >= 0)
             break;
         n1++;
     }
     int n2 = 0;
-    for (i = b; i < f4c; i++) {
+    for (i = b; i < unit_count; i++) {
         if (i > b && tmp.slots[i].f525fc0() >= 0)
             break;
         n2++;

@@ -3,6 +3,7 @@
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/script_push.h"
 #include "../../include/lom/lp64.h"
+#include "../../include/lom/types/army_order.h"
 extern GameScript *g_5a7b78;
 extern int g_5a7d84, g_5a7d88;
 struct ArmyH : ArmyA {
@@ -10,7 +11,7 @@ struct ArmyH : ArmyA {
 };
 void ArmyH::army_helper_402aa0(Entity *a)
 {
-    Entity *t = g_state.find(PF(this, int, 8), 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->target, 0);
     if (t == 0) {
         ((ArmyUnit *)this)->army_init_4010d0(a);
         ((ArmyUnit *)this)->army_helper_401730(a);
@@ -27,7 +28,7 @@ void ArmyH::army_helper_402aa0(Entity *a)
         }
         PF(a, unsigned, 448) &= 0xff7fffff;
         a->flags |= 0x2000000;
-        int *p = &PF(this, int, 56);
+        int *p = (int *)((ArmyOrder *)this)->path;
         lom_cst(8, &(p[0]),  (-1));
         lom_cst(8, &(p[(2)]),  (-1));
         lom_cst(8, &(p[(4)]),  (-1));

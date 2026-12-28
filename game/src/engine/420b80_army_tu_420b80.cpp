@@ -93,14 +93,14 @@ int ArmyW::army_tu_420b80(int a0, int a1, int a2, int a3, int a4, int a5)
             Rc *c = y->f4102e0((Val *)&L.l3c);
             if (c) {
                 Ui *u = g_5a7b78;
-                int w = PF(y, int, 80);
+                int w = y->id;
                 ok = 0;
-                do { if (PF(u, int, 168)) { int n_ = --PF(u, int, 168); int *st_ = PF(u, int *, 160); lom_cst(8, &(st_[(((lom_ix(n_ * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  ((1))); lom_cst(8, &(st_[(((lom_ix(n_ * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  ((w))); } else { PF(u, int, 248) = 3; ((Ui *)(u))->a(); PF(u, int, 248) = 0; PF(u, int, 288) = 0; } } while (0);
+                do { if (((GameScript *)u)->sp) { int n_ = --((GameScript *)u)->sp; int *st_ = ((int *)((GameScript *)u)->stack); lom_cst(8, &(st_[(((lom_ix(n_ * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  ((1))); lom_cst(8, &(st_[(((lom_ix(n_ * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  ((w))); } else { ((GameScript *)u)->error_code = 3; ((Ui *)(u))->a(); ((GameScript *)u)->error_code = 0; ((GameScript *)u)->error_aux = 0; } } while (0);
                 g_5a7b78->f4d09a0(g_5787d0, LOM_GPAY(g_5787d4), 0);
                 u = g_5a7b78;
-                if (PF(u, int, 168) < PF(u, int, 172)) {
-                    int n = ++PF(u, int, 168);
-                    int *st = PF(u, int *, 160);
+                if (((GameScript *)u)->sp < ((GameScript *)u)->stack_limit) {
+                    int n = ++((GameScript *)u)->sp;
+                    int *st = ((int *)((GameScript *)u)->stack);
                     lom_cst(8, &(val.t),  (lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)]))));
                     val.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)]));
                 } else {
@@ -109,7 +109,7 @@ int ArmyW::army_tu_420b80(int a0, int a1, int a2, int a3, int a4, int a5)
                     val.v = val.v;
                 }
                 if (!f4026a0(&val, &ok, &l24, &l28))
-                    do { PF(u, int, 248) = (0xe); ((Ui *)(u))->a(); PF(u, int, 248) = 0; PF(u, int, 288) = 0; } while (0);
+                    do { ((GameScript *)u)->error_code = (0xe); ((Ui *)(u))->a(); ((GameScript *)u)->error_code = 0; ((GameScript *)u)->error_aux = 0; } while (0);
                 if (ok) {
                     Rc *z = ((Ex *)this)->f4102e0(&val);
                     if (z) {
@@ -148,19 +148,19 @@ int ArmyW::army_tu_420b80(int a0, int a1, int a2, int a3, int a4, int a5)
         if (((Ex *)this)->f4102e0(&val) && g_555730 != id) {
             Ui *u = g_5a7b78;
             int d = 0;
-            do { if (PF(u, int, 168)) { int n_ = --PF(u, int, 168); int *st_ = PF(u, int *, 160); lom_cst(8, &(st_[(((lom_ix(n_ * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  ((1))); lom_cst(8, &(st_[(((lom_ix(n_ * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  ((lom_cld(8, &(id))))); } else { PF(u, int, 248) = 3; ((Ui *)(u))->a(); PF(u, int, 248) = 0; PF(u, int, 288) = 0; } } while (0);
+            do { if (((GameScript *)u)->sp) { int n_ = --((GameScript *)u)->sp; int *st_ = ((int *)((GameScript *)u)->stack); lom_cst(8, &(st_[(((lom_ix(n_ * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  ((1))); lom_cst(8, &(st_[(((lom_ix(n_ * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  ((lom_cld(8, &(id))))); } else { ((GameScript *)u)->error_code = 3; ((Ui *)(u))->a(); ((GameScript *)u)->error_code = 0; ((GameScript *)u)->error_aux = 0; } } while (0);
             g_5a7b78->f4d09a0(g_5787d0, LOM_GPAY(g_5787d4), 0);
             u = g_5a7b78;
-            if (PF(u, int, 168) < PF(u, int, 172)) {
-                int n = ++PF(u, int, 168);
-                int *st = PF(u, int *, 160);
+            if (((GameScript *)u)->sp < ((GameScript *)u)->stack_limit) {
+                int n = ++((GameScript *)u)->sp;
+                int *st = ((int *)((GameScript *)u)->stack);
                 lom_cst(8, &(val.t),  (lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)]))));
                 val.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)]));
             } else {
-                PF(u, int, 248) = 6;
+                ((GameScript *)u)->error_code = 6;
                 ((Ui *)u)->a();
-                PF(u, int, 248) = 0;
-                PF(u, int, 288) = 0;
+                ((GameScript *)u)->error_code = 0;
+                ((GameScript *)u)->error_aux = 0;
                 lom_cst(8, &(val.t),  (0));
             }
             switch (val.t & 0xff) {
@@ -174,7 +174,7 @@ int ArmyW::army_tu_420b80(int a0, int a1, int a2, int a3, int a4, int a5)
                 d = (int)*(float *)&val.v;
                 break;
             default:
-                do { PF(u, int, 248) = (0xe); ((Ui *)(u))->a(); PF(u, int, 248) = 0; PF(u, int, 288) = 0; } while (0);
+                do { ((GameScript *)u)->error_code = (0xe); ((Ui *)(u))->a(); ((GameScript *)u)->error_code = 0; ((GameScript *)u)->error_aux = 0; } while (0);
             }
             if (d)
                 g_5a7b78->f4d41c0(S(g_555c68));

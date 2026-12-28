@@ -16,17 +16,17 @@ void Self::bldg_scan_441830(Q *vm, int a, lom_svpay b)
     for (int i = 0; i < n; i++) {
         if (!f(i, 0, loc, 1))
             continue;
-        int sp = PF(vm, int, 168);
+        int sp = vm->sp;
         if (sp != 0) {
-            PF(vm, int, 168) = --sp;
+            vm->sp = --sp;
             int *s = PF(vm, int *, 160);
             lom_cst(8, &(s[(((lom_ix(sp * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (1));
             lom_cst(8, &(s[(((lom_ix(sp * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (i));
         } else {
-            PF(vm, int, 248) = 3;
+            vm->error_code = 3;
             vm->script_report_4d4550();
-            PF(vm, int, 248) = 0;
-            PF(vm, int, 288) = 0;
+            vm->error_code = 0;
+            vm->error_aux = 0;
         }
 #ifdef __LP64__
         ScriptValue v;
@@ -36,8 +36,8 @@ void Self::bldg_scan_441830(Q *vm, int a, lom_svpay b)
 #else
         vm->x(a, b);
 #endif
-        int r = PF(vm, int, 196);
-        PF(vm, int, 196) = PF(vm, int, 200);
+        int r = vm->exit_flag;
+        vm->exit_flag = vm->quit_flag;
         if (r != 0)
             break;
     }

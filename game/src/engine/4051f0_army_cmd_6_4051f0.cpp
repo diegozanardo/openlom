@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/c_g12sl.h"
+#include "../../include/lom/types/army_unit.h"
 struct G1AQ6 {
     int f4c2330() __asm__("__ZN1S1fEv$0add5e03");
 };
@@ -12,9 +13,9 @@ int __stdcall army_cmd_6_4051f0(Entity *a, Entity *b)
             int k = ((G12Sl *)&PF(b, int, 384))->f525fc0();
             if (k >= 0) {
                 int id = b->id;
-                PF(a, char, 376) = 6;
+                ((ArmyUnit *)a)->command = 6;
                 PF(a, char, 377) = 0;
-                PF(a, short, 378) = (short)id;
+                ((ArmyUnit *)a)->command_arg = (short)id;
                 return 1;
             }
         }

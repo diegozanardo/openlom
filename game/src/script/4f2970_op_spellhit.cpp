@@ -1,5 +1,21 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_h_c.h"
+#ifdef __LP64__
+#include "../../include/lom/lp64.h"
+#include "lom_enhanced.h"
+extern int g_5a7d7c, g_5a7d80, g_573420;
+extern int lom_screens[] __asm__("_g_5a8078");
+extern int lom_screen_at __asm__("_g_5a7d8c");
+struct LomPanelVm {
+    void run(unsigned, lom_svpay, int) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
+};
+void lom_battle_panel_redraw(GameScript *vm)
+{
+    if (lom_fix(FIX_PANEL_REFRESH) && lom_screens[lom_screen_at << 8] == 3 &&
+        g_573420 == -1 && (g_5a7d7c & 0xff))
+        ((LomPanelVm *)vm)->run(g_5a7d7c, LOM_GPAY(g_5a7d80), 0);
+}
+#endif
 void __cdecl op_spellhit(GameScript *vm)
 {
     int a, b, c, d;
@@ -33,6 +49,9 @@ void __cdecl op_spellhit(GameScript *vm)
                 ((OhcUnit2 *)u)->f41dbd0(b, d, c);
                 ((OhcUnit2 *)u)->f41dc10(1);
             }
+#ifdef __LP64__
+            lom_battle_panel_redraw(vm);
+#endif
         }
     }
 }

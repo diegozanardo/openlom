@@ -36,7 +36,7 @@ int Self::army_helper_4c2a70()
     unsigned mask = 0;
     int k = 0;
     Slot4c *slot = slots;
-    while (k < f4c) {
+    while (k < unit_count) {
         if (slot->f521e00() != 0) {
             int kind = slot->f525fc0();
             int lvl = slot->f5228b0(id, k);

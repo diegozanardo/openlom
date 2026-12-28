@@ -82,35 +82,35 @@ int BldgC::vslot16(int *p)
     if (g_578f58 & 0x100)
         return 0;
     vm = g_5a7b78;
-    if (PF(vm, int, 168)) {
-        int n = --PF(vm, int, 168);
+    if (vm->sp) {
+        int n = --vm->sp;
         int *st = PF(vm, int *, 160);
         lom_cst(8, &(st[(((lom_ix(n * 2) * 4 - 0) / 8 * 16 + 0) / 4)]),  (one));
         lom_cst(8, &(st[(((lom_ix(n * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (lom_cld(8, &(id))));
     } else {
-        PF(vm, int, 248) = 3;
+        vm->error_code = 3;
         vm->script_report_4d4550();
-        PF(vm, int, 248) = 0;
-        PF(vm, int, 288) = 0;
+        vm->error_code = 0;
+        vm->error_aux = 0;
     }
     {
         int z = g_578f58;
         g_5a7b78->exec_value_sv_2(z, LOM_SVSTORED(g_578f5c));
     }
     vm = g_5a7b78;
-    do { if (PF(vm, int, 168) < PF(vm, int, 172)) { int n = ++PF(vm, int, 168); int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
+    do { if (vm->sp < vm->stack_limit) { int n = ++vm->sp; int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
     if (!f4026a0((Val *)LOM_SVWIDE(f.u), &f.s24, &f.s1c, &f.s20)) {
         vm->raise_error(0xe);
         return 0;
     }
     vm = g_5a7b78;
-    do { if (PF(vm, int, 168) < PF(vm, int, 172)) { int n = ++PF(vm, int, 168); int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
+    do { if (vm->sp < vm->stack_limit) { int n = ++vm->sp; int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
     if (!f4026a0((Val *)LOM_SVWIDE(f.u), &f.s20, &f.s18, &f.s24)) {
         vm->raise_error(0xe);
         return 0;
     }
     vm = g_5a7b78;
-    do { if (PF(vm, int, 168) < PF(vm, int, 172)) { int n = ++PF(vm, int, 168); int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
+    do { if (vm->sp < vm->stack_limit) { int n = ++vm->sp; int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
     if (!f4026a0((Val *)LOM_SVWIDE(f.u), &f.s20, &f.s14, &f.s24)) {
         vm->raise_error(0xe);
         return 0;
@@ -134,10 +134,10 @@ int BldgC::vslot16(int *p)
             return 1;
         }
     }
-    PF(vm, int, 248) = 0xe;
+    vm->error_code = 0xe;
     vm->script_report_4d4550();
-    PF(vm, int, 248) = 0;
-    PF(vm, int, 288) = 0;
+    vm->error_code = 0;
+    vm->error_aux = 0;
     }
     return 0;
 }

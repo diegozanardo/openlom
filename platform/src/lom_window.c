@@ -56,6 +56,30 @@ void lom_window_to_logical(float px, float py, int ww, int wh, int *x, int *y)
     if (!lom_hud_is_open()) lom_ui_unmap(x, y);
 }
 
+#ifdef _WIN32
+static void (*g_session_end)(void);
+
+/* SDL ignores the end of a Windows session, which kills the process without running any exit path. */
+static LRESULT CALLBACK session_window(HWND window, UINT message, WPARAM wp, LPARAM lp)
+{
+    if (message == WM_ENDSESSION && wp && g_session_end) g_session_end();
+    return DefWindowProcW(window, message, wp, lp);
+}
+
+void lom_on_session_end(void (*fn)(void))
+{
+    static HWND window;
+    g_session_end = fn;
+    if (window) return;
+    WNDCLASSW c = {0};
+    c.lpfnWndProc = session_window;
+    c.hInstance = GetModuleHandleW(NULL);
+    c.lpszClassName = L"openlom_end";
+    RegisterClassW(&c);
+    window = CreateWindowExW(0, c.lpszClassName, L"", WS_OVERLAPPED, 0, 0, 0, 0, NULL, NULL, c.hInstance, NULL);
+}
+#endif
+
 void lom_window_set_presenter(bool sdl_presents) { W.presenter = sdl_presents; }
 
 void lom_window_map_mouse(float px, float py, int ww, int wh, int *x, int *y)

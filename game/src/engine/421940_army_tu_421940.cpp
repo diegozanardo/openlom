@@ -6,7 +6,7 @@ struct Self : ArmyA {
 };
 int Self::army_tu_421940(int u)
 {
-    if (f4c > 0) {
+    if (unit_count > 0) {
         ((G12Sl *)&slots[0])->f525fc0();
         return 1;
     }

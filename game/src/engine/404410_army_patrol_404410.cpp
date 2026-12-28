@@ -2,6 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
+#include "../../include/lom/types/army_order.h"
 struct __attribute__((aligned(8))) Pt {
     int x; char lom_gap_0[4]; int  y;
 };
@@ -16,25 +17,25 @@ struct ArmyH : ArmyUnit {
 void ArmyH::army_patrol_404410(Entity *a)
 {
     Pt p;
-    if (a->location == f08) {
+    if (a->location == ((ArmyOrder *)this)->dest) {
         if (f403780(a->id) >= 0) {
-            ((Pth *)&PF(this, char, 56))->f4074b0(&p);
-            lom_cst(8, &(f08),  (g_state.map.loc_index(p.x, p.y)));
-            lom_cst(8, &(PF(this, int, 0)),  (8));
+            ((Pth *)((ArmyOrder *)this)->path)->f4074b0(&p);
+            lom_cst(8, &(((ArmyOrder *)this)->dest),  (g_state.map.loc_index(p.x, p.y)));
+            lom_cst(8, &(((ArmyOrder *)this)->kind),  (8));
             return;
         }
     } else {
-        int dr = g_state.map.direction(a->location, f08);
-        int d = g_state.map.chebyshev(a->location, f08);
-        if (g_state.map.f4edc30(f08, PF(a, int, 168)) == 0 && d < 3) {
+        int dr = g_state.map.direction(a->location, ((ArmyOrder *)this)->dest);
+        int d = g_state.map.chebyshev(a->location, ((ArmyOrder *)this)->dest);
+        if (g_state.map.f4edc30(((ArmyOrder *)this)->dest, PF(a, int, 168)) == 0 && d < 3) {
             if (f403780(a->id) >= 0) {
-                ((Pth *)&PF(this, char, 56))->f4074b0(&p);
-                lom_cst(8, &(f08),  (g_state.map.loc_index(p.x, p.y)));
-                lom_cst(8, &(PF(this, int, 0)),  (8));
+                ((Pth *)((ArmyOrder *)this)->path)->f4074b0(&p);
+                lom_cst(8, &(((ArmyOrder *)this)->dest),  (g_state.map.loc_index(p.x, p.y)));
+                lom_cst(8, &(((ArmyOrder *)this)->kind),  (8));
             }
             ((ArmyUnit *)this)->army_helper_401730(a);
             return;
         }
-        f407fd0(a, 0, d, dr, 0, f08);
+        f407fd0(a, 0, d, dr, 0, ((ArmyOrder *)this)->dest);
     }
 }

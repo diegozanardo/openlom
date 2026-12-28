@@ -32,10 +32,10 @@ void B5876::f511ad0()
                 q += 3;
             } while (--c);
         } else if (j < 40) {
-            float t = (float)j * 0.025f;
+            double t = (double)j * 0.025f;
             if (t > 1.0f) t = 1.0f;
             else if (t < 0.0f) t = 0.0f;
-            float u = 1.0f - t;
+            double u = 1.0f - t;
             unsigned short *p = row;
             unsigned char *q = pal;
             int c = 256;
@@ -44,10 +44,10 @@ void B5876::f511ad0()
                 int g4 = q[1] * 4;
                 int b4 = q[2] * 4;
                 int s = b4 + g4 + r4;
-                float m = (float)s * 0.33333334f * t;
-                int r = (int)(((float)r4 * u + m) * f);
-                int g = (int)(((float)g4 * u + m) * f);
-                int b = (int)(((float)b4 * u + m) * f);
+                double m = (double)s * 0.33333334f * t;
+                int r = (int)(((double)r4 * u + m) * f);
+                int g = (int)(((double)g4 * u + m) * f);
+                int b = (int)(((double)b4 * u + m) * f);
                 r = J3clamp(r);
                 g = J3clamp(g);
                 b = J3clamp(b);

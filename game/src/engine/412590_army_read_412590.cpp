@@ -42,7 +42,7 @@ struct __attribute__((aligned(8))) B10bB44 {
 };
 struct B10bCp {
     B10bB44 base;
-    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  f4c; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
+    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  unit_count; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
     Blk58 blk68;
     int fc0;
     Blk4c slots[15];
@@ -67,7 +67,7 @@ struct B10bCp {
 #define B10B_TAIL(D, s) do { \
         (D).f44 = (s)->f44; \
         (D).f48 = (s)->f48; \
-        (D).f4c = (s)->f4c; \
+        (D).unit_count = (s)->unit_count; \
         (D).f50 = (s)->f50; \
         (D).f54 = (s)->f54; \
         (D).f58 = (s)->f58; \
@@ -166,7 +166,7 @@ int ArmyC::vslot9(void *fp)
         lom_cst(8, &(id),  (lom_cld(8, &(o->id))));
         if (flags & 0x400) {
             g_5ac4d8.f418f10(cp());
-            do { (g_5ac4d8).f44 = lom_cld(8, &((cp())->f44)); (g_5ac4d8).f48 = lom_cld(8, &((cp())->f48)); (g_5ac4d8).f4c = lom_cld(8, &((cp())->f4c)); (g_5ac4d8).f50 = lom_cld(8, &((cp())->f50)); (g_5ac4d8).f54 = lom_cld(8, &((cp())->f54)); (g_5ac4d8).f58 = lom_cld(8, &((cp())->f58)); (g_5ac4d8).f5c = (cp())->f5c; (g_5ac4d8).f60 = (cp())->f60; (g_5ac4d8).f64 = (cp())->f64; (g_5ac4d8).blk68 = (cp())->blk68; (g_5ac4d8).fc0 = (cp())->fc0; for (int i_ = 0; i_ < 15; i_++) (g_5ac4d8).slots[i_] = (cp())->slots[i_]; (g_5ac4d8).f538 = lom_cld(8, &((cp())->f538)); (g_5ac4d8).f53c = (cp())->f53c; (g_5ac4d8).f540 = (cp())->f540; (g_5ac4d8).f544 = (cp())->f544; (g_5ac4d8).f548 = (cp())->f548; (g_5ac4d8).f54c = (cp())->f54c; (g_5ac4d8).f550 = (cp())->f550; (g_5ac4d8).f554 = (cp())->f554; (g_5ac4d8).f558 = (cp())->f558; (g_5ac4d8).blk55c = (cp())->blk55c; (g_5ac4d8).blk568 = (cp())->blk568; (g_5ac4d8).f58c = (cp())->f58c; (g_5ac4d8).f590 = (cp())->f590; (g_5ac4d8).f594 = (cp())->f594; (g_5ac4d8).f598 = (cp())->f598; (g_5ac4d8).f59c = (cp())->f59c; (g_5ac4d8).f5a0 = (cp())->f5a0; (g_5ac4d8).f5a4 = (cp())->f5a4; (g_5ac4d8).f5a8 = (cp())->f5a8; (g_5ac4d8).f5ac = (cp())->f5ac; (g_5ac4d8).f5b0 = lom_cld(8, &((cp())->f5b0)); (g_5ac4d8).f5b4 = (cp())->f5b4; (g_5ac4d8).f5b8 = (cp())->f5b8; (g_5ac4d8).f5bc = (cp())->f5bc; (g_5ac4d8).f5c0 = (cp())->f5c0; (g_5ac4d8).f5c4 = (cp())->f5c4; (g_5ac4d8).f5c8 = (cp())->f5c8; (g_5ac4d8).f5cc = (cp())->f5cc; (g_5ac4d8).f5d0 = (cp())->f5d0; (g_5ac4d8).f5d4 = (cp())->f5d4; (g_5ac4d8).f5d8 = (cp())->f5d8; } while (0);
+            do { (g_5ac4d8).f44 = lom_cld(8, &((cp())->f44)); (g_5ac4d8).f48 = lom_cld(8, &((cp())->f48)); (g_5ac4d8).unit_count = lom_cld(8, &((cp())->unit_count)); (g_5ac4d8).f50 = lom_cld(8, &((cp())->f50)); (g_5ac4d8).f54 = lom_cld(8, &((cp())->f54)); (g_5ac4d8).f58 = lom_cld(8, &((cp())->f58)); (g_5ac4d8).f5c = (cp())->f5c; (g_5ac4d8).f60 = (cp())->f60; (g_5ac4d8).f64 = (cp())->f64; (g_5ac4d8).blk68 = (cp())->blk68; (g_5ac4d8).fc0 = (cp())->fc0; for (int i_ = 0; i_ < 15; i_++) (g_5ac4d8).slots[i_] = (cp())->slots[i_]; (g_5ac4d8).f538 = lom_cld(8, &((cp())->f538)); (g_5ac4d8).f53c = (cp())->f53c; (g_5ac4d8).f540 = (cp())->f540; (g_5ac4d8).f544 = (cp())->f544; (g_5ac4d8).f548 = (cp())->f548; (g_5ac4d8).f54c = (cp())->f54c; (g_5ac4d8).f550 = (cp())->f550; (g_5ac4d8).f554 = (cp())->f554; (g_5ac4d8).f558 = (cp())->f558; (g_5ac4d8).blk55c = (cp())->blk55c; (g_5ac4d8).blk568 = (cp())->blk568; (g_5ac4d8).f58c = (cp())->f58c; (g_5ac4d8).f590 = (cp())->f590; (g_5ac4d8).f594 = (cp())->f594; (g_5ac4d8).f598 = (cp())->f598; (g_5ac4d8).f59c = (cp())->f59c; (g_5ac4d8).f5a0 = (cp())->f5a0; (g_5ac4d8).f5a4 = (cp())->f5a4; (g_5ac4d8).f5a8 = (cp())->f5a8; (g_5ac4d8).f5ac = (cp())->f5ac; (g_5ac4d8).f5b0 = lom_cld(8, &((cp())->f5b0)); (g_5ac4d8).f5b4 = (cp())->f5b4; (g_5ac4d8).f5b8 = (cp())->f5b8; (g_5ac4d8).f5bc = (cp())->f5bc; (g_5ac4d8).f5c0 = (cp())->f5c0; (g_5ac4d8).f5c4 = (cp())->f5c4; (g_5ac4d8).f5c8 = (cp())->f5c8; (g_5ac4d8).f5cc = (cp())->f5cc; (g_5ac4d8).f5d0 = (cp())->f5d0; (g_5ac4d8).f5d4 = (cp())->f5d4; (g_5ac4d8).f5d8 = (cp())->f5d8; } while (0);
             return 1;
         }
         g_5adc4c = lom_cld(8, &(o->id));

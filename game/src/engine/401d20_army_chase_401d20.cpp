@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/army_order.h"
 struct Q {
     int is_ranged() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
     int reach() __asm__("__ZN6ArmySl16army_slot_420600Ev");
@@ -35,19 +36,19 @@ void ArmyH::army_chase_401d20(Entity *a)
         range = 1;
         r = ((Q *)a)->pick(g_555148);
     }
-    lom_cst(8, &(f08),  (lom_cld(8, &(a->location))));
-    Entity *t = g_state.find(f0c, 0);
+    lom_cst(8, &(((ArmyOrder *)this)->dest),  (lom_cld(8, &(a->location))));
+    Entity *t = g_state.find(((ArmyOrder *)this)->f0c, 0);
     if (t != 0) {
-        if (((Q *)t)->dead() || t->owner == a->owner || (((Q *)t)->p420620() && ((Q *)t)->p458170()) || !((Q *)t)->friendly(a->owner) || g_state.map.chebyshev(f08, t->location) > r)
+        if (((Q *)t)->dead() || t->owner == a->owner || (((Q *)t)->p420620() && ((Q *)t)->p458170()) || !((Q *)t)->friendly(a->owner) || g_state.map.chebyshev(((ArmyOrder *)this)->dest, t->location) > r)
             t = 0;
     }
     if (t == 0) {
-        t = qt->seek(a, f08, r);
+        t = qt->seek(a, ((ArmyOrder *)this)->dest, r);
         if (t == 0)
             goto fallback;
     }
     if ((!((Q *)t)->p420620() || !((Q *)t)->p458170()) && ((Q *)t)->friendly(a->owner)) {
-        lom_cst(8, &(f0c),  (lom_cld(8, &(t->id))));
+        lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(t->id))));
         int d = g_state.map.chebyshev(a->location, t->location);
         int dir = g_state.map.direction(a->location, t->location);
         if (dir != 8 && d <= range) {

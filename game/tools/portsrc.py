@@ -9,6 +9,7 @@ Every asm keyword, assembly directive and instruction has to be one this script 
 import argparse, os, re, sys
 
 TREES = ("game/CMakeLists.txt", "game/src", "game/include", "game/link", "game/data-template", "game/gendata.py", "game/matched", "platform", "third_party")
+AS_IS = ("third_party/zstd-1.5.7/",)
 CODE = (".c", ".cc", ".cpp", ".h", ".hpp", ".inc")
 LABEL = re.compile(r'(\b(?:__asm__|__asm|asm)\s*\(\s*")_(?=[A-Za-z_])')
 SYM = re.compile(r'(?<![\w.$@%])_(?=[A-Za-z_$])')
@@ -563,7 +564,9 @@ def main():
         with open(os.path.join(a.repo, rel), "rb") as fh:
             data = fh.read()
         text = data.decode("latin-1")
-        if rel.endswith((".s", ".S", ".asm")):
+        if rel.startswith(AS_IS):
+            pass
+        elif rel.endswith((".s", ".S", ".asm")):
             text = assembly(rel, text, a.target, sigs)
         elif rel.endswith(".cpp.in"):
             text = template(rel, text, a.target)

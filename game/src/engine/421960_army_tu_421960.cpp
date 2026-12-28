@@ -9,7 +9,7 @@ struct Self : ArmyA {
 int Self::army_tu_421960()
 {
     int i, sum = 0;
-    for (i = 0; i < f4c; i++)
+    for (i = 0; i < unit_count; i++)
         sum += ((Q *)&slots[i])->a(id, i);
     return sum;
 }

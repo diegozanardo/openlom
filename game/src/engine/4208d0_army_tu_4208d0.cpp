@@ -6,7 +6,7 @@ struct Self : ArmyUnit {
 };
 int Self::army_tu_4208d0(int a, int b)
 {
-    int r = f4c6fc0_2()->loc_step(a, b, PF(this, int, 168));
+    int r = f4c6fc0_2()->loc_step(a, b, this->f54);
     if (r != a && f420890(r))
         return r;
     return a;

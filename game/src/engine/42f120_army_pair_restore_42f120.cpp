@@ -17,6 +17,7 @@ struct G1DPair2 {
 };
 #ifdef __LP64__
 extern ScriptValue lom_autocalc_proc;
+void lom_autocalc_logged(GameScript *vm);
 #endif
 int G1DPair2::army_pair_restore_42f120(G1DVm2 *vm, int *src, void *o)
 {
@@ -76,7 +77,7 @@ int G1DPair2::army_pair_restore_42f120(G1DVm2 *vm, int *src, void *o)
     }
 #endif
 #ifdef __LP64__
-    vm->exec_checked(lom_autocalc_proc.tag, LOM_SVV(lom_autocalc_proc), 0);
+    lom_autocalc_logged(vm);
 #else
     vm->exec_checked(PF(this, int, 0xc30), LOM_SVI32(PF(this, int, 0xc34)), 0);
 #endif

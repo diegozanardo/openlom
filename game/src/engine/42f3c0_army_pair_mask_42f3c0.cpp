@@ -20,7 +20,7 @@ int G1DArmyPair::f42f3c0(int side, int val, unsigned *mask)
         return -1;
     }
     int i = 0;
-    if (0 < s->f4c) {
+    if (0 < s->unit_count) {
         do {
             if (*p == val) {
                 *mask = *mask | 1 << (i & 0x1f);
@@ -28,7 +28,7 @@ int G1DArmyPair::f42f3c0(int side, int val, unsigned *mask)
             }
             i++;
             p++;
-        } while (i < s->f4c);
+        } while (i < s->unit_count);
     }
     return n;
 }

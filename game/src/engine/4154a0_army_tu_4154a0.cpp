@@ -7,7 +7,7 @@ struct ArmyH : ArmyA {
 int ArmyH::army_tu_4154a0()
 {
     int n = 0;
-    for (int i = 0; i < f4c; i++) {
+    for (int i = 0; i < unit_count; i++) {
         if (((ArmySlots *)&slots[i])->f415470())
             n++;
     }

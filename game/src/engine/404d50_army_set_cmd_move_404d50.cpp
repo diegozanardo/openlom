@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/c_g9sp.h"
+#include "../../include/lom/types/army_unit.h"
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif
@@ -13,8 +14,8 @@ int __stdcall army_set_cmd_move_404d50(int id, int a)
 #ifdef __LP64__
     lom_dbg_tn("amv", id, a, lom_cld(8, &(e->location)), r);
 #endif
-    PF(e, char, 376) = 8;
+    ((ArmyUnit *)e)->command = 8;
     PF(e, char, 377) = 0;
-    PF(e, short, 378) = r;
+    ((ArmyUnit *)e)->command_arg = r;
     return 1;
 }

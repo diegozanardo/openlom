@@ -9,7 +9,7 @@ struct Self : ArmyA {
 };
 int Self::army_tu_41e310(int a, int b, int *o1, int *o2)
 {
-    for (int i = 0; i < f4c; i++) {
+    for (int i = 0; i < unit_count; i++) {
         if (i == b)
             continue;
         if (((Q *)&slots[i])->a() && ((Q *)&slots[i])->b() < 3) {

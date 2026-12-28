@@ -3,6 +3,8 @@
 | Folder | What is in it |
 |---|---|
 | `game` | the game's code and its build; start at `game/CMakeLists.txt` |
+| `mods`, `docs/mods.md` | how to make a mod, with a small example |
+| `tools` | the mod packer, `lompack.py` |
 | `game/src/engine` | the game, one file per function or small group; the leading number is the address in the original program |
 | `game/src/script` | the script language's operators and the code around them |
 | `game/matched` | very small functions with no better home |

@@ -38,7 +38,7 @@ extern Xf413 g_5876d0;
 extern "C" int __cdecl f45a160(int, int, int, int *, int *) __asm__("__Z18army_helper_45a160iiiPiS_");
 struct ArmyCp {
     Blk44 base;
-    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  f4c; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
+    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  unit_count; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
     Blk58 blk68;
     int fc0;
     Blk4c slots[15];
@@ -75,7 +75,7 @@ inline void cp413(ArmyCp *d, const ArmyCp *s)
     lom_cst(8, &(d->base.d[(22)]),  (0));
     lom_cst(8, &(d->f44),  (lom_cld(8, &(s->f44))));
     lom_cst(8, &(d->f48),  (lom_cld(8, &(s->f48))));
-    lom_cst(8, &(d->f4c),  (lom_cld(8, &(s->f4c))));
+    lom_cst(8, &(d->unit_count),  (lom_cld(8, &(s->unit_count))));
     lom_cst(8, &(d->f50),  (lom_cld(8, &(s->f50))));
     lom_cst(8, &(d->f54),  (lom_cld(8, &(s->f54))));
     lom_cst(8, &(d->f58),  (lom_cld(8, &(s->f58))));

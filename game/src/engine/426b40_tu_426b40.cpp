@@ -11,7 +11,7 @@ int G1CArmyC::f426b40(char *rec)
     if (PF(rec, int, 4) < 0)
         return 0;
     Entity *p = g_state.lookup_army(PF(rec, int, 4), 0x2f);
-    if (p != 0 && p->owner != PF(this, int, 144))
+    if (p != 0 && p->owner != this->owner)
         p = 0;
     int bad = 0;
     if (p != 0) {
@@ -24,7 +24,7 @@ int G1CArmyC::f426b40(char *rec)
         Entity *e = g_5ae974.f4fbed0(0);
         if (e != 0) {
             do {
-                if (PF(e, int, 2208) == id && e->owner == PF(this, int, 144) && (PF(e, int, 96) & 0x8000) != 0)
+                if (PF(e, int, 2208) == id && e->owner == this->owner && (PF(e, int, 96) & 0x8000) != 0)
                     break;
                 e = g_5ae974.f4fbed0(LOM_PARG(e));
             } while (e != 0);

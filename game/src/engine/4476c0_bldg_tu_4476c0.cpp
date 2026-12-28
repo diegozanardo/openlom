@@ -2,6 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
+#include "../../include/lom/types/eng_unit.h"
 extern char g_5af194[];
 extern GameStateB9 g_5aa12c;
 extern VmQ *g_5a7b78;
@@ -71,7 +72,7 @@ void BldB9::f4476c0()
     }
     ((SlotQ *)(((char *)((lom_cld(8, &PF(this, int, 144)))) + lom_uslot_off(sel))))->f52b090(1, 1);
     {
-        int pi = PF(te, int, 2380);
+        int pi = ((EngUnit *)te)->orig_owner;
         if (pi >= 0 && pi < 16)
             pl = (char *)&g_5af194 + pi * LOM_PLSTRIDE;
         else
@@ -86,7 +87,7 @@ void BldB9::f4476c0()
         if (q != 0) {
             if (PF(q, int, LOM_SZ(0xc, 12)) > 0x50)
                 PF(q, int, LOM_SZ(0xc, 12)) = 0x50;
-            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, PF(te, int, 2380)); }
+            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, ((EngUnit *)te)->orig_owner); }
             { VmQ *vm = g_5a7b78; do { ScriptValue _v; _v.tag = (1); lom_sv_put(_v, ((*(int *)((char *)((lom_cld(8, &PF(this, int, 144)))) + (((144) + 0 * (int)sizeof(char))))))); int _n = (vm)->sp; if (_n != 0) { _n--; (vm)->sp = _n; (vm)->stack[_n] = _v; } else { (vm)->throw_error(3); } } while (0); }
             { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, 0); }
             g_5a7b78->f4d09a0(g_5a7d0c, LOM_GPAY(g_5a7d10), -3);

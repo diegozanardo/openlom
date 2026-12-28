@@ -14,7 +14,7 @@ int ArmyT::army_tu_414e50(unsigned mask, int *out)
     int n = 0;
     unsigned m = mask;
     *out = -1;
-    int cnt = f4c;
+    int cnt = unit_count;
     if (cnt > 0) {
         int c = cnt;
         do {
@@ -44,18 +44,18 @@ int ArmyT::army_tu_414e50(unsigned mask, int *out)
     PF(e, char, 2396) = f5c8;
     int k = 0;
     m = mask;
-    if (f4c > 0) {
+    if (unit_count > 0) {
         int *q = &slots[0].w[(12)];
         do {
             if ((m & 1) == 0) {
                 Entity *t = g_state.map.table.find_transient(id, k);
                 Slot4c *sp = (Slot4c *)(q - (12));
-                e->slots[e->f4c] = *sp;
+                e->slots[e->unit_count] = *sp;
                 if (t) {
                     lom_cst(8, &(PF(t, int, 136)),  (lom_cld(8, &(e->id))));
-                    lom_cst(8, &(t->owner),  (lom_cld(8, &(e->f4c))));
+                    lom_cst(8, &(t->owner),  (lom_cld(8, &(e->unit_count))));
                 }
-                e->f4c++;
+                e->unit_count++;
                 q[(-2)] = 0;
                 lom_cst(8, &(q[0]),  (0));
                 q[(-4)] = 0;
@@ -64,9 +64,9 @@ int ArmyT::army_tu_414e50(unsigned mask, int *out)
             m >>= 1;
             q += (30);
             k++;
-        } while (k < f4c);
+        } while (k < unit_count);
     }
-    int total = f4c;
+    int total = unit_count;
     int i = 0;
     int kk = 0;
     Slot4c *p = &slots[0];
@@ -75,15 +75,15 @@ int ArmyT::army_tu_414e50(unsigned mask, int *out)
             if (p->w[0] < 0) {
                 int t = i + 1;
                 Slot4c *r = p;
-                if (t < f4c) {
+                if (t < unit_count) {
                     do {
                         *r = r[1];
                         t++;
                         r++;
-                    } while (t < f4c);
+                    } while (t < unit_count);
                 }
-                f4c--;
-                Slot4c *last = &slots[f4c];
+                unit_count--;
+                Slot4c *last = &slots[unit_count];
                 lom_cst(8, &(last->w[(10)]),  (0));
                 lom_cst(8, &(last->w[(12)]),  (0));
                 lom_cst(8, &(last->w[(8)]),  (0));

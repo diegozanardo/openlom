@@ -2,6 +2,7 @@
 #include "../../include/lom/game/battle/army_orders.h"
 #include "../../include/lom/types/c_g5pktd.h"
 #include "../../include/lom/types/c_g1bt.h"
+#include "../../include/lom/types/army_unit.h"
 struct G1AQr5 {
     int f489b70(void *) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");
 };
@@ -24,18 +25,18 @@ int G1AGs5::army_post_command_4052d0(int id, int cmd, int arg, int loc, char fla
         Entity *u = g_state.find(id, 0);
         switch (k) {
         case 0:
-            PF(u, char, 376) = (char)cmd;
+            ((ArmyUnit *)u)->command = (char)cmd;
             PF(u, char, 377) = flag;
-            PF(u, short, 378) = (short)arg;
+            ((ArmyUnit *)u)->command_arg = (short)arg;
             return 1;
         case 1:
-            PF(u, char, 376) = (char)cmd;
-            PF(u, short, 378) = (short)loc;
+            ((ArmyUnit *)u)->command = (char)cmd;
+            ((ArmyUnit *)u)->command_arg = (short)loc;
             PF(u, char, 377) = flag;
             return 1;
         default:
-            PF(u, char, 376) = (char)cmd;
-            PF(u, short, 378) = (short)0xffff;
+            ((ArmyUnit *)u)->command = (char)cmd;
+            ((ArmyUnit *)u)->command_arg = (short)0xffff;
             PF(u, char, 377) = flag;
             return 1;
         }

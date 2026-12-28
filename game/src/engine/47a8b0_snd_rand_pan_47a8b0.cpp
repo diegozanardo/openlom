@@ -30,7 +30,7 @@ enum {
 };
 void G4CSndObj::f47a8b0(int i, int x)
 {
-    if (PF(this, void *, 5512) != 0 && g_rec_5a8078[g_5a7d8c].state == 2 && PF(this, int, 5428) > -0x9c4) {
+    if (this->f13b4 != 0 && g_rec_5a8078[g_5a7d8c].state == 2 && this->f1374 > -0x9c4) {
         D1SnI *ref = (D1SnI *)f780;
         if (ref != 0) {
             unsigned st;

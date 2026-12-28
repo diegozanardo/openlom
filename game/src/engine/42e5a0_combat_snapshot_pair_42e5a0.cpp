@@ -83,6 +83,57 @@ static void g1d_hook(int *h, int *e, int *sl, int *un, int newslot)
 }
 #ifdef __LP64__
 extern ScriptValue lom_autocalc_proc;
+extern "C" void SDL_Log(const char *fmt, ...);
+extern char g_lom_pair[] __asm__("_g_5adc50");
+extern int g_lom_level __asm__("_g_5af0f4");
+/* f00 is the unit type, f04 hit points, f08 the stored strength, f10 experience in 8.8. */
+struct LomSlot {
+    int f00; char gap0[4]; int f04; char gap1[4]; int f08; int f0c; int f10;
+    void *def, *eff;
+    int f1c; char gap2[4]; int f20;
+    char gap3[4]; unsigned flags;
+};
+static void ac_put(char *line, int cap, const char *fmt, ...)
+{
+    int n = (int)__builtin_strlen(line);
+    __builtin_va_list ap;
+    __builtin_va_start(ap, fmt);
+    __builtin_vsnprintf(line + n, (size_t)(cap - n), fmt, ap);
+    __builtin_va_end(ap);
+}
+/* Reads fields only: the script getters clear army flags, recompute hit points and run script procedures. */
+static void ac_side(char *line, int cap, int id, const char *name, int *alive)
+{
+    ArmyUnit *u = ((GameState *)&g_5aa12c)->lookup_unit(id, 0x7f);
+    *alive = 0;
+    if (!u)
+        return;
+    ac_put(line, cap, " | %s owner %d%s units %d:", name, u->owner,
+           u->owner == g_5a7d90[g_5a7d8c].f0 ? " human" : "", u->unit_count);
+    for (int i = 0; i < u->unit_count && i < 15; i++) {
+        const LomSlot &r = *(const LomSlot *)&u->slots[i];
+        int fate = -1;
+        ((G1DArmyPair *)g_lom_pair)->f42f480(id == -13 ? 0 : 1, i, &fate);
+        if (fate == 0 || fate == 4)
+            ++*alive;
+        ac_put(line, cap, " [type %d hp %d xp %d stored_str %d flags %u fate %d]", r.f00, r.f04, r.f10 >> 8, r.f08, r.flags, fate);
+    }
+}
+void lom_autocalc_logged(GameScript *vm)
+{
+    static char line[6000];
+    int a = 0, d = 0;
+    line[0] = 0;
+    ArmyUnit *site = ((GameState *)&g_5aa12c)->lookup_unit(-14, 0x7f);
+    ac_put(line, sizeof line, "autocalc: difficulty %d site %d", g_lom_level, site ? site->location : -1);
+    ac_side(line, sizeof line, -13, "before attacker", &a);
+    ac_side(line, sizeof line, -14, "before defender", &d);
+    vm->exec_checked(lom_autocalc_proc.tag, LOM_SVV(lom_autocalc_proc), 0);
+    ac_side(line, sizeof line, -13, "after attacker", &a);
+    ac_side(line, sizeof line, -14, "after defender", &d);
+    ac_put(line, sizeof line, " | winner %s", a && !d ? "attacker" : d && !a ? "defender" : "neither");
+    SDL_Log("%s", line);
+}
 #endif
 int G1DSn3::combat_snapshot_pair_42e5a0(G1DVm3 *vm, int p2)
 {
@@ -317,7 +368,7 @@ bad1:
             lom_cst(8, &(me[(20)]),  (-13));
             lom_cst(8, &(me[(624)]),  (-14));
 #ifdef __LP64__
-            vm->exec_checked(lom_autocalc_proc.tag, LOM_SVV(lom_autocalc_proc), 0);
+            lom_autocalc_logged(vm);
 #else
             vm->exec_checked(me[0xc30 / 4], LOM_SVI32(me[0xc34 / 4]), 0);
 #endif

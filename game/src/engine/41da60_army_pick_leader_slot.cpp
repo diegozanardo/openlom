@@ -23,39 +23,39 @@ void ArmyH::army_pick_leader_slot()
 {
     int i;
     lom_cst(8, &(PF(this, int, 160)),  (-1));
-    for (i = 0; i < PF(this, int, 152); i++) {
+    for (i = 0; i < this->unit_count; i++) {
         if (((Ent *)((char *)this + (384)))[i].id >= 0 && ((Sl *)&((Ent *)((char *)this + (384)))[i])->f415470() != 0) {
             lom_cst(8, &(PF(this, int, 160)),  (i));
             break;
         }
     }
-    if (PF(this, int, 160) < 0) {
-        for (i = 0; i < PF(this, int, 152); i++) {
+    if (this->cur < 0) {
+        for (i = 0; i < this->unit_count; i++) {
             if (((Sl *)&((Ent *)((char *)this + (384)))[i])->f525f10() != 0) {
                 lom_cst(8, &(PF(this, int, 160)),  (i));
                 break;
             }
         }
-        if (PF(this, int, 160) < 0) {
+        if (this->cur < 0) {
             int best;
-            for (i = 0; i < PF(this, int, 152); i++) {
-                if (((Sl *)&((Ent *)((char *)this + ( 384 )))[i])->f525fc0() >= 0 && (PF(this, int, 160) < 0 || ((Ent *)((char *)this + ( 384 )))[i].x > best)) {
+            for (i = 0; i < this->unit_count; i++) {
+                if (((Sl *)&((Ent *)((char *)this + ( 384 )))[i])->f525fc0() >= 0 && (this->cur < 0 || ((Ent *)((char *)this + ( 384 )))[i].x > best)) {
                     lom_cst(8, &(PF(this, int, 160)),  (i));
                     best = ((Ent *)((char *)this + (384)))[i].x;
                 }
             }
         }
     }
-    if (PF(this, int, 160) < 0) {
+    if (this->cur < 0) {
         int best;
         int j;
-        for (j = 0; j < PF(this, int, 152); j++) {
-            if (PF(this, int, 160) < 0 || ((Ent *)((char *)this + ( 384 )))[j].x > best) {
+        for (j = 0; j < this->unit_count; j++) {
+            if (this->cur < 0 || ((Ent *)((char *)this + ( 384 )))[j].x > best) {
                 lom_cst(8, &(PF(this, int, 160)),  (j));
                 best = ((Ent *)((char *)this + (384)))[j].x;
             }
         }
-        if (PF(this, int, 160) < 0) {
+        if (this->cur < 0) {
             Tc tab[15];
             int n = 0;
             int top = 1;

@@ -576,7 +576,7 @@ struct __attribute__((aligned(8))) G2aObj {
     char pad0[0x28];
     char lom_gap_0[40]; short f28;
     char pad1[0x4c - 0x2a];
-    char lom_gap_1[36]; int f4c;
+    char lom_gap_1[36]; int unit_count;
 };
 struct __attribute__((aligned(8))) G2aUnit {
     char pad0[0x28];

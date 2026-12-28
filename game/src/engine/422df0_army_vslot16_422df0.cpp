@@ -35,7 +35,7 @@ int ArmyC::vslot16(int *p)
     r = 0;
     if (((ArmyUnit *)this)->f4c1cf0())
         return 0;
-    for (i = 0; i < f4c; i++) {
+    for (i = 0; i < unit_count; i++) {
         if (((Q *)&slots[i])->a(id, i, t)) {
             for (k = 0; k < 5; k++)
                 p[k] += t[k];

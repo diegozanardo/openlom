@@ -31,7 +31,7 @@ int CT::army_tu_41d2f0(ArmyA *e, int no)
     if (e->owner == no)
         return 1;
 #ifdef __LP64__
-    for (int i = 0; i < e->f4c; i++) {
+    for (int i = 0; i < e->unit_count; i++) {
         G12Sl *s = (G12Sl *)lom_urow(e, i);
         if (s->f525f10()) {
             s->f525f40(0);
@@ -74,7 +74,7 @@ int CT::army_tu_41d2f0(ArmyA *e, int no)
         Tb *tab = (Tb *)&g_state.map.table;
         if (po) {
             signed char c = e->army().f5ac;
-            if (c >= 0 && c < po->f4c) {
+            if (c >= 0 && c < po->unit_count) {
                 Entity *x = tab->f4fbe60(0, 0);
                 int found = 0;
                 while (x) {
@@ -91,7 +91,7 @@ int CT::army_tu_41d2f0(ArmyA *e, int no)
                         if (x->owner == po->owner && x != e) {
                             int ok = 0;
                             int j = 0;
-                            int n = po->f4c;
+                            int n = po->unit_count;
                             if (n > 0) {
                                 int v = PF(x, int, 440);
                                 char *q = (char *)po + (440);
@@ -119,17 +119,17 @@ int CT::army_tu_41d2f0(ArmyA *e, int no)
         if (pn) {
             int a = pn->f4154a0();
             int b = pn->f415430();
-            int cnt = pn->f4c;
+            int cnt = pn->unit_count;
             if (cnt - a - b < 9 && cnt < 15) {
                 pn->slots[cnt] = e->slots[0];
-                pn->f4c++;
+                pn->unit_count++;
                 pn->f415c20(0, -1);
                 Entity *x = tab->f4fbe60(0, 0);
                 while (x) {
                     if (x->owner == pn->owner || x == e) {
                         int ok = 0;
                         int j = 0;
-                        int n = pn->f4c;
+                        int n = pn->unit_count;
                         if (n > 0) {
                             int v = PF(x, int, 440);
                             char *q = (char *)pn + (440);

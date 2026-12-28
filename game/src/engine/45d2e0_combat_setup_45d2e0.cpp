@@ -16,7 +16,7 @@ struct __attribute__((aligned(8))) UQ {
 char lom_gap_0[44]; };
 struct AQ {
     Blk44 base;
-    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  f4c; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
+    int f44; char lom_gap_0[4]; int  f48; char lom_gap_1[4]; int  unit_count; char lom_gap_2[4]; int  f50; char lom_gap_3[4]; int  f54; char lom_gap_4[4]; int  f58; char lom_gap_5[4]; int  f5c; int  f60; int  f64;
     Blk58 blk68;
     int fc0;
     UQ slots[15];
@@ -292,9 +292,9 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
     k3 = (BQ *)find(idB, 3);
     if (k3 != 0) {
         k3->f344 = ( lom_cld ( 8 , & EF(int, 29528 ) ));
-        if (PF(k3, Entity *, 136) != 0)
+        if (k3->city_army != 0)
             lom_delete(PF(k3, Entity *, 136));
-        PF(k3, Entity *, 136) = 0;
+        k3->city_army = 0;
     }
     lom_cst(8, &((*(int *)((char *)this + (24312)))),  (-1));
     lom_cst(8, &((*(int *)((char *)this + (24320)))),  (-1));
@@ -338,17 +338,17 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
             h->f4c2450();
             EF(int, 4944) = -1;
         }
-        if (0 < ((AQ *)((char *)this + (19480)))->f4c)
+        if (0 < ((AQ *)((char *)this + (19480)))->unit_count)
             ((AQ *)((char *)this + (19480)))->f4c2450();
     } else if (p1->f48 == ownA) {
-        do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+        do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
         if (hid != -1 && (h = (AQ *)find(hid, 0)) != 0) {
             lom_cst(8, &(h->f5b0),  ((lom_cld(8, &((((AQ *)((char *)this + (2568))))->base.d[(20)])))));
             h->f410af0(-1);
             p1->f4c1c20(h);
             p1->f420630();
         }
-        if (0 < ((AQ *)((char *)this + (19480)))->f4c) {
+        if (0 < ((AQ *)((char *)this + (19480)))->unit_count) {
             if (hid == -1) {
                 m = (AQ *)find(((((AQ *)((char *)this + (19480))))->base.d[(20)]), 0);
             L45db70:
@@ -366,7 +366,7 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
                 h = (AQ *)find(hid, 0);
                 bad = false;
                 if (h != 0 && m != 0) {
-                    if (h->f5b8 != m->f48 || 3 < m->f4c + h->f4c)
+                    if (h->f5b8 != m->f48 || 3 < m->unit_count + h->unit_count)
                         bad = true;
                     if (bad) {
                         h->f4c2450();
@@ -404,14 +404,14 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
             EF(int, 7360) = -1;
         }
     } else {
-        do { AQ *_d = (((AQ *)((char *)this + (4984)))); AQ *_s = (lk); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+        do { AQ *_d = (((AQ *)((char *)this + (4984)))); AQ *_s = (lk); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
         if (h2 != -1 && (h = (AQ *)find(h2, 0)) != 0) {
             lom_cst(8, &(h->f5b0),  ((lom_cld(8, &((((AQ *)((char *)this + (4984))))->base.d[(20)])))));
             h->f410af0(-1);
             lk->f4c1c20(h);
             lk->f420630();
         }
-        if (0 < ((AQ *)((char *)this + (17064)))->f4c) {
+        if (0 < ((AQ *)((char *)this + (17064)))->unit_count) {
             if (h2 == -1) {
                 m = (AQ *)find(((((AQ *)((char *)this + (17064))))->base.d[(20)]), 0);
                 if ((((m)->base.d[(24)]) & 0x1c00000) != 0)
@@ -429,7 +429,7 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
                 h = (AQ *)find(h2, 0);
                 bad = false;
                 if (h != 0 && m != 0) {
-                    if (h->f5b8 != m->f48 || 3 < m->f4c + h->f4c)
+                    if (h->f5b8 != m->f48 || 3 < m->unit_count + h->unit_count)
                         bad = true;
                     if (bad) {
                         h->f4c2450();
@@ -463,12 +463,12 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
             if (p1 != 0) {
                 f45cea0(k3, p1, 1);
                 p1 = PF(k3, AQ *, 136);
-                do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+                do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
                 lom_cst(8, &((*(int *)((char *)this + (24312)))),  ((lom_cld(8, &((p1)->base.d[(20)])))));
                 lom_cst(8, &((*(int *)((char *)this + (24320)))),  (-1));
             }
         } else if ((((obj)->base.d[(24)]) & 0x400) == 0) {
-            do { AQ *_d = (((AQ *)((char *)this + (4984)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+            do { AQ *_d = (((AQ *)((char *)this + (4984)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
         } else if (lk == 0 || (((lk)->base.d[(24)]) & 0x400) != 0) {
             lom_cst(8, &(((obj)->base.d[(24)])),  (((obj)->base.d[(24)]) & 0xffbfffff));
 #ifdef __LP64__
@@ -481,14 +481,14 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
             r = m->f413180(((m)->base.d[(14)]));
             ((MPQ *)((char *)this + (29616)))->f4a6dd0(m, ((m)->base.d[(14)]), r);
             obj = PF(k3, AQ *, 136);
-            do { AQ *_d = (((AQ *)((char *)this + (14648)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+            do { AQ *_d = (((AQ *)((char *)this + (14648)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
             PF(k3, AQ *, 136) = 0;
             if (p1 == 0) {
                 k3->f68 = -1;
             } else {
                 f45cea0(k3, p1, 1);
                 p1 = PF(k3, AQ *, 136);
-                do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+                do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
             }
         }
     }
@@ -515,7 +515,7 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
         obj->f415a60();
     }
     n = 0;
-    if (0 < ((AQ *)((char *)this + (7400)))->f4c) {
+    if (0 < ((AQ *)((char *)this + (7400)))->unit_count) {
         do {
             UQ *u = &((AQ *)((char *)this + (7400)))->slots[n];
             if (u->f525f10() != 0)
@@ -525,24 +525,24 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
                 if (t != 0) {
                     i = 0;
                     int got = -1;
-                    if (0 < ((AQ *)((char *)this + (4984)))->f4c) {
+                    if (0 < ((AQ *)((char *)this + (4984)))->unit_count) {
                         do {
                             if (((AQ *)((char *)this + (4984)))->slots[i].f529140() != 0) {
                                 got = lom_cld(8, &(((AQ *)((char *)this + (4984)))->slots[i].d[(14)]));
                                 break;
                             }
                             i++;
-                        } while (i < ((AQ *)((char *)this + (4984)))->f4c);
+                        } while (i < ((AQ *)((char *)this + (4984)))->unit_count);
                     }
                     t[3] = got;
                     t[2] = lom_cld(8, &(((AQ *)((char *)this + (4984)))->f48));
                 }
             }
             n++;
-        } while (n < ((AQ *)((char *)this + (7400)))->f4c);
+        } while (n < ((AQ *)((char *)this + (7400)))->unit_count);
     }
     n = 0;
-    if (0 < ((AQ *)((char *)this + (9816)))->f4c) {
+    if (0 < ((AQ *)((char *)this + (9816)))->unit_count) {
         do {
             UQ *u = &((AQ *)((char *)this + (9816)))->slots[n];
             if (u->f525f10() != 0)
@@ -552,21 +552,21 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
                 if (t != 0) {
                     i = 0;
                     int got = -1;
-                    if (0 < ((AQ *)((char *)this + (2568)))->f4c) {
+                    if (0 < ((AQ *)((char *)this + (2568)))->unit_count) {
                         do {
                             if (((AQ *)((char *)this + (2568)))->slots[i].f529140() != 0) {
                                 got = lom_cld(8, &(((AQ *)((char *)this + (2568)))->slots[i].d[(14)]));
                                 break;
                             }
                             i++;
-                        } while (i < ((AQ *)((char *)this + (2568)))->f4c);
+                        } while (i < ((AQ *)((char *)this + (2568)))->unit_count);
                     }
                     t[3] = got;
                     t[2] = lom_cld(8, &(((AQ *)((char *)this + (2568)))->f48));
                 }
             }
             n++;
-        } while (n < ((AQ *)((char *)this + (9816)))->f4c);
+        } while (n < ((AQ *)((char *)this + (9816)))->unit_count);
     }
     {
         char *pl = (((((AQ *)((char *)this + (2568)))->f48) < 0 || (((AQ *)((char *)this + (2568)))->f48) > 15) ? (char *)0 : (char *)this + ((lom_ix((((AQ *)((char *)this + (2568)))->f48) * 0x1d84) - 0) / 7556 * 8384 + 0) + (32256));
@@ -579,39 +579,39 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
     if (EF(int, 29320) == 0 && EF(int, 29328) != 0) {
         n = 0;
         EF(int, 29320) = 1;
-        if (0 < ((AQ *)((char *)this + (2568)))->f4c) {
+        if (0 < ((AQ *)((char *)this + (2568)))->unit_count) {
             do {
                 if (((AQ *)((char *)this + (2568)))->slots[n].f525f10() != 0)
                     EF(int, 29320) = 0;
                 n++;
-            } while (n < ((AQ *)((char *)this + (2568)))->f4c);
+            } while (n < ((AQ *)((char *)this + (2568)))->unit_count);
         }
         n = 0;
-        if (0 < ((AQ *)((char *)this + (12232)))->f4c) {
+        if (0 < ((AQ *)((char *)this + (12232)))->unit_count) {
             do {
                 if (((AQ *)((char *)this + (12232)))->slots[n].f525f10() != 0)
                     EF(int, 29320) = 0;
                 n++;
-            } while (n < ((AQ *)((char *)this + (12232)))->f4c);
+            } while (n < ((AQ *)((char *)this + (12232)))->unit_count);
         }
     }
     if (EF(int, 29324) == 0 && EF(int, 29332) != 0) {
         n = 0;
         EF(int, 29324) = 1;
-        if (0 < ((AQ *)((char *)this + (4984)))->f4c) {
+        if (0 < ((AQ *)((char *)this + (4984)))->unit_count) {
             do {
                 if (((AQ *)((char *)this + (4984)))->slots[n].f525f10() != 0)
                     EF(int, 29324) = 0;
                 n++;
-            } while (n < ((AQ *)((char *)this + (4984)))->f4c);
+            } while (n < ((AQ *)((char *)this + (4984)))->unit_count);
         }
         n = 0;
-        if (0 < ((AQ *)((char *)this + (14648)))->f4c) {
+        if (0 < ((AQ *)((char *)this + (14648)))->unit_count) {
             do {
                 if (((AQ *)((char *)this + (14648)))->slots[n].f525f10() != 0)
                     EF(int, 29324) = 0;
                 n++;
-            } while (n < ((AQ *)((char *)this + (14648)))->f4c);
+            } while (n < ((AQ *)((char *)this + (14648)))->unit_count);
         }
     }
     f50ba00();
@@ -623,41 +623,41 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
     f45d090(((AQ *)((char *)this + (17064))));
     f45d090(((AQ *)((char *)this + (19480))));
     if (flag != 0) {
-        if (-1 < ((((AQ *)((char *)this + (2568))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (2568)))->f4c)) {
+        if (-1 < ((((AQ *)((char *)this + (2568))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (2568)))->unit_count)) {
             do {
                 ((AQ *)((char *)this + (2568)))->slots[n].f428720(((((AQ *)((char *)this + (2568))))->base.d[(20)]), n);
                 n++;
-            } while (n < ((AQ *)((char *)this + (2568)))->f4c);
+            } while (n < ((AQ *)((char *)this + (2568)))->unit_count);
         }
-        if (-1 < ((((AQ *)((char *)this + (4984))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (4984)))->f4c)) {
+        if (-1 < ((((AQ *)((char *)this + (4984))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (4984)))->unit_count)) {
             do {
                 ((AQ *)((char *)this + (4984)))->slots[n].f428720(((((AQ *)((char *)this + (4984))))->base.d[(20)]), n);
                 n++;
-            } while (n < ((AQ *)((char *)this + (4984)))->f4c);
+            } while (n < ((AQ *)((char *)this + (4984)))->unit_count);
         }
-        if (-1 < ((((AQ *)((char *)this + (12232))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (12232)))->f4c)) {
+        if (-1 < ((((AQ *)((char *)this + (12232))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (12232)))->unit_count)) {
             do {
                 ((AQ *)((char *)this + (12232)))->slots[n].f428720(((((AQ *)((char *)this + (12232))))->base.d[(20)]), n);
                 n++;
-            } while (n < ((AQ *)((char *)this + (12232)))->f4c);
+            } while (n < ((AQ *)((char *)this + (12232)))->unit_count);
         }
-        if (-1 < ((((AQ *)((char *)this + (14648))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (14648)))->f4c)) {
+        if (-1 < ((((AQ *)((char *)this + (14648))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (14648)))->unit_count)) {
             do {
                 ((AQ *)((char *)this + (14648)))->slots[n].f428720(((((AQ *)((char *)this + (14648))))->base.d[(20)]), n);
                 n++;
-            } while (n < ((AQ *)((char *)this + (14648)))->f4c);
+            } while (n < ((AQ *)((char *)this + (14648)))->unit_count);
         }
-        if (-1 < ((((AQ *)((char *)this + (17064))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (17064)))->f4c)) {
+        if (-1 < ((((AQ *)((char *)this + (17064))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (17064)))->unit_count)) {
             do {
                 ((AQ *)((char *)this + (17064)))->slots[n].f428720(((((AQ *)((char *)this + (17064))))->base.d[(20)]), n);
                 n++;
-            } while (n < ((AQ *)((char *)this + (17064)))->f4c);
+            } while (n < ((AQ *)((char *)this + (17064)))->unit_count);
         }
-        if (-1 < ((((AQ *)((char *)this + (19480))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (19480)))->f4c)) {
+        if (-1 < ((((AQ *)((char *)this + (19480))))->base.d[(20)]) && (n = 0, 0 < ((AQ *)((char *)this + (19480)))->unit_count)) {
             do {
                 ((AQ *)((char *)this + (19480)))->slots[n].f428720(((((AQ *)((char *)this + (19480))))->base.d[(20)]), n);
                 n++;
-            } while (n < ((AQ *)((char *)this + (19480)))->f4c);
+            } while (n < ((AQ *)((char *)this + (19480)))->unit_count);
         }
     }
     ((ETQ *)((char *)this + (29656)))->f4fc2a0();
@@ -696,25 +696,25 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
             sp++;
         } while (n < 10);
     }
-    tot = ((AQ *)((char *)this + (4984)))->f4c + ((AQ *)((char *)this + (19480)))->f4c + ((AQ *)((char *)this + (9816)))->f4c + ((AQ *)((char *)this + (14648)))->f4c;
+    tot = ((AQ *)((char *)this + (4984)))->unit_count + ((AQ *)((char *)this + (19480)))->unit_count + ((AQ *)((char *)this + (9816)))->unit_count + ((AQ *)((char *)this + (14648)))->unit_count;
     if (tsp != 0) {
         if (0 < tot) {
             EF(int, 168088) = 3;
             if (lk != 0 || p1 == 0 || bad) {
                 if (tsp->f50c7f0() == 0) {
                     if (EF(int, 168936) == 0) {
-                        if (p1 == 0 && lk == 0 && ((AQ *)((char *)this + (12232)))->f4c == 0)
+                        if (p1 == 0 && lk == 0 && ((AQ *)((char *)this + (12232)))->unit_count == 0)
                             EXEC(EF(unsigned, 166688), EF(int, 166696));
                         else
                             EXEC(EF(unsigned, 166720), EF(int, 166728));
-                    } else if (((AQ *)((char *)this + (2568)))->f4c == 0 && ((AQ *)((char *)this + (4984)))->f4c == 0) {
-                        if (((AQ *)((char *)this + (12232)))->f4c == 0)
+                    } else if (((AQ *)((char *)this + (2568)))->unit_count == 0 && ((AQ *)((char *)this + (4984)))->unit_count == 0) {
+                        if (((AQ *)((char *)this + (12232)))->unit_count == 0)
                             EXEC(EF(unsigned, 166688), EF(int, 166696));
                         else
                             EXEC(EF(unsigned, 166720), EF(int, 166728));
-                    } else if (((AQ *)((char *)this + (12232)))->f4c == 0) {
-                        if (((AQ *)((char *)this + (14648)))->f4c == 0 || ((AQ *)((char *)this + (19480)))->f4c != 0 || ((AQ *)((char *)this + (9816)))->f4c != 0 || ((AQ *)((char *)this + (4984)))->f4c != 0) {
-                            if (((AQ *)((char *)this + (2568)))->f4c == 0 || ((AQ *)((char *)this + (4984)))->f4c != 0)
+                    } else if (((AQ *)((char *)this + (12232)))->unit_count == 0) {
+                        if (((AQ *)((char *)this + (14648)))->unit_count == 0 || ((AQ *)((char *)this + (19480)))->unit_count != 0 || ((AQ *)((char *)this + (9816)))->unit_count != 0 || ((AQ *)((char *)this + (4984)))->unit_count != 0) {
+                            if (((AQ *)((char *)this + (2568)))->unit_count == 0 || ((AQ *)((char *)this + (4984)))->unit_count != 0)
                                 EXEC(EF(unsigned, 166656), EF(int, 166664));
                             else
                                 EXEC(EF(unsigned, 166640), EF(int, 166648));
@@ -746,7 +746,7 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
                         } while (n < tsp->cnt);
                     }
                     tsp->f5c = lom_cld(8, &(((AQ *)((char *)this + (2568)))->f48));
-                    if (((AQ *)((char *)this + (14648)))->f4c == 0 || ((AQ *)((char *)this + (19480)))->f4c != 0 || ((AQ *)((char *)this + (9816)))->f4c != 0 || ((AQ *)((char *)this + (4984)))->f4c != 0)
+                    if (((AQ *)((char *)this + (14648)))->unit_count == 0 || ((AQ *)((char *)this + (19480)))->unit_count != 0 || ((AQ *)((char *)this + (9816)))->unit_count != 0 || ((AQ *)((char *)this + (4984)))->unit_count != 0)
                         EXEC(EF(unsigned, 166640), EF(int, 166648));
                     else
                         EXEC(EF(unsigned, 166704), EF(int, 166712));
@@ -761,7 +761,7 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
                     p1->f4225a0(tsp, 1);
                     p1 = (AQ *)tsp->f58;
                 }
-                do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+                do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (p1); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
                 lom_cst(8, &((*(int *)((char *)this + (24312)))),  ((lom_cld(8, &((p1)->base.d[(20)])))));
                 lom_cst(8, &((*(int *)((char *)this + (24320)))),  (-1));
             }
@@ -787,12 +787,12 @@ int GsF::combat_45d2e0(int idA, int idB, void *flag, int u4, int u5, short *p6, 
             EXEC(EF(unsigned, 166640), EF(int, 166648));
             p1->f4225a0(k2, 1);
             obj = PF(k2, AQ *, 144);
-            do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+            do { AQ *_d = (((AQ *)((char *)this + (2568)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
             lom_cst(8, &((*(int *)((char *)this + (24312)))),  ((lom_cld(8, &((obj)->base.d[(20)])))));
             lom_cst(8, &((*(int *)((char *)this + (24320)))),  (-1));
             f45d090(((AQ *)((char *)this + (2568))));
         } else {
-            do { AQ *_d = (((AQ *)((char *)this + (4984)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->f4c),  (lom_cld(8, &(_s->f4c)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
+            do { AQ *_d = (((AQ *)((char *)this + (4984)))); AQ *_s = (obj); _d->base = _s->base; lom_cst(8, &(_d->base.d[(22)]),  (0)); lom_cst(8, &(_d->f44),  (lom_cld(8, &(_s->f44)))); lom_cst(8, &(_d->f48),  (lom_cld(8, &(_s->f48)))); lom_cst(8, &(_d->unit_count),  (lom_cld(8, &(_s->unit_count)))); lom_cst(8, &(_d->f50),  (lom_cld(8, &(_s->f50)))); lom_cst(8, &(_d->f54),  (lom_cld(8, &(_s->f54)))); lom_cst(8, &(_d->f58),  (lom_cld(8, &(_s->f58)))); _d->f5c = _s->f5c; _d->f60 = _s->f60; _d->f64 = _s->f64; _d->blk68 = _s->blk68; _d->fc0 = _s->fc0; for (int _i = 0; _i < 15; _i++) _d->slots[_i] = _s->slots[_i]; lom_cst(8, &(_d->f538),  (lom_cld(8, &(_s->f538)))); _d->f53c = _s->f53c; _d->f540 = _s->f540; _d->f544 = _s->f544; _d->f548 = _s->f548; _d->f54c = _s->f54c; _d->f550 = _s->f550; _d->f554 = _s->f554; _d->f558 = _s->f558; _d->blk55c = _s->blk55c; _d->blk568 = _s->blk568; lom_cst(8, &(_d->f58c),  (lom_cld(8, &(_s->f58c)))); _d->f590 = _s->f590; _d->f594 = _s->f594; lom_cst(8, &(_d->f598),  (lom_cld(8, &(_s->f598)))); _d->f59c = _s->f59c; _d->f5a0 = _s->f5a0; _d->f5a4 = _s->f5a4; _d->f5a8 = _s->f5a8; _d->f5ac = _s->f5ac; lom_cst(8, &(_d->f5b0),  (lom_cld(8, &(_s->f5b0)))); _d->f5b4 = _s->f5b4; _d->f5b8 = _s->f5b8; _d->f5bc = _s->f5bc; _d->f5c0 = _s->f5c0; _d->f5c4 = _s->f5c4; _d->f5c8 = _s->f5c8; _d->f5cc = _s->f5cc; _d->f5d0 = _s->f5d0; _d->f5d4 = _s->f5d4; _d->f5d8 = _s->f5d8; } while (0);
             EXEC(EF(unsigned, 166656), EF(int, 166664));
         }
     }
@@ -804,14 +804,14 @@ L45fc89:
     if (-1 < sel) {
         n = -1;
         if (g_5a7d90[g_5a7d8c].f0 == ((AQ *)((char *)this + (2568)))->f48) {
-            if (((AQ *)((char *)this + (2568)))->f4c < 1) {
-                if (0 < ((AQ *)((char *)this + (12232)))->f4c)
+            if (((AQ *)((char *)this + (2568)))->unit_count < 1) {
+                if (0 < ((AQ *)((char *)this + (12232)))->unit_count)
                     n = (lom_cld(8, &((((AQ *)((char *)this + (12232))))->base.d[(20)])));
             } else {
                 n = (lom_cld(8, &((((AQ *)((char *)this + (2568))))->base.d[(20)])));
             }
-        } else if (((AQ *)((char *)this + (4984)))->f4c < 1) {
-            if (0 < ((AQ *)((char *)this + (14648)))->f4c)
+        } else if (((AQ *)((char *)this + (4984)))->unit_count < 1) {
+            if (0 < ((AQ *)((char *)this + (14648)))->unit_count)
                 n = (lom_cld(8, &((((AQ *)((char *)this + (14648))))->base.d[(20)])));
         } else {
             n = (lom_cld(8, &((((AQ *)((char *)this + (4984))))->base.d[(20)])));
@@ -820,10 +820,10 @@ L45fc89:
     }
     g_5a9ddc.f4ba870();
     f53a090(g_583ff8, "Combat outcome: turn %d player %d vs %d\r\n", (*(int *)((char *)this + (32140))), ((AQ *)((char *)this + (2568)))->f48, ((AQ *)((char *)this + (4984)))->f48);
-    f53a090(g_583ff8, "Survivors: atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (2568)))->f4c, ((((AQ *)((char *)this + (2568))))->base.d[(20)]), ((AQ *)((char *)this + (4984)))->f4c, ((((AQ *)((char *)this + (4984))))->base.d[(20)]));
-    f53a090(g_583ff8, "Dead:      atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (7400)))->f4c, ((((AQ *)((char *)this + (7400))))->base.d[(20)]), ((AQ *)((char *)this + (9816)))->f4c, ((((AQ *)((char *)this + (9816))))->base.d[(20)]));
-    f53a090(g_583ff8, "Retreated: atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (12232)))->f4c, ((((AQ *)((char *)this + (12232))))->base.d[(20)]), ((AQ *)((char *)this + (14648)))->f4c, ((((AQ *)((char *)this + (14648))))->base.d[(20)]));
-    f53a090(g_583ff8, "Prisoner:  atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (17064)))->f4c, ((((AQ *)((char *)this + (17064))))->base.d[(20)]), ((AQ *)((char *)this + (19480)))->f4c, ((((AQ *)((char *)this + (19480))))->base.d[(20)]));
+    f53a090(g_583ff8, "Survivors: atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (2568)))->unit_count, ((((AQ *)((char *)this + (2568))))->base.d[(20)]), ((AQ *)((char *)this + (4984)))->unit_count, ((((AQ *)((char *)this + (4984))))->base.d[(20)]));
+    f53a090(g_583ff8, "Dead:      atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (7400)))->unit_count, ((((AQ *)((char *)this + (7400))))->base.d[(20)]), ((AQ *)((char *)this + (9816)))->unit_count, ((((AQ *)((char *)this + (9816))))->base.d[(20)]));
+    f53a090(g_583ff8, "Retreated: atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (12232)))->unit_count, ((((AQ *)((char *)this + (12232))))->base.d[(20)]), ((AQ *)((char *)this + (14648)))->unit_count, ((((AQ *)((char *)this + (14648))))->base.d[(20)]));
+    f53a090(g_583ff8, "Prisoner:  atk units=%2d id=%3d, def units=%2d id=%3d\r\n", ((AQ *)((char *)this + (17064)))->unit_count, ((((AQ *)((char *)this + (17064))))->base.d[(20)]), ((AQ *)((char *)this + (19480)))->unit_count, ((((AQ *)((char *)this + (19480))))->base.d[(20)]));
     char *plA = (((((AQ *)((char *)this + (2568)))->f48) < 0 || (((AQ *)((char *)this + (2568)))->f48) > 15) ? (char *)0 : (char *)this + ((lom_ix((((AQ *)((char *)this + (2568)))->f48) * 0x1d84) - 0) / 7556 * 8384 + 0) + (32256));
     char *plB = (((((AQ *)((char *)this + (4984)))->f48) < 0 || (((AQ *)((char *)this + (4984)))->f48) > 15) ? (char *)0 : (char *)this + ((lom_ix((((AQ *)((char *)this + (4984)))->f48) * 0x1d84) - 0) / 7556 * 8384 + 0) + (32256));
     int o1, o2, o3, o4;

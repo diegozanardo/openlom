@@ -10,7 +10,7 @@ struct Self : Map {
 };
 void Self::fn_4a6e90(int a, int r, lom_iptr arg, int (*cb)(lom_uptr, lom_iptr))
 {
-    int w = PF(this, int, 196);
+    int w = this->lw;
     if (r < 0)
         r = -r;
     int x1 = r + a % w;
@@ -18,7 +18,7 @@ void Self::fn_4a6e90(int a, int r, lom_iptr arg, int (*cb)(lom_uptr, lom_iptr))
     int y0 = a / w - r;
     a = r + a / w;
     r = x1;
-    if (PF(this, int, 24) == 0) {
+    if (this->wrap == 0) {
         if (x0 < 0)
             x0 = 0;
         if (y0 < 0)
@@ -26,8 +26,8 @@ void Self::fn_4a6e90(int a, int r, lom_iptr arg, int (*cb)(lom_uptr, lom_iptr))
         if (w <= x1)
             x1 = w - 1;
         r = x1;
-        if (PF(this, int, 200) <= a)
-            a = PF(this, int, 200) - 1;
+        if (this->lh <= a)
+            a = this->lh - 1;
     }
     for (;; x0++) {
         if (r < x0)

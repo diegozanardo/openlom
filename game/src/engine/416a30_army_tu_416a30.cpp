@@ -6,7 +6,7 @@ struct ArmyH : ArmyA {
 };
 int ArmyH::army_tu_416a30()
 {
-    for (int i = 0; i < f4c; i++)
+    for (int i = 0; i < unit_count; i++)
         if (((G12Sl *)&slots[i])->f525f10())
             return 1;
     return 0;

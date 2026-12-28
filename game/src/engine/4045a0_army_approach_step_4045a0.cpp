@@ -2,6 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_g1bt.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/army_order.h"
 struct Qe {
     int f4205e0() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
     int f420600() __asm__("__ZN6ArmySl16army_slot_420600Ev");
@@ -20,7 +21,7 @@ void ArmyH::army_approach_step_4045a0(Entity *a)
         range = ((Qe *)a)->f420600();
     else
         range = 1;
-    Entity *t = g_state.find(class_id, 0);
+    Entity *t = g_state.find(((ArmyOrder *)this)->target, 0);
     if (t != 0) {
         if (((G1BT *)t)->combat_unit_blocked_flags_407d50() != 0)
             return;

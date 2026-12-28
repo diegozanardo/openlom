@@ -1,4 +1,3 @@
-#include <SDL3/SDL_stdinc.h>
 #include <windows.h>
 #include <io.h>
 #include <stdio.h>
@@ -7,6 +6,7 @@
 #include <wchar.h>
 #include <dlfcn.h>
 #include <execinfo.h>
+#include <SDL3/SDL_stdinc.h>
 
 int dladdr(const void *addr, Dl_info *info)
 {
@@ -84,6 +84,8 @@ int setenv(const char *name, const char *value, int overwrite)
     return _putenv_s(name, value) ? -1 : 0;
 }
 
+int unsetenv(const char *name) { return _putenv_s(name, "") ? -1 : 0; }
+
 void *_Znwm(size_t n)
 {
     void *p = malloc(n ? n : 1);
@@ -142,20 +144,23 @@ static void open_log(void)
     wcscat(dir, L"\\lomse");
     CreateDirectoryW(dir, 0);
     wcscat(dir, L"\\lomse.log");
-    _wfreopen(dir, L"w", stderr);
-    _wfreopen(dir, L"a", stdout);
+    if (_wfreopen(dir, L"w", stderr))
+        setvbuf(stderr, 0, _IONBF, 0);
+    if (_wfreopen(dir, L"a", stdout))
+        setvbuf(stdout, 0, _IONBF, 0);
+}
+
+/* SDL3.dll allocates from msvcrt and the game from ucrt; priority 101 runs this before anything that can allocate through SDL. */
+__attribute__((constructor(101))) static void lom_one_heap(void)
+{
+    SDL_SetMemoryFunctions(malloc, calloc, realloc, free);
 }
 
 __attribute__((constructor)) static void lom_install_crash_handler(void)
 {
     ULONG reserve = 1 << 16;
-    /* SDL3.dll links msvcrt and the game ucrt; blocks cross over (operator new freed by SDL_free), so both must share one heap */
-    SDL_SetMemoryFunctions(malloc, calloc, realloc, free);
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     open_log();
-    /* unbuffered, the runtime issues one WriteFile per character and stalls the game; exit and report() flush */
-    setvbuf(stderr, 0, _IOFBF, 1 << 16);
-    setvbuf(stdout, 0, _IOFBF, 1 << 16);
     SetThreadStackGuarantee(&reserve);
     SetUnhandledExceptionFilter(on_exception);
     signal(SIGABRT, on_abort);
@@ -190,11 +195,27 @@ static const char *widen(const char *f, char *buf, size_t cap)
     return out;
 }
 
+/* __mingw_vfprintf writes an unbuffered stream one character at a time, so the text is built first and written once. */
 int lom_fmt_vfprintf(FILE *fp, const char *f, va_list ap)
 {
-    char buf[512];
+    char buf[512], text[1024];
     const char *w = widen(f, buf, sizeof buf);
-    int r = __mingw_vfprintf(fp, w, ap);
+    char *out = text;
+    va_list again;
+    va_copy(again, ap);
+    int r = __mingw_vsnprintf(text, sizeof text, w, ap);
+    if (r >= (int)sizeof text) {
+        out = (char *)malloc((size_t)r + 1);
+        if (out)
+            __mingw_vsnprintf(out, (size_t)r + 1, w, again);
+    }
+    if (!out)
+        r = -1;
+    else if (r > 0 && fwrite(out, 1, (size_t)r, fp) != (size_t)r)
+        r = -1;
+    va_end(again);
+    if (out != text)
+        free(out);
     if (w != buf && w != f)
         free((void *)w);
     return r;

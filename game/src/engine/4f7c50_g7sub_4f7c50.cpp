@@ -322,43 +322,43 @@ void G7Sub::f4f7c50(void *fp)
             }
         } while (++i <= PF(this, int, 48));
     }
-    if (PF(&A0, int, 152) != 0)
+    if ((&A0)->unit_count != 0)
         cnt++;
-    if (PF(&B0, int, 152) != 0)
+    if ((&B0)->unit_count != 0)
         cnt++;
-    if (PF(&C, int, 152) != 0)
+    if ((&C)->unit_count != 0)
         cnt++;
-    if (PF(&D, int, 152) != 0)
+    if ((&D)->unit_count != 0)
         cnt++;
-    if (PF(&E, int, 152) != 0)
+    if ((&E)->unit_count != 0)
         cnt++;
-    if (PF(&F, int, 152) != 0)
+    if ((&F)->unit_count != 0)
         cnt++;
-    if (PF(&G, int, 152) != 0)
+    if ((&G)->unit_count != 0)
         cnt++;
-    if (PF(&H, int, 152) != 0)
+    if ((&H)->unit_count != 0)
         cnt++;
     eng_fwrite(&cnt, 4, 1, fp);
     zero = 0;
-    if (PF(&A0, int, 152) != 0) {
+    if ((&A0)->unit_count != 0) {
         ((ArmyC *)&A0)->army_tu_415c20_2(g_5ccd70, 0);
         g7_put(&A0, fp, &zero);
     }
-    if (PF(&B0, int, 152) != 0) {
+    if ((&B0)->unit_count != 0) {
         ((ArmyC *)&B0)->army_tu_415c20_2(g_5cce24, 1);
         g7_put(&B0, fp, &zero);
     }
-    if (PF(&C, int, 152) != 0)
+    if ((&C)->unit_count != 0)
         g7_put(&C, fp, &zero);
-    if (PF(&D, int, 152) != 0)
+    if ((&D)->unit_count != 0)
         g7_put(&D, fp, &zero);
-    if (PF(&E, int, 152) != 0)
+    if ((&E)->unit_count != 0)
         g7_put(&E, fp, &zero);
-    if (PF(&F, int, 152) != 0)
+    if ((&F)->unit_count != 0)
         g7_put(&F, fp, &zero);
-    if (PF(&G, int, 152) != 0)
+    if ((&G)->unit_count != 0)
         g7_put(&G, fp, &zero);
-    if (PF(&H, int, 152) != 0)
+    if ((&H)->unit_count != 0)
         g7_put(&H, fp, &zero);
     eng_fwrite(g_5ccd70, 0xb4, 1, fp);
     eng_fwrite(g_5cce24, 0xb4, 1, fp);

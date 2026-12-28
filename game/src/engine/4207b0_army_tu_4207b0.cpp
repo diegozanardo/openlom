@@ -12,7 +12,7 @@ unsigned ArmyH::army_tu_4207b0(unsigned mask)
     int cntB = 0;
     int cntC = 0;
     int i = 0;
-    if (PF(this, int, 152) > 0) {
+    if (this->unit_count > 0) {
         char *p = (char *)this + (384);
         do {
             if ((mask & (1 << i)) != 0) {
@@ -30,7 +30,7 @@ unsigned ArmyH::army_tu_4207b0(unsigned mask)
             }
             i++;
             p += (120);
-        } while (i < PF(this, int, 152));
+        } while (i < this->unit_count);
     }
     unsigned r = 0;
     if (cntA <= sumA)

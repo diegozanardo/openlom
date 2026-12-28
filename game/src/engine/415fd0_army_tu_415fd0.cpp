@@ -111,30 +111,30 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
         return 0;
     f41efa0(2);
     int i = 0;
-    if (f4c > 0) {
+    if (unit_count > 0) {
         char *p = (char *)this + (432);
         do {
             Entity *e = ((Tb *)&g_state.map.table)->f4f6590(id, i);
-            *(Slot4c *)(USLOT(o, o->f4c)) = *(Slot4c *)(p - ( 48 ));
+            *(Slot4c *)(USLOT(o, o->unit_count)) = *(Slot4c *)(p - ( 48 ));
             *(long *)(p - (8)) = 0;
             lom_cst(8, &(*(int *)p),  (0));
             *(long *)(p - (16)) = 0;
             if (e) {
                 lom_cst(8, &(PF(e, int, 136)),  ((lom_cld(8, &o->id))));
-                lom_cst(8, &(e->owner),  ((lom_cld(8, &o->f4c))));
+                lom_cst(8, &(e->owner),  ((lom_cld(8, &o->unit_count))));
             }
-            o->f4c++;
+            o->unit_count++;
             i++;
             p += (120);
-        } while (i < f4c);
+        } while (i < unit_count);
     }
-    PF(this, unsigned, 96) &= 0x9fffefff;
-    lom_cst(8, &(f4c),  (0));
+    this->flags &= 0x9fffefff;
+    lom_cst(8, &(unit_count),  (0));
     f5cc = 0;
-    PF(o, unsigned, 96) &= 0xffffefff;
+    o->flags &= 0xffffefff;
     o->f415a60();
     o->f415c20(0, -1);
-    PF(o, unsigned, 96) &= 0x9fffffff;
+    o->flags &= 0x9fffffff;
     int a = o->f550;
     o->f5cc = 0;
     if ((a >= 0 || f550 >= 0) && a != f550) {
@@ -180,7 +180,7 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
     }
     int sel;
     int fl = 0;
-    if (owner == ((R1k *)g_5a7d90)[g_5a7d8c].state && (PF(this, unsigned, 96) & 0x20)) {
+    if (owner == ((R1k *)g_5a7d90)[g_5a7d8c].state && (this->flags & 0x20)) {
         sel = ( lom_cld ( 8 , & id ));
         fl = 1;
     } else
@@ -188,18 +188,18 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
     ((GS3 *)&g_state)->f483be0(this);
     f526300(o);
     o->vslot11();
-    if ((PF(o, unsigned, 96) & 0x80000) != 0 && o->f550 >= 0) {
+    if ((o->flags & 0x80000) != 0 && o->f550 >= 0) {
         int own = o->owner;
         Pl *pl = (own >= 0 && own < 16) ? (Pl *)&g_state.players[own] : 0;
         if (pl != 0)
             pl->army_helper_4bb120(o);
     }
-    if ((PF(o, unsigned, 96) & 0x200000) != 0) {
+    if ((o->flags & 0x200000) != 0) {
         Tb *t = (Tb *)&g_state.map.table;
         Entity *e = t->f4fbe60(0, 0);
         int found = 0;
         while (e) {
-            if (e != (Entity *)o && e->owner == o->owner && (PF(e, unsigned, 96) & 0x100000) && e->army().f548 == o->location) {
+            if (e != (Entity *)o && e->owner == o->owner && (e->flags & 0x100000) && e->army().f548 == o->location) {
                 found = 1;
                 break;
             }
@@ -212,12 +212,12 @@ int ArmyW::army_tu_415fd0(ArmyW *o)
             else if (o->f41b670())
                 o->f420b80(s->location, 0x10040, -1, o->f54c, o->f550, 0);
             else
-                PF(o, unsigned, 96) |= 2;
+                o->flags |= 2;
         }
     }
     if (sel >= 0)
         ((D2Bw *)&((R1k *)g_5a7d90)[g_5a7d8c])->bt_swap(sel, o->id);
-    if (o->owner == ((R1k *)g_5a7d90)[g_5a7d8c].state && ((PF(o, unsigned, 96) & 0x20) || fl))
+    if (o->owner == ((R1k *)g_5a7d90)[g_5a7d8c].state && ((o->flags & 0x20) || fl))
         g_5a7b78->exec_checked(g_5a7bf4, LOM_GPAY(g_5a7bf8), 0);
     g_5a9ddc.f4ba870();
     return 1;

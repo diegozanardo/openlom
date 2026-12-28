@@ -434,6 +434,7 @@ int lom_ansi_to_utf8(const char *ansi, char *out, size_t n);
 int lom_name_invalid(const char *path);
 int lom_dir_create(const char *path);
 int lom_path_remove(const char *path);
+int lom_path_rename(const char *from, const char *to);
 int lom_path_resolve(const char *path, char *out, size_t out_size);
 void lom_path_force_fold(lom_bool on);
 lom_find *lom_find_open(const char *pattern, lom_dirent *first, int *err);

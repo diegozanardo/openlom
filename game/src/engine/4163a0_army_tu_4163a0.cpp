@@ -10,11 +10,11 @@ struct ArmyH : ArmyA {
 int ArmyH::army_tu_4163a0(Slot4c *s)
 {
     vslot14();
-    int n = f4c;
+    int n = unit_count;
     if (n >= 15)
         return -1;
     slots[n] = *s;
-    f4c++;
+    unit_count++;
     if (((Q *)this)->a())
         vslot11();
     return n;

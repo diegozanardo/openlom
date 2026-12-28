@@ -147,7 +147,7 @@ ArmyC *G1DArmyPair::f42f630(int p1, int side, int kind, int *buf, ArmyC *out, in
     if (kind == 1) {
         army = out;
     } else {
-        army = new ArmyC(PF(h, int, 144));
+        army = new ArmyC(h->f48);
         if (army == 0) {
             OutputDebugStringA("Insufficient memory to add army\r\n");
             return 0;

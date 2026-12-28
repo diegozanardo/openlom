@@ -20,11 +20,11 @@ G10Fe *G10Fl::find_4fbe60(G10Fe *after, int key)
     G10Fe **a = arr;
     G10Fe *e = after;
     if (a != 0) {
-        int i = e == 0 ? lo : PF((Entity *)e, int, 80) + 1;
+        int i = e == 0 ? lo : ((Entity *)e)->id + 1;
         int h = hi;
         while (i <= h) {
             e = a[i];
-            if (e != 0 && PF((Entity *)e, int, 8) == key) {
+            if (e != 0 && ((Entity *)e)->class_id == key) {
                 int off = i * 4;
                 lom_cst(8, &((*(int *)((char *)((Entity *)a[i]) + (80)))),  (i));
                 return arr[i];

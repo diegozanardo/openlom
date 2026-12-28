@@ -71,7 +71,7 @@ int CityQ::f44ee90(PI k, int a, int b)
     if (k >= 0 && k < 0x15) {
         if (k >= 9) {
             int i28 = PF(this, int, 80);
-            BldgC tmp(PF(this, int, 176), PF(this, int, 188), PF(this, int, 200), k, a, i28, i28, i28);
+            BldgC tmp(this->f68, this->f74, this->f80, k, a, i28, i28, i28);
             Entity *ent;
             PF(&tmp, int, 80) = ( lom_cld ( 8 , & PF(this, int, 80 ) ));
             tmp.f44 = 0;
@@ -91,8 +91,8 @@ int CityQ::f44ee90(PI k, int a, int b)
             } else {
                 int xy[2];
                 Pl43c s;
-                int loc = PF(this, int, 56);
-                PF(&tmp, int, 56) = loc;
+                int loc = this->loc1c;
+                (&tmp)->loc1c = loc;
                 PF(&tmp, int, 192) = loc;
                 ((BldSite *)&tmp)->f43e680(xy, k);
                 s.x = xy[0];

@@ -29,7 +29,7 @@ void ArmyV::army_tu_415c20(PT *p, int own)
     int i, j;
     for (j = 0; j < 32; j++)
         ord[j] = -1;
-    for (i = 0; i < f4c; i++) {
+    for (i = 0; i < unit_count; i++) {
         SQ *s = (SQ *)&slots[i];
         if (s->f525fc0() != -1) {
             if (ord[0] < 0) {
@@ -109,7 +109,7 @@ void ArmyV::army_tu_415c20(PT *p, int own)
             dst++;
         }
     }
-    for (i = 0; i < f4c; i++) {
+    for (i = 0; i < unit_count; i++) {
         slots[i] = *(Slot4c *)&tmp.slots[i];
         lom_cst(8, &((*(int *)((char *)(&tmp.slots[i]) + (32)))),  (0));
         lom_cst(8, &((*(int *)((char *)(&tmp.slots[i]) + (40)))),  (0));

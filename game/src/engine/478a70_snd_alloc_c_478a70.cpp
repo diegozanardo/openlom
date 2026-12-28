@@ -7,7 +7,7 @@ struct D1Snd : G4CSndObj {
 int D1Snd::snd_alloc_c_478a70(int id)
 {
     int i;
-    if (PF(this, void *, 5512) == 0)
+    if (this->f13b4 == 0)
         return -1;
     int *p;
     for (i = 0, p = (int *)((char *)this + (2024)); i < 5; i++, p += 7) {

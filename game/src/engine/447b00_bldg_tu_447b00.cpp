@@ -64,7 +64,7 @@ void BldgPr::bldg_tu_447b00()
     ArmyUnit *a = stationed_army();
     if (a == 0)
         return;
-    for (int k = 0; k < stationed_army()->f4c; k++) {
+    for (int k = 0; k < stationed_army()->unit_count; k++) {
         a = stationed_army();
         PrSlot *s = (PrSlot *)&a->slots[k];
         int di = s->def;

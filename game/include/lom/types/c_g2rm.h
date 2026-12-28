@@ -14,7 +14,7 @@ static_assert(sizeof(G2rM) == 120, "");
 static_assert(__builtin_offsetof(G2rM, fc) == 20, "");
 struct __attribute__((aligned(8))) G2rGrp {
     char p[0x4c];
-    char lom_gap_0[76]; int f4c;
+    char lom_gap_0[76]; int unit_count;
     char lom_gap_1[4]; char q[0xc4 - 0x50];
     char lom_gap_2[108]; G2rM fc4[1];
     int f4c1c50() __asm__("__ZN5G8Ent7f4c1c50Ev");

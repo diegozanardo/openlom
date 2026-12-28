@@ -110,7 +110,7 @@ static int32_t g_dirty;
 static uint32_t g_last_present;
 static uintptr_t g_owner;
 static int32_t g_prim_locks;
-static const uint32_t g_present_ms = 100;
+static uint32_t g_present_ms = 100;
 static int g_nowin;
 
 #define INC(p) __atomic_add_fetch((p), 1, __ATOMIC_SEQ_CST)
@@ -210,19 +210,24 @@ int lom_native_scroll_due(void)
     return 1;
 }
 
-void lom_native_dd_tick(void)
+static void show_frame(const void *from)
 {
-    if (!g_frame || !__atomic_exchange_n(&g_dirty, 0, __ATOMIC_SEQ_CST)) return;
-    g_last_present = lom_ticks_peek();
     if (getenv("LOM_PRESENT_TRACE")) {
         Dl_info di;
-        present_trace(dladdr(__builtin_return_address(0), &di) && di.dli_sname ? di.dli_sname : "?");
+        present_trace(dladdr(from, &di) && di.dli_sname ? di.dli_sname : "?");
     }
     if (lom_gfx_ensure(headless() != 0, !env_on("LOM_T4_LINEAR")) == LOM_OK) lom_present(g_frame);
     else if (!g_nowin) {
         g_nowin = 1;
         unsup("present-no-window", 0);
     }
+}
+
+void lom_native_dd_tick(void)
+{
+    if (!g_frame || !__atomic_exchange_n(&g_dirty, 0, __ATOMIC_SEQ_CST)) return;
+    g_last_present = lom_ticks_peek();
+    show_frame(__builtin_return_address(0));
 }
 
 static void flush_due(int force)
@@ -234,6 +239,12 @@ static void flush_due(int force)
 }
 
 void lom_native_dd_flush(int force) { flush_due(force); }
+
+__attribute__((disable_tail_calls)) void lom_native_dd_closing(void)
+{
+    if (!g_frame || !g_dirty || g_owner != self_id() || g_prim_locks > 0) return;
+    show_frame((const void *)lom_native_dd_closing);
+}
 
 static void dd_enter(void) { flush_due(0); }
 
@@ -981,6 +992,8 @@ int32_t lom_native_DirectDrawCreate(void *guid, void **out, void *outer)
     o->vt = com_dd_vt;
     o->ref = 1;
     lom_game_host_flush = lom_native_dd_flush;
+    const char *ms = getenv("LOM_PRESENT_MS");
+    if (ms && ms[0]) g_present_ms = (uint32_t)strtoul(ms, NULL, 10);
     *out = o;
     return DD_OK;
 }
@@ -1646,8 +1659,11 @@ void lom_vmt_name(const char *name, int depth, int idx)
     e->depth = depth;
     e->na = idx;
 }
+
+const char *lom_script_error_text;
 void lom_vmt_err(int code, const char *text)
 {
+    lom_script_error_text = text;
     if (!vmt_on_()) return;
     vmt_ent *e = &vmt_ring[vmt_rn++ % 200];
     memset(e, 0, sizeof *e);

@@ -7,10 +7,10 @@ struct Self : ArmyA {
 int Self::army_tu_4219a0()
 {
     int i, sum;
-    if (!f4c)
+    if (!unit_count)
         return 0;
     sum = 0;
-    for (i = 0; i < f4c; i++)
+    for (i = 0; i < unit_count; i++)
         sum += ((G12Sl *)&slots[i])->f521f30();
-    return sum / f4c;
+    return sum / unit_count;
 }

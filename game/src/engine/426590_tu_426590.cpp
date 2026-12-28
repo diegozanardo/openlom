@@ -10,7 +10,7 @@ void G1CArmyC::f426590(int n, unsigned mask)
         do {
             int i = 0;
             done = 1;
-            if (0 < PF(this, int, 152)) {
+            if (0 < this->unit_count) {
                 G1CSlotQ *s = (G1CSlotQ *)&slots[0];
                 do {
                     int lo, hi;
@@ -40,7 +40,7 @@ void G1CArmyC::f426590(int n, unsigned mask)
 #else
                     s++;
 #endif
-                } while (i < PF(this, int, 152));
+                } while (i < this->unit_count);
             }
         } while (done == 0);
     }

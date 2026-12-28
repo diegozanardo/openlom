@@ -12,7 +12,7 @@ extern int g_5a7bf4;
 extern int g_5a7bf8;
 int G1CArmyC::f422e90(int a, int b)
 {
-    if (a < 0 || b < 0 || a == b || a >= f4c || b >= f4c)
+    if (a < 0 || b < 0 || a == b || a >= unit_count || b >= unit_count)
         return 0;
     G1CSlotL *pa = (G1CSlotL *)&slots[a];
     G1CSlotL tmp = *pa;

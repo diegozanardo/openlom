@@ -6,7 +6,7 @@ struct ArmyH : ArmyA {
 };
 int ArmyH::army_tu_414be0(unsigned mask)
 {
-    for (int i = 0; i < f4c; i++) {
+    for (int i = 0; i < unit_count; i++) {
         if (mask & (1 << i)) {
             if (!((G11Id *)&slots[i])->f521e30())
                 return 0;

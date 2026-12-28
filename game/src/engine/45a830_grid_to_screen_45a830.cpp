@@ -40,8 +40,8 @@ int D1VGrid::grid_to_screen_45a830(int *px, int *py)
     double ang = atan2(ry, rx);
     float r0 = (float)sqrt(rx * rx + ry * ry);
     volatile float *pr = &r0;
-    *px = (int)(cos(ang) * ((100.0f / w) * *pr) + 50.0);
-    *py = (int)(sin(ang) * ((100.0f / h) * *pr) + 50.0);
+    *px = (int)(cos(ang) * ((100.0 / w) * *pr) + 50.0);
+    *py = (int)(sin(ang) * ((100.0 / h) * *pr) + 50.0);
     if (*px < 0)
         *px = 0;
     else if (*px >= 100)

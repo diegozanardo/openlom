@@ -1,6 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
+#include "../../include/lom/types/eng_unit.h"
 struct ArmyH : ArmyUnit {
     int army_tu_415770(ArmyH *o);
 };
@@ -17,7 +18,7 @@ int ArmyH::army_tu_415770(ArmyH *o)
         b += ((ArmyUnit *)this)->army_tu_415430();
         if (b > 3)
             return 4;
-        if (f4c - b - a + o->f4c > 9)
+        if (unit_count - b - a + o->unit_count > 9)
             return 5;
         if (a > 0 && b > a)
             return 6;
@@ -29,9 +30,9 @@ int ArmyH::army_tu_415770(ArmyH *o)
             s += PF(v, int, 152);
         if (s > 3)
             return 10;
-        if (u != 0 && v != 0 && PF(u, int, 2380) != PF(v, int, 2380))
+        if (u != 0 && v != 0 && ((EngUnit *)u)->orig_owner != ((EngUnit *)v)->orig_owner)
             return 7;
-        if (a > 0 && a * 3 < s - b - a + f4c + o->f4c)
+        if (a > 0 && a * 3 < s - b - a + unit_count + o->unit_count)
             return 8;
         if (((ArmyUnit *)this)->army_tu_4155c0() != 0 && ((ArmyUnit *)o)->army_tu_4155c0() != 0)
             return -1;
