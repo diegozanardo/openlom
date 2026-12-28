@@ -275,12 +275,18 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
     out->panel_y0 = LOM_PANEL_H;
     out->panel_y1 = -1;
     const lom_ui_rect *src = out->src;
+    /* A dialog that was closed kept its old letters: rows are only compared while it is open. */
+    static lom_ui_rect last[MAX_UI];
+    static int last_n;
+    bool moved = n != last_n || SDL_memcmp(src, last, sizeof *src * (size_t)n);
+    SDL_memcpy(last, src, sizeof *src * (size_t)n);
+    last_n = n;
     SDL_memcpy(base, frame, sizeof map);
     for (int i = 0; i < n; i++) {
         out->y0[i] = H;
         out->y1[i] = -1;
         for (int y = src[i].t; y <= src[i].b; y++) {
-            bool changed = lom_text_row[y];
+            bool changed = moved || lom_text_row[y];
             for (int x = src[i].l; x <= src[i].r; x++) {
                 size_t at = (size_t)y * W + (size_t)x;
                 /* The cursor is only on the frame. The game can also show a frame where the map was redrawn and the dialog not yet. */
