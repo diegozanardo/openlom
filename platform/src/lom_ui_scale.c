@@ -276,14 +276,24 @@ static int full_screen(const lom_ui_rect *r, int n)
 /* Such a screen fills the height. */
 static float grow(int full) { return full >= 0 ? H / 480.0f / SCALE : 1; }
 
-static void grow_all(float (*dst)[4], int n, float g)
+static void grow_all(const lom_ui_rect *src, float (*dst)[4], int n, float g)
 {
     for (int i = 0; i < n; i++) {
+        /* What stands on the bottom edge stays on it. */
+        float y = SCALE > 1 && (dst[i][1] - (float)src[i].t * SCALE) / (1 - SCALE) > H * 0.9f ? H : H / 2.0f;
         dst[i][0] = W / 2.0f + (dst[i][0] - W / 2.0f) * g;
-        dst[i][1] = H / 2.0f + (dst[i][1] - H / 2.0f) * g;
+        dst[i][1] = y + (dst[i][1] - y) * g;
         dst[i][2] *= g;
         dst[i][3] *= g;
     }
+}
+
+/* The box of a label darkens the map of the frame, which is not at the zoom of the shown map: it is a shadow, the letters are solid. */
+static uint8_t label_pixel(uint16_t f, uint16_t m, uint16_t *p)
+{
+    bool darker = f >> 11 <= m >> 11 && (f >> 5 & 63) <= (m >> 5 & 63) && (f & 31) <= (m & 31);
+    *p = darker ? 0 : f;
+    return darker ? 170 : 255;
 }
 
 void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_frame *out)
@@ -312,7 +322,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
                 uint8_t o = mask[y][x];
                 uint16_t p = o == 255 && frame[at] != map[y][x] ? frame[at] : o ? colour[y][x] : 0;
                 /* Above the stone of the panel there can be the label of a control. The map is never shown from here. */
-                if (!o && (i == label || (out->panel >= 0 && i >= out->panel && i < out->panel + LOM_PANEL_PARTS)) && frame[at] != map[y][x]) o = 255, p = frame[at];
+                if (!o && (i == label || (out->panel >= 0 && i >= out->panel && i < out->panel + LOM_PANEL_PARTS)) && frame[at] != map[y][x]) o = label_pixel(frame[at], map[y][x], &p);
                 changed |= p != keyed[y][x] || shown[y][x] != o;
                 keyed[y][x] = p;
                 shown[y][x] = o;
@@ -347,7 +357,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
     }
     SDL_memset(lom_text_row, 0, sizeof lom_text_row);
     out->full = full_screen(src, n);
-    grow_all(out->dst, n, grow(out->full));
+    grow_all(src, out->dst, n, grow(out->full));
     out->centre = centre;
     SDL_LockSpinlock(&U.lock);
     U.full = out->full;
@@ -361,7 +371,7 @@ static void unmap(int *x, int *y)
     float px = (float)*x + 0.5f, py = (float)*y + 0.5f;
     int n = get(src, dst, MAX_UI), panel = U.panel;
     float scale = SCALE * grow(U.full);
-    grow_all(dst, n, grow(U.full));
+    grow_all(src, dst, n, grow(U.full));
     for (int i = n - 1; i >= 0; i--) {
         const float *d = dst[i];
         if (px < d[0] || py < d[1] || px >= d[0] + d[2] || py >= d[1] + d[3]) continue;
@@ -405,7 +415,7 @@ void lom_ui_map(int *x, int *y)
     float z = lom_ui_map_zoom();
     int n = get(src, dst, MAX_UI);
     float scale = SCALE * grow(U.full);
-    grow_all(dst, n, grow(U.full));
+    grow_all(src, dst, n, grow(U.full));
     for (int i = n - 1; i >= 0; i--) {
         if (*x < src[i].l || *y < src[i].t || *x > src[i].r || *y > src[i].b || !mask[*y][*x]) continue;
         *x = (int)(dst[i][0] + ((float)(*x - src[i].l) + 0.5f) * scale);

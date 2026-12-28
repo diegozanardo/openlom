@@ -16,6 +16,7 @@ enum { NONE, OLD, NEW }; /* NEW: drawn since begin */
 static uint8_t has[H][W];
 static uint16_t under[H][W]; /* the frame where a letter was drawn, one bit flipped until the end: what differs was painted over it */
 static bool over[H][W];      /* painted over in the first pass; each pass flips another bit, so no colour passes for a letter in both */
+static bool hid[H][W]; /* the first pass found something painted between two lines */
 static uint32_t run[H * 2][W * 2]; /* the line being drawn */
 
 static struct {
@@ -130,7 +131,7 @@ static void mark(lom_ui_rect r)
     for (int j = r.t; j <= r.b; j++) {
         uint16_t *p = (uint16_t *)(D.pixels + (size_t)j * (size_t)D.pitch);
         for (int i = r.l; i <= r.r; i++)
-            if (!has[j][i] || p[i] != under[j][i]) has[j][i] = NEW, under[j][i] = p[i] ^= FLIP;
+            if (!has[j][i] || p[i] != under[j][i]) hid[j][i] |= has[j][i] && D.pass == 1, has[j][i] = NEW, under[j][i] = p[i] ^= FLIP;
         lom_text_row[j] = true;
     }
 }
@@ -198,7 +199,7 @@ bool lom_text_run(const lom_text_font *f, const unsigned char *s, int n, int x, 
     }
     for (int j = in.t; j <= in.b; j++) /* the same line drawn again does not get darker; a line that something was painted over goes away */
         for (int i = in.l; i <= in.r; i++) {
-            bool hidden = has[j / 2][i / 2] && ((uint16_t *)(D.pixels + (size_t)(j / 2) * (size_t)D.pitch))[i / 2] != under[j / 2][i / 2];
+            bool hidden = hid[j / 2][i / 2] || has[j / 2][i / 2] && ((uint16_t *)(D.pixels + (size_t)(j / 2) * (size_t)D.pitch))[i / 2] != under[j / 2][i / 2];
             if (hidden || run[j][i] >> 24 >= lom_text_px[j][i] >> 24) lom_text_px[j][i] = run[j][i];
             run[j][i] = 0;
         }
@@ -223,7 +224,7 @@ void lom_text_begin(void *pixels, int pitch, const lom_ui_rect *dirty, int n)
     for (int i = 0; i < n; i++)
         for (int y = dirty[i].t; y <= dirty[i].b; y++)
             for (int x = dirty[i].l; x <= dirty[i].r; x++) {
-                over[y][x] = false;
+                over[y][x] = hid[y][x] = false;
                 if (has[y][x]) wipe(y, x);
             }
 }

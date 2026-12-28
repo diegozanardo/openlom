@@ -44,6 +44,7 @@ extern Map g_5ae958;
 extern E1Ew g_5ae974;
 extern int g_5a79bc;
 extern int g_5a79c0;
+extern "C" int lom_view_mode(void);
 
 E1P2 *E1Ui::f472f90(int *cnt, unsigned a, unsigned b, E1Rc r, int c)
 {
@@ -108,6 +109,12 @@ E1P2 *E1Ui::f472f90(int *cnt, unsigned a, unsigned b, E1Rc r, int c)
     if (fr.bt >= LOM_SCREEN_H - LOM_PANEL_H && at >= 0 && at < 640) {
         lo = LOM_UI_X + (at < LOM_PANEL_CUT1 ? 0 : at < LOM_PANEL_CUT2 ? LOM_PANEL_CUT1 : LOM_PANEL_CUT2);
         hi = LOM_UI_X + (at < LOM_PANEL_CUT1 ? LOM_PANEL_CUT1 : at < LOM_PANEL_CUT2 ? LOM_PANEL_CUT2 : 640);
+    }
+    if (r.w > hi - lo) { /* wider than its part: above the panel */
+        enum { MAP = 2, BATTLE_PANEL_H = 125 };
+        cnt[0] = hi == LOM_UI_X + 640 ? hi - r.w : lo;
+        cnt[1] = LOM_SCREEN_H - (lom_view_mode() == MAP ? LOM_PANEL_H : BATTLE_PANEL_H) - r.h;
+        return (E1P2 *)cnt;
     }
     fr.qp = &q[0].w;
     fr.ap = fr.ab;
