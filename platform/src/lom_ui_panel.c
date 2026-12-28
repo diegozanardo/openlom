@@ -59,10 +59,15 @@ static const Art *art(int height)
     return a;
 }
 
-bool lom_panel_is(const lom_ui_rect *r)
+/* A portrait can stick out of the panel by a few pixels: r is cut back to the panel itself. */
+bool lom_panel_is(lom_ui_rect *r)
 {
+    enum { OUT = 24, L = (LOM_SCREEN_W - PW) / 2, BATTLE = 125 };
     int h = r->b - r->t + 1;
-    return GAP > 0 && r->r - r->l + 1 == PW && r->l == (LOM_SCREEN_W - PW) / 2 && r->b == LOM_SCREEN_H - 1 && h >= 120 && h <= PH && art(h)->h;
+    if (h > BATTLE && h <= BATTLE + OUT) h = BATTLE;
+    if (GAP <= 0 || r->l > L || r->l < L - OUT || r->r < L + PW - 1 || r->r > L + PW - 1 + OUT || r->b != LOM_SCREEN_H - 1 || h < 120 || h > PH || !art(h)->h) return false;
+    *r = (lom_ui_rect){L, r->b - h + 1, L + PW - 1, r->b};
+    return true;
 }
 
 bool lom_panel_solid(int x, int y) { return x >= 0 && x < LOM_PANEL_W && y >= 0 && y < PH && opacity[y][x]; }
@@ -97,7 +102,8 @@ void lom_panel_compose(const lom_ui_rect *panel, const lom_ui_rect *over, int n,
     const Art *a = art(h);
     int none = a->px[0][0], votes[256] = {0}, top = a->h - h; /* the bottom of the picture stands on the edge */
     uint16_t now[256] = {0};
-    if (h != height) SDL_memset(known, 0, sizeof known);
+    bool fresh = h != height;
+    if (fresh) SDL_memset(known, 0, sizeof known), SDL_memset(letters, 0, sizeof letters);
     height = h;
     for (int y = 0; y < h; y++)
         for (int c = 0; c < 3; c++)
@@ -129,13 +135,13 @@ void lom_panel_compose(const lom_ui_rect *panel, const lom_ui_rect *over, int n,
                 o = mask[sy][sx];
                 p = shown[sy][sx];
                 known[y][x] = true;
-                for (int j = 0; j < 2 && lom_text_row[sy]; j++) {
+                for (int j = 0; j < 2 && (fresh || lom_text_row[sy]); j++) {
                     text |= SDL_memcmp(&letters[y * 2 + j][i * 2], &lom_text_px[sy * 2 + j][sx * 2], 8) != 0;
                     SDL_memcpy(&letters[y * 2 + j][i * 2], &lom_text_px[sy * 2 + j][sx * 2], 8);
                 }
             } else if (y < h && !gap && known[y][x]) continue;
             else if (y < h && a->px[y + top][x] != none) o = 255, p = now[a->px[y + top][x]];
-            if (!text && strip[y][i] == p && opacity[y][i] == o) continue;
+            if (!fresh && !text && strip[y][i] == p && opacity[y][i] == o) continue;
             strip[y][i] = p;
             opacity[y][i] = o;
             y0 = SDL_min(y0, y);

@@ -12,7 +12,7 @@
 static struct {
     SDL_Window *win;
     SDL_Renderer *ren;
-    SDL_Texture *tex, *tex2x, *ui, *panel, *fog, *old;
+    SDL_Texture *tex, *tex2x, *ui, *panel, *fog, *old, *blur[4];
     lom_ui_frame f;
     bool init, nearest;
     uint64_t frames;
@@ -37,6 +37,10 @@ static void gfx_drop(void)
     if (G.panel) SDL_DestroyTexture(G.panel);
     if (G.fog) SDL_DestroyTexture(G.fog);
     if (G.old) SDL_DestroyTexture(G.old);
+    for (int i = 0; i < 4; i++) {
+        if (G.blur[i]) SDL_DestroyTexture(G.blur[i]);
+        G.blur[i] = NULL;
+    }
     G.tex2x = G.ui = G.panel = G.fog = G.old = NULL;
     if (G.ren) SDL_DestroyRenderer(G.ren);
     G.tex = NULL;
@@ -64,6 +68,7 @@ int lom_gfx_ensure(bool headless, bool nearest)
     SDL_SetTextureScaleMode(G.fog, SDL_SCALEMODE_LINEAR);
     G.old = SDL_CreateTexture(G.ren, SDL_PIXELFORMAT_XRGB8888, SDL_TEXTUREACCESS_TARGET, LOM_SCREEN_W, LOM_SCREEN_H);
     SDL_SetTextureBlendMode(G.old, SDL_BLENDMODE_BLEND);
+    for (int i = 0; i < 4; i++) G.blur[i] = SDL_CreateTexture(G.ren, SDL_PIXELFORMAT_XRGB8888, SDL_TEXTUREACCESS_TARGET, 128 >> i, 512 >> i);
     G.panel = SDL_CreateTexture(G.ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, LOM_PANEL_W * 2, LOM_PANEL_H * 2);
     SDL_SetTextureBlendMode(G.panel, SDL_BLENDMODE_BLEND);
     G.ui = SDL_CreateTexture(G.ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, LOM_SCREEN_W * 2, LOM_SCREEN_H * 2);
@@ -241,18 +246,25 @@ static void draw_fade(void)
         if (q[i].w > 0 && q[i].h > 0) SDL_RenderTexture(G.ren, G.old, &q[i], &q[i]);
 }
 
-/* Beside a whole screen: its mirror image, darker towards the edge */
+/* Beside a whole screen: its mirror image, too blurred to be read, darker towards the edge */
 static void draw_sides(void)
 {
     const lom_ui_rect *c = &G.f.centre;
     const float w = LOM_SCREEN_H * 4 / 3.0f, gap = (LOM_SCREEN_W - w) / 2, h = LOM_SCREEN_H;
     const float cut = gap * 640 * 2 / w;
+    SDL_Texture *target = SDL_GetRenderTarget(G.ren);
     SDL_SetRenderDrawColor(G.ren, 0, 0, 0, 255);
     SDL_RenderFillRect(G.ren, NULL);
     for (int right = 0; right < 2; right++) {
         SDL_FRect s = {right ? (float)(c->r + 1) * 2 - cut : (float)c->l * 2, (float)c->t * 2, cut, 960};
         SDL_FRect d = {right ? LOM_SCREEN_W - gap : 0, 0, gap, h}, edge = {right ? LOM_SCREEN_W - gap * 0.45f : 0, 0, gap * 0.45f, h};
-        SDL_RenderTextureRotated(G.ren, G.ui, &s, &d, 0, NULL, SDL_FLIP_HORIZONTAL);
+        for (int i = 0; i < 4; i++) { /* halved each time, so that every pixel counts */
+            SDL_FRect whole = {0, 0, (float)(128 >> i), (float)(512 >> i)}, from = {0, 0, whole.w * 2, whole.h * 2};
+            SDL_SetRenderTarget(G.ren, G.blur[i]);
+            SDL_RenderTexture(G.ren, i ? G.blur[i - 1] : G.ui, i ? &from : &s, &whole);
+        }
+        SDL_SetRenderTarget(G.ren, target);
+        SDL_RenderTextureRotated(G.ren, G.blur[3], NULL, &d, 0, NULL, SDL_FLIP_HORIZONTAL);
         const float in = right ? d.x : gap, out = right ? d.x + gap * 0.55f : gap * 0.45f;
         const SDL_FColor near = {0, 0, 0, 0.35f}, far = {0, 0, 0, 1};
         const SDL_Vertex v[4] = {{{in, 0}, near}, {{out, 0}, far}, {{out, h}, far}, {{in, h}, near}};

@@ -12,7 +12,8 @@ enum { W = LOM_SCREEN_W, H = LOM_SCREEN_H, ADAPT = 0 };
 
 uint32_t lom_text_px[H * 2][W * 2];
 bool lom_text_row[H];
-static bool has[H][W];
+enum { NONE, OLD, NEW }; /* NEW: drawn since begin */
+static uint8_t has[H][W];
 static uint16_t under[H][W]; /* the frame where a letter was drawn, one bit flipped until the end: what differs was painted over it */
 static bool over[H][W];      /* painted over in the first pass; each pass flips another bit, so no colour passes for a letter in both */
 static uint32_t run[H * 2][W * 2]; /* the line being drawn */
@@ -129,7 +130,7 @@ static void mark(lom_ui_rect r)
     for (int j = r.t; j <= r.b; j++) {
         uint16_t *p = (uint16_t *)(D.pixels + (size_t)j * (size_t)D.pitch);
         for (int i = r.l; i <= r.r; i++)
-            if (!has[j][i] || p[i] != under[j][i]) has[j][i] = true, under[j][i] = p[i] ^= FLIP;
+            if (!has[j][i] || p[i] != under[j][i]) has[j][i] = NEW, under[j][i] = p[i] ^= FLIP;
         lom_text_row[j] = true;
     }
 }
@@ -195,9 +196,10 @@ bool lom_text_run(const lom_text_font *f, const unsigned char *s, int n, int x, 
             px += advance(face_, z, c) * k;
         }
     }
-    for (int j = in.t; j <= in.b; j++) /* the same line drawn again does not get darker */
+    for (int j = in.t; j <= in.b; j++) /* the same line drawn again does not get darker; a line that something was painted over goes away */
         for (int i = in.l; i <= in.r; i++) {
-            if (run[j][i] >> 24 >= lom_text_px[j][i] >> 24) lom_text_px[j][i] = run[j][i];
+            bool hidden = has[j / 2][i / 2] && ((uint16_t *)(D.pixels + (size_t)(j / 2) * (size_t)D.pitch))[i / 2] != under[j / 2][i / 2];
+            if (hidden || run[j][i] >> 24 >= lom_text_px[j][i] >> 24) lom_text_px[j][i] = run[j][i];
             run[j][i] = 0;
         }
     mark(r);
@@ -206,7 +208,7 @@ bool lom_text_run(const lom_text_font *f, const unsigned char *s, int n, int x, 
 
 static void wipe(int y, int x)
 {
-    has[y][x] = false;
+    has[y][x] = NONE;
     lom_text_px[y * 2][x * 2] = lom_text_px[y * 2][x * 2 + 1] = lom_text_px[y * 2 + 1][x * 2] = lom_text_px[y * 2 + 1][x * 2 + 1] = 0;
     lom_text_row[y] = true;
 }
@@ -226,6 +228,17 @@ void lom_text_begin(void *pixels, int pitch, const lom_ui_rect *dirty, int n)
             }
 }
 
+/* Drawing a dialog can add to what has to be drawn. */
+void lom_text_area(const lom_ui_rect *r, int n)
+{
+    static lom_ui_rect *area;
+    static int cap;
+    if (n > cap) area = SDL_realloc(area, sizeof *area * (size_t)(cap = n * 2));
+    for (int i = 0; i < n; i++) area[i] = (lom_ui_rect){SDL_max(r[i].l, 0), SDL_max(r[i].t, 0), SDL_min(r[i].r, W - 1), SDL_min(r[i].b, H - 1)};
+    D.r = area;
+    D.n = n;
+}
+
 void lom_text_again(void)
 {
     for (int i = 0; i < D.n && D.pass; i++)
@@ -233,9 +246,9 @@ void lom_text_again(void)
             uint16_t *p = (uint16_t *)(D.pixels + (size_t)y * (size_t)D.pitch);
             for (int x = D.r[i].l; x <= D.r[i].r; x++) {
                 if (!has[y][x]) continue;
-                has[y][x] = false;
-                over[y][x] = p[x] != under[y][x];
-                if (!over[y][x]) p[x] ^= FLIP;
+                over[y][x] = has[y][x] == NEW && p[x] != under[y][x];
+                if (has[y][x] == NEW && !over[y][x]) p[x] ^= FLIP;
+                wipe(y, x);
             }
         }
     if (D.pass) D.pass = 2;
@@ -246,9 +259,11 @@ void lom_text_end(void)
     for (int i = 0; i < D.n && D.pass; i++)
         for (int y = D.r[i].t; y <= D.r[i].b; y++) {
             uint16_t *p = (uint16_t *)(D.pixels + (size_t)y * (size_t)D.pitch);
-            for (int x = D.r[i].l; x <= D.r[i].r; x++)
-                if (has[y][x] && (over[y][x] || p[x] != under[y][x])) wipe(y, x);
-                else if (has[y][x]) p[x] ^= FLIP;
+            for (int x = D.r[i].l; x <= D.r[i].r; x++) {
+                if (has[y][x] == NEW && (over[y][x] || p[x] != under[y][x])) wipe(y, x);
+                else if (has[y][x] == NEW) p[x] ^= FLIP, has[y][x] = OLD;
+                over[y][x] = false;
+            }
         }
     D.pass = 0;
 }

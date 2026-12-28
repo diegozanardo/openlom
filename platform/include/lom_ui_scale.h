@@ -11,6 +11,8 @@ void lom_ui_set(const lom_ui_rect *r, int n);
 /* The dialogs are painted twice, over a key colour and, after again, over the map. The difference gives their opacity. */
 void lom_ui_begin(void *pixels, int pitch, const lom_ui_rect *dirty, int n);
 void lom_ui_again(void);
+/* What is being drawn now, when it is more than begin was told: call it before again and before end. */
+void lom_text_area(const lom_ui_rect *r, int n);
 void lom_ui_end(void);
 /* Around a control the game draws on the frame outside of a redraw: it is dialog, not map. */
 void lom_ui_control_begin(void *pixels, int pitch, lom_ui_rect r);

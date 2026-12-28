@@ -195,6 +195,7 @@ int E3Wd::win_redraw_5007e0(int force)
             q2 = last->next;
         } while (last->next != cur);
     }
+    lom_text_area(f25640 ? &all : (lom_ui_rect *)a.p, f25640 ? 1 : a.n);
     if (pass == 0)
         lom_ui_again();
     }
