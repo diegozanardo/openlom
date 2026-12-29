@@ -330,13 +330,21 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
     out->panel = U.panel;
     int label = U.label;
     lom_ui_rect hide = label >= 0 && U.over ? out->src[label] : (lom_ui_rect){0, 0, -1, -1};
+    /* A dialog can open over a label that is still counted as shown. */
+    int covered = 0, dialog = 0;
+    for (int y = hide.t; y <= hide.b; y++)
+        for (int x = hide.l; x <= hide.r; x++)
+            if (mask[y][x] == 255) dialog++, covered += frame[(size_t)y * W + (size_t)x] != colour[y][x];
+    if (covered * 4 < dialog) hide = (lom_ui_rect){0, 0, -1, -1};
     out->panel_y0 = LOM_PANEL_H;
     out->panel_y1 = -1;
     const lom_ui_rect *src = out->src;
     /* A dialog that was closed kept its old letters: rows are only compared while it is open. */
     static lom_ui_rect last[MAX_UI];
     static int last_n;
-    bool moved = n != last_n || SDL_memcmp(src, last, sizeof *src * (size_t)n);
+    static lom_ui_rect last_hide;
+    bool moved = n != last_n || SDL_memcmp(src, last, sizeof *src * (size_t)n) || SDL_memcmp(&hide, &last_hide, sizeof hide);
+    last_hide = hide;
     SDL_memcpy(last, src, sizeof *src * (size_t)n);
     last_n = n;
     SDL_memcpy(base, frame, sizeof map);

@@ -28,7 +28,7 @@ static struct {
 
 typedef struct { const char *page; uint32_t colour; } Style;
 static const Style styles[] = {
-    {"cobc22m", ADAPT}, {"cobc15m", ADAPT}, {"cobc14m", ADAPT}, {"venet14", ADAPT}, {"helpfont", ADAPT},
+    {"cobc22m", ADAPT}, {"cobc15m", ADAPT}, {"cobc14m", ADAPT}, {"cobc12m", ADAPT}, {"cobc10m", ADAPT}, {"venet14", ADAPT}, {"helpfont", ADAPT},
     {"balloon1", 0xf4f0e4}, {"balloon2", 0xffffff}, {"chat10", 0xb4b2a8}, {"strtfont", 0xf6cd56}, {"cityfont", 0xf6cd56},
     {"life", 0xefc707}, {"order", 0xefd78f}, {"earth", 0x93ef3b}, {"air", 0x9bb3ef}, {"chaos", 0xef7f3b}, {"death", 0xb38fc7},
     {"fire", 0xff5a2a}, {"water", 0x4fa3ff},
@@ -163,7 +163,7 @@ bool lom_text_run(const lom_text_font *f, const unsigned char *s, int n, int x, 
     if (first < 0) return false;
     bool number = st >= digits && st < digits + SDL_arraysize(digits), letters = number, rim = st->colour != ADAPT;
     for (int i = 0; i < n; i++) letters |= upper(s[i]) != s[i] || (s[i] >= 'A' && s[i] <= 'Z') || s[i] >= 0xc0;
-    int face_ = !letters || D.chars > 48 || st == &styles[3] || st == &styles[4] ? BODY : TITLE;
+    int face_ = !letters || D.chars > 48 || st == &styles[5] || st == &styles[6] ? BODY : TITLE;
     int cap = last - first + 1 - (number ? 1 : rim ? 2 : 0), base = (top + y + f->cap_y + last + 1) * 2 - (rim ? 2 : 0);
     int size = cap * 2 * 1000 / (face_ == BODY ? 637 : 700);
 
