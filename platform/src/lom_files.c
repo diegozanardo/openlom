@@ -306,6 +306,8 @@ static bool under_dir(const char *rel)
     return false;
 }
 
+static bool g_match;
+
 /* Once a root is added, only paths that really lie under a root are served: links are followed first. */
 static struct {
     char *root[UNDER_MAX + 8];
@@ -332,6 +334,41 @@ static bool identity(const char *path, BY_HANDLE_FILE_INFORMATION *info)
     return ok;
 }
 
+#ifdef LOM_XP
+static DWORD final_path(const char *path, HANDLE h, wchar_t *out, DWORD n)
+{
+    wchar_t *w = (wchar_t *)SDL_iconv_string("UTF-16LE", "UTF-8", path, SDL_strlen(path) + 1);
+    DWORD got = w ? GetFullPathNameW(w, n, out, NULL) : 0;
+    SDL_free(w);
+    if (!got || got >= n) return 0;
+    bool unc = out[0] == L'\\' && out[1] == L'\\', prefixed = unc && out[2] == L'?';
+    DWORD from = prefixed ? 7 : 3;
+    if (unc && !prefixed)
+        for (int parts = 0, i = 2; i < (int)got && parts < 2; i++)
+            if (out[i] == L'\\' && ++parts == 2) from = i + 1;
+    for (DWORD i = from; i <= got; i++) {
+        wchar_t c = out[i];
+        if (c && c != L'\\') continue;
+        out[i] = 0;
+        DWORD a = GetFileAttributesW(out);
+        out[i] = c;
+        if (a == INVALID_FILE_ATTRIBUTES || (a & FILE_ATTRIBUTE_REPARSE_POINT)) return 0;
+    }
+    DWORD full = GetLongPathNameW(out, out, n);
+    if (!full || full + 8 >= n) return 0;
+    if (prefixed) return full;
+    DWORD skip = unc ? 2 : 0, add = unc ? 8 : 4;
+    SDL_memmove(out + add, out + skip, (full - skip + 1) * sizeof *out);
+    SDL_memcpy(out, unc ? L"\\\\?\\UNC\\" : L"\\\\?\\", add * sizeof *out);
+    return full - skip + add;
+}
+#else
+static DWORD final_path(const char *path, HANDLE h, wchar_t *out, DWORD n)
+{
+    return GetFinalPathNameByHandleW(h, out, n, FILE_NAME_NORMALIZED);
+}
+#endif
+
 static bool real_path(const char *path, char *out, size_t n, bool *missing)
 {
     wchar_t wide[PATH_MAX_LOM];
@@ -343,7 +380,7 @@ static bool real_path(const char *path, char *out, size_t n, bool *missing)
         SDL_free(w);
         return false;
     }
-    DWORD got = GetFinalPathNameByHandleW(h, wide, PATH_MAX_LOM, FILE_NAME_NORMALIZED);
+    DWORD got = final_path(path, h, wide, PATH_MAX_LOM);
     CloseHandle(h);
     if (!got || got >= PATH_MAX_LOM) return false;
     char *u = SDL_iconv_string("UTF-8", "UTF-16LE", (const char *)wide, (got + 1) * sizeof *wide);
@@ -459,6 +496,24 @@ int lom_files_confine_add(const char *root, int writable)
     if (!C.root[C.n]) return LOM_E_FAIL;
     C.write[C.n++] = writable != 0;
     return LOM_OK;
+}
+
+int lom_files_confine_match(const char *match_dir, int online)
+{
+    static bool added;
+    g_match = online != 0;
+    if (!L.on) return online ? LOM_E_FAIL : LOM_OK;
+    bool ok = true;
+    if (online && !C.n) {
+        char registry[PATH_MAX_LOM];
+        const char *app = SDL_GetBasePath();
+        SDL_snprintf(registry, sizeof registry, "%slom_registry.ini", app ? app : "");
+        ok = lom_files_confine_add(L.user, 1) == LOM_OK && lom_files_confine_add(L.base, 0) == LOM_OK &&
+             lom_files_confine_add(registry, 0) == LOM_OK;
+        for (int i = 0; i < L.mods && ok; i++) ok = lom_files_confine_add(L.mod[i], 0) == LOM_OK;
+    }
+    if (ok && C.n && !added) added = lom_files_confine_add(match_dir, 1) == LOM_OK;
+    return ok && (added || !C.n) ? LOM_OK : LOM_E_FAIL;
 }
 
 int lom_files_add_layer(const char *dir)
@@ -678,6 +733,8 @@ static const char *tell_openlom(const char *path)
     const char *name = NULL;
     for (const char *p = SDL_strstr(path, "openlom"); p; p = SDL_strstr(p + 1, "openlom"))
         if (p[7] == '/' || p[7] == '\\') name = p + 8;
+    /* The other player's game state can carry script, so the Mods actions are dead while it is loaded. */
+    if (name && g_match && !SDL_strncmp(name, "do-", 3)) return NULL;
     return name ? g_on_openlom(name) : NULL;
 }
 
