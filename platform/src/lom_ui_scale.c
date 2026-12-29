@@ -12,6 +12,7 @@ enum { W = LOM_SCREEN_W, H = LOM_SCREEN_H, MAX_UI = LOM_UI_MAX, KEY = 0xf81d };
 static struct {
     SDL_SpinLock lock;
     int n, full, panel, label;
+    bool over; /* the label is over a dialog, whose sharp letters it hides */
     lom_ui_rect src[MAX_UI];
     float dst[MAX_UI][4];
 } U = {.full = -1, .panel = -1, .label = -1};
@@ -139,10 +140,24 @@ void lom_ui_set(const lom_ui_rect *r, int n)
         dst[k][3] = (float)(src[k].b - tip.t + 1) * SCALE;
         k++;
     }
+    /* The label of a control near the edge of a dialog reaches beyond it. */
+    bool over = false;
+    for (int i = k - 1; i >= 0 && label < 0 && k < MAX_UI && tip.l <= tip.r; i--) {
+        if ((panel >= 0 && i >= panel && i < panel + LOM_PANEL_PARTS) || M.gx < src[i].l || M.gx > src[i].r || M.gy < src[i].t || M.gy > src[i].b) continue;
+        label = k;
+        src[k] = tip;
+        dst[k][0] = dst[i][0] + (float)(tip.l - src[i].l) * SCALE;
+        dst[k][1] = dst[i][1] + (float)(tip.t - src[i].t) * SCALE;
+        dst[k][2] = (float)(tip.r - tip.l + 1) * SCALE;
+        dst[k][3] = (float)(tip.b - tip.t + 1) * SCALE;
+        k++;
+        over = true;
+    }
     SDL_LockSpinlock(&U.lock);
     U.n = k;
     U.panel = panel;
     U.label = label;
+    U.over = over;
     SDL_memcpy(U.src, src, sizeof src[0] * (size_t)k);
     SDL_memcpy(U.dst, dst, sizeof dst[0] * (size_t)k);
     SDL_UnlockSpinlock(&U.lock);
@@ -301,6 +316,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
     int n = out->n = get(out->src, out->dst, MAX_UI);
     out->panel = U.panel;
     int label = U.label;
+    lom_ui_rect hide = label >= 0 && U.over ? out->src[label] : (lom_ui_rect){0, 0, -1, -1};
     out->panel_y0 = LOM_PANEL_H;
     out->panel_y1 = -1;
     const lom_ui_rect *src = out->src;
@@ -345,7 +361,8 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
             for (int x = src[i].l * 2; x < (src[i].r + 1) * 2; x++) {
                 uint32_t p = big[y][x], r = p >> 11, g = (p >> 5) & 63, b = p & 31;
                 uint32_t c = (r << 3 | r >> 2) << 16 | (g << 2 | g >> 4) << 8 | (b << 3 | b >> 2);
-                ui[(size_t)y * 2 * W + (size_t)x] = lom_text_over(lom_text_px[y][x], c, shown[y / 2][x / 2]);
+                bool hidden = x / 2 >= hide.l && x / 2 <= hide.r && y / 2 >= hide.t && y / 2 <= hide.b;
+                ui[(size_t)y * 2 * W + (size_t)x] = lom_text_over(hidden ? 0 : lom_text_px[y][x], c, shown[y / 2][x / 2]);
             }
     }
     if (out->panel >= 0) {
