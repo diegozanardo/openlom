@@ -173,6 +173,19 @@ static int get(lom_ui_rect *src, float (*dst)[4], int max)
     return n;
 }
 
+bool lom_ui_fits(int x, int y, const lom_ui_rect *r)
+{
+    lom_ui_rect src[MAX_UI];
+    float dst[MAX_UI][4];
+    for (int i = get(src, dst, MAX_UI) - 1; i >= 0; i--) {
+        if (x < src[i].l || x > src[i].r || y < src[i].t || y > src[i].b) continue;
+        if (y >= H - LOM_PANEL_H) return true;
+        float l = dst[i][0] + (float)(r->l - src[i].l) * SCALE, t = dst[i][1] + (float)(r->t - src[i].t) * SCALE;
+        return l >= 0 && t >= 0 && l + (float)(r->r - r->l + 1) * SCALE <= W && t + (float)(r->b - r->t + 1) * SCALE <= H;
+    }
+    return true;
+}
+
 void lom_ui_begin(void *pixels, int pitch, const lom_ui_rect *dirty, int n)
 {
     D.pixels = pixels;

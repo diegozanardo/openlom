@@ -175,7 +175,8 @@ E1P2 *E1Ui::f472f90(int *cnt, unsigned a, unsigned b, E1Rc r, int c)
         if ((f & 0x400) != 0)
             *pp = hy - (r.h >> 1) + fr.bt;
         int xx = pp[-1];
-        if (xx >= lo && r.w + xx < hi && *pp >= 0 && r.h + *pp < LOM_SCREEN_H)
+        lom_ui_rect whole = {xx, *pp, xx + r.w - 1, *pp + r.h - 1};
+        if (xx >= lo && r.w + xx < hi && *pp >= 0 && r.h + *pp < LOM_SCREEN_H && lom_ui_fits(fr.bl + hx, fr.bt + hy, &whole))
             break;
         fr.qp[-2] = r.x;
         fr.qp[-1] = r.y;
