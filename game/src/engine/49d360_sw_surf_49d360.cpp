@@ -49,7 +49,7 @@ G6Dds *G6Sw::f49d360()
             if (w > 0 && h > 0) {
                 int m = w - 1;
                 int half = (m >> 1) - 1;
-                if (half) {
+                if (half > 0) { /* -1 for a picture one or two pixels wide */
                     do {
                         unsigned char *a = p + half;
                         unsigned char *b = p + m - half;
