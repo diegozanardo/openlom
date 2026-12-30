@@ -1,3 +1,30 @@
+# openlom, HD branch
+
+This is a personal fork of [jake-bliss/openlom](https://github.com/jake-bliss/openlom). The `hd` branch follows its
+releases and adds a 1920x1080 version of the game. It currently contains `v0.1.0-test4`. The `main` branch is an
+unmodified copy of the original project.
+
+What this branch adds:
+
+- The map and battles are drawn at 1920x1080, so more of the world is visible. The original draws at 640x480.
+- Dialogs and panels are enlarged, with sharp fonts, a wider lower panel and new fog around the map.
+- Loading, the map and battles use less processor time.
+- A mod can translate the program's own texts, with a `gs/openlom.txt` file.
+- Fixes for the program, including a crash at the end of a lost battle and a check for saved games that were cut short.
+
+State of this branch:
+
+- It is played and tested on Windows only, with a customised setup based on Mantera's GS5 mod. That setup is not in this
+  repository, and this branch has not been tested as thoroughly with the unmodified game.
+- The resolution is fixed; there is no option to change it.
+- There are no ready-made builds here. The downloads and test results described below are the original project's, not
+  this branch's. For a tested build, use the
+  [original releases](https://github.com/jake-bliss/openlom/releases).
+
+You still need your own copy of the game. The rest of this page is the original project's README.
+
+---
+
 # openlom
 
 A rebuild of the program of Lords of Magic Special Edition (1998) as source code that runs natively on a modern
@@ -35,7 +62,7 @@ you need is the one that holds `lomse.exe` and the `.mpq` files.
 
 ## Download and play
 
-Ready-made test builds are on the [Releases](../../releases) page, marked as pre-releases. They hold no game files, so
+Ready-made test builds are on the [Releases](https://github.com/jake-bliss/openlom/releases) page, marked as pre-releases. They hold no game files, so
 you still need your own copy of the game.
 
 ### Mac (Apple silicon)
