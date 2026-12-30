@@ -55,7 +55,7 @@ static void anchor(const lom_ui_rect *src, float (*at)[3], int i, int stone)
     bool panel = q->b >= H - 3 || (cy - H / 2.0f) * lom_ui_map_zoom() > H / 2.0f;
     if (panel || q->r - q->l >= 200 || SDL_fabsf(cx - W / 2.0f) < 3) {
         at[i][0] = W / 2.0f;
-        at[i][1] = panel || q->t >= H - 180 ? (float)H : H / 2.0f;
+        at[i][1] = panel || q->t >= H - 180 ? (float)H : q->t < 16 ? 0 : H / 2.0f; /* on the top edge it stays there, or its place on the map would be under the mouse */
         if (panel && stone >= 0 && q->r - q->l < 400) at[i][2] = panel_shift(src + stone, cx, cy);
         return;
     }
