@@ -18,6 +18,7 @@ void D2Or::set_origin_51a860(int a, int b)
     int u = (b - LOM_MAP_H) >> 1;
     x0 = -t;
     y0 = -u;
-    y1 = u;
+    /* The view opens above the centred range; without this the top of the arena cannot be reached again. */
+    y1 = u + LOM_SCREEN_H / 4;
     on = 1;
 }
