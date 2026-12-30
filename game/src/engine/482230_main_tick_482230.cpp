@@ -98,9 +98,25 @@ struct __attribute__((aligned(8))) E2Tk {
 };
 #define OBJ(t, a) ((t *)(a))
 #define VCALL(p, off) (*(int (__stdcall **)())LOM_VTP(p, off))
+int key_scroll_dir(int mode);
+extern "C" void lom_mouse_pos(int *x, int *y);
+struct E3Cur { void edge_scroll_500bf0(int x, int y); };
+/* The mouse only reports when it moves: a key can be held or released without it. */
+static void key_scroll_tick()
+{
+    static bool was;
+    bool now = key_scroll_dir(g_5a8078[g_5a7d8c * 256]) >= 0;
+    if (now || was) {
+        int x, y;
+        lom_mouse_pos(&x, &y);
+        OBJ(E3Cur, g_584ae8)->edge_scroll_500bf0(x, y);
+    }
+    was = now;
+}
 unsigned E2Tk::main_tick()
 {
     unsigned t0 = GetTickCount();
+    key_scroll_tick();
     {
         static int dn;
         if (lom_clicks_fired() && dn < 12 && (dn++ % 3) == 0) {
