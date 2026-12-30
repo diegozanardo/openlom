@@ -1,6 +1,6 @@
 import glob, os, re, subprocess, sys
 
-SYSTEM = re.compile(r'^(kernel32|user32|gdi32|winmm|advapi32|shell32|ole32|ws2_32|dbghelp|shlwapi|ntdll)\.dll$|^api-ms-win-crt-[a-z0-9-]+\.dll$|^sdl3\.dll$', re.I)
+SYSTEM = re.compile(r'^(kernel32|user32|gdi32|winmm|advapi32|shell32|ole32|ws2_32|dbghelp|shlwapi|ntdll|bcrypt|crypt32|iphlpapi)\.dll$|^api-ms-win-crt-[a-z0-9-]+\.dll$|^sdl3\.dll$', re.I)
 PLAIN_LONG = re.compile(r'(?<![A-Za-z0-9_])long(?![A-Za-z0-9_])(?!\s+(?:long|double)\b)')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -42,7 +42,7 @@ def main(tc, sdl, exe):
             imports[dll] = []
         elif s.startswith('Symbol: ') and dll:
             imports[dll].append(s[8:].split(' (')[0])
-    foreign = [d for d in imports if not SYSTEM.match(d)]
+    foreign = [d for d in imports if not SYSTEM.match(d) and not (os.environ.get('LOM_XP') and d.lower() == 'msvcrt.dll')]
     if foreign:
         sys.exit('check_imports: unexpected DLLs: %s' % ', '.join(foreign))
     risky = with_long([os.path.join(tc, 'x86_64-w64-mingw32', 'include'), os.path.join(sdl, 'include', 'SDL3')])

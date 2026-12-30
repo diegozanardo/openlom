@@ -855,9 +855,12 @@ static void text_run(void)
         if (*p >= 0x20 && *p < 0x7f) pump_emit((lom_tape_input_ev){LOM_EV_CHAR, *p, 0, 0, 0, 0});
 }
 
+int (*lom_net_hook)(unsigned event_type);
+
 void lom_pump(void)
 {
     if (!W.video || SDL_GetCurrentThreadID() != W.owner) return;
+    if (lom_net_hook) lom_net_hook(0);
     SDL_Event e;
     int ww, wh, x, y;
     bool replay = lom_tape_mode() == LOM_TAPE_REPLAY;
@@ -874,6 +877,7 @@ void lom_pump(void)
     bool live_in = !replay || ts.exhausted;
     while (SDL_PollEvent(&e)) {
         if (!live_in && e.type != SDL_EVENT_QUIT && e.type != SDL_EVENT_WINDOW_CLOSE_REQUESTED) continue;
+        if (lom_net_hook && lom_net_hook(e.type)) continue;
         win_size(&ww, &wh);
         x = y = 0;
         if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN) lom_window_map_mouse(e.button.x, e.button.y, ww, wh, &x, &y);

@@ -5,6 +5,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <zstd.h>
+#ifdef LOM_XP
+#include <fcntl.h>
+#include <io.h>
+#include <sys/stat.h>
+#endif
 
 /* The recipe format is described in tools/lompack.py. */
 enum { HEAD_N = 32, ENTRY_N = 61, NAME_N = 260, SLOTS = 1 << 16, VERSION = 1, SHIFT_MAX = 8 };
@@ -118,8 +123,7 @@ static int gather(job *j, reader *r, char *why, size_t n)
         filled += size;
     }
     if (differ) {
-        snprintf(why, n, "It needs the files of Lords of Magic Special Edition. %u files of yours are different",
-                 (unsigned)differ);
+        snprintf(why, n, "Your game files are changed. This needs the original ones.");
         return 0;
     }
     return filled == j->base_size || refuse(why, n, "Its recipe is damaged");
@@ -272,7 +276,12 @@ int lom_mods_pack_archive(const char *original, const uint8_t *recipe, size_t re
     }
     ok = ok && unpack(&j, zst, zst_len, why, n);
     if (ok) {
+#ifdef LOM_XP
+        int fd = _open(out, _O_WRONLY | _O_CREAT | _O_EXCL | _O_BINARY, _S_IREAD | _S_IWRITE);
+        FILE *f = fd < 0 ? NULL : _fdopen(fd, "wb");
+#else
         FILE *f = fopen(out, "wbx");
+#endif
         if (!f) ok = refuse(why, n, "Cannot write it");
         else {
             ok = write_archive(&j, f, why, n);
