@@ -3,6 +3,7 @@
 #include "lom_ui_panel.h"
 #include "lom_screen.h"
 #include "lom_text.h"
+#include "lom_platform.h"
 #include <SDL3/SDL.h>
 
 /* The game paints its dialogs at 640x480 size on the frame. They are lifted off it and shown larger over the unscaled map. */
@@ -18,7 +19,7 @@ static struct {
 } U = {.full = -1, .panel = -1, .label = -1};
 
 static uint8_t mask[H][W], shown[H][W]; /* opacity of the dialogs, 0 to 255 */
-static uint16_t map[H][W], first[H][W], colour[H][W], keyed[H][W], big[H * 2][W * 2];
+static uint16_t map[H][W], first[H][W], colour[H][W], done[H][W], keyed[H][W], big[H * 2][W * 2]; /* done: the frame after the dialogs, before the cursor */
 static struct {
     char *pixels;
     int pitch, n, cap;
@@ -248,7 +249,7 @@ void lom_ui_end(void)
     for (int i = 0; i < D.n; i++)
         for (int y = D.r[i].t; y <= D.r[i].b; y++) {
             const uint16_t *p = (const uint16_t *)(D.pixels + (size_t)y * (size_t)D.pitch);
-            for (int x = D.r[i].l; x <= D.r[i].r; x++) mask[y][x] = matte(first[y][x], p[x], map[y][x], &colour[y][x]);
+            for (int x = D.r[i].l; x <= D.r[i].r; x++) done[y][x] = p[x], mask[y][x] = matte(first[y][x], p[x], map[y][x], &colour[y][x]);
         }
 }
 
@@ -268,8 +269,10 @@ void lom_ui_control_end(void)
     lom_text_end();
     for (int y = C.r.t; y <= C.r.b; y++) {
         const uint16_t *p = (const uint16_t *)(C.pixels + (size_t)y * (size_t)C.pitch);
-        for (int x = C.r.l; x <= C.r.r; x++)
+        for (int x = C.r.l; x <= C.r.r; x++) {
+            done[y][x] = p[x];
             if (mask[y][x] == 255) colour[y][x] = p[x];
+        }
     }
 }
 
@@ -324,6 +327,43 @@ static uint8_t label_pixel(uint16_t f, uint16_t m, uint16_t *p)
     return darker ? 170 : 255;
 }
 
+/* The cursor is painted on the frame after the dialogs. Letters under it are put away while a frame is composed. */
+enum { CURSOR = 48 };
+static bool cursor[CURSOR * 2][CURSOR * 2];
+static uint32_t under_cursor[CURSOR * 2][CURSOR * 2][4];
+static int cursor_x, cursor_y;
+
+static bool on_cursor(int x, int y)
+{
+    x -= cursor_x;
+    y -= cursor_y;
+    return x >= 0 && y >= 0 && x < CURSOR * 2 && y < CURSOR * 2 && cursor[y][x];
+}
+
+static void cursor_letters(const uint16_t *frame, bool away)
+{
+    if (away) {
+        lom_mouse_pos(&cursor_x, &cursor_y);
+        cursor_x -= CURSOR;
+        cursor_y -= CURSOR;
+    }
+    for (int j = 0; j < CURSOR * 2; j++)
+        for (int i = 0; i < CURSOR * 2; i++) {
+            int x = cursor_x + i, y = cursor_y + j;
+            if (away) {
+                uint16_t p = x >= 0 && y >= 0 && x < W && y < H ? frame[y * W + x] : 0;
+                cursor[j][i] = x >= 0 && y >= 0 && x < W && y < H && mask[y][x] && p != done[y][x] && p != map[y][x];
+            }
+            if (!cursor[j][i]) continue;
+            for (int k = 0; k < 4; k++) {
+                uint32_t *t = &lom_text_px[y * 2 + k / 2][x * 2 + k % 2];
+                if (away) under_cursor[j][i][k] = *t, *t = 0;
+                else *t = under_cursor[j][i][k];
+            }
+            lom_text_row[y] = true;
+        }
+}
+
 void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_frame *out)
 {
     int n = out->n = get(out->src, out->dst, MAX_UI);
@@ -348,6 +388,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
     SDL_memcpy(last, src, sizeof *src * (size_t)n);
     last_n = n;
     SDL_memcpy(base, frame, sizeof map);
+    cursor_letters(frame, true);
     for (int i = 0; i < n; i++) {
         out->y0[i] = H;
         out->y1[i] = -1;
@@ -360,6 +401,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
                 uint16_t p = o == 255 && frame[at] != map[y][x] ? frame[at] : o ? colour[y][x] : 0;
                 /* Above the stone of the panel there can be the label of a control. The map is never shown from here. */
                 if (!o && (i == label || (out->panel >= 0 && i >= out->panel && i < out->panel + LOM_PANEL_PARTS)) && frame[at] != map[y][x]) o = label_pixel(frame[at], map[y][x], &p);
+                if (on_cursor(x, y)) o = 255, p = frame[at];
                 changed |= p != keyed[y][x] || shown[y][x] != o;
                 keyed[y][x] = p;
                 shown[y][x] = o;
@@ -394,6 +436,7 @@ void lom_ui_compose(const uint16_t *frame, uint16_t *base, uint32_t *ui, lom_ui_
         SDL_memcpy(out->panel_dst, d, sizeof d);
     }
     SDL_memset(lom_text_row, 0, sizeof lom_text_row);
+    cursor_letters(frame, false);
     out->full = full_screen(src, n);
     grow_all(src, out->dst, n, grow(out->full));
     out->centre = centre;
