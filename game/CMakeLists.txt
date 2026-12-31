@@ -1983,6 +1983,7 @@ add_executable(lomse
   src/engine/4a8b50_map_direction.cpp
   src/engine/4a8c40_core_helper_4a8c40.cpp
   src/engine/4a90b0_fn_4a90b0.cpp
+  src/engine/lom_explored.cpp
   src/engine/4a91d0_map_clear_loc_vis_4a91d0.cpp
   src/engine/4a9220_core_helper_4a9220.cpp
   src/engine/4a93f0_map_set_view_4a93f0.cpp
@@ -4896,6 +4897,7 @@ add_executable(lomse
   src/script/4d8a40_op_setmultioptionscallbackproc.cpp
   src/script/4d8ab0_op_chronocmp.cpp
   src/script/lom_op_saveinfo.cpp
+  src/script/lom_op_overview.cpp
   src/script/4d8d70_op_getmouseloc.cpp
   src/script/4d8e20_op_testarmyimp.cpp
   src/script/4d8fb0_op_linetest.cpp
@@ -7531,6 +7533,7 @@ set_source_files_properties(
   src/engine/4a8b50_map_direction.cpp
   src/engine/4a8c40_core_helper_4a8c40.cpp
   src/engine/4a90b0_fn_4a90b0.cpp
+  src/engine/lom_explored.cpp
   src/engine/4a91d0_map_clear_loc_vis_4a91d0.cpp
   src/engine/4a9220_core_helper_4a9220.cpp
   src/engine/4a93f0_map_set_view_4a93f0.cpp
@@ -10444,6 +10447,7 @@ set_source_files_properties(
   src/script/4d8a40_op_setmultioptionscallbackproc.cpp
   src/script/4d8ab0_op_chronocmp.cpp
   src/script/lom_op_saveinfo.cpp
+  src/script/lom_op_overview.cpp
   src/script/4d8d70_op_getmouseloc.cpp
   src/script/4d8e20_op_testarmyimp.cpp
   src/script/4d8fb0_op_linetest.cpp
